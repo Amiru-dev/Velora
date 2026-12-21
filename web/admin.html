@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Velora Admin Panel</title>
+        <!-- Bootstrap CSS -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+        <!-- Font Awesome -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+        <link rel="icon" type="image/png" href="assets/images/favicon.png">
+        <link rel="stylesheet" href="assets/css/notification.css?v=20261218-1">
+        <!-- Chart.js -->
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <style>
+            :root {
+                --neon-pink: #ff2a6d;
+                --neon-blue: #05d9e8;
+                --neon-purple: #d300c5;
+                --dark-bg: #0d0221;
+                --darker-bg: #070113;
+                --card-bg: #1a1a2e;
+                --text-primary: #ffffff;
+                --text-secondary: #b8c2cc;
+                --glow: 0 0 10px rgba(5, 217, 232, 0.7), 0 0 20px rgba(5, 217, 232, 0.5);
+            }
+
+            body {
+                background-color: var(--dark-bg);
+                color: var(--text-primary);
+                font-family: 'Rajdhani', 'Orbitron', sans-serif;
+                overflow-x: hidden;
+            }
+
+            /* Sidebar Styles */
+            .sidebar {
+                background: var(--darker-bg);
+                height: 100vh;
+                position: fixed;
+                width: 250px;
+                border-right: 1px solid var(--neon-blue);
+                box-shadow: var(--glow);
+                z-index: 1000;
+            }
+
+            .sidebar-header {
+                padding: 20px;
+                border-bottom: 1px solid rgba(5, 217, 232, 0.3);
+            }
+
+            .sidebar-header h3 {
+                color: var(--neon-blue);
+                font-weight: 700;
+            }
+
+            .sidebar-menu {
+                padding: 0;
+                list-style: none;
+            }
+
+            .sidebar-menu li {
+                position: relative;
+            }
+
+            .sidebar-menu li a {
+                display: block;
+                padding: 15px 20px;
+                color: var(--text-primary);
+                text-decoration: none;
+                transition: all 0.3s;
+                border-left: 3px solid transparent;
+            }
+
+            .sidebar-menu li a:hover,
+            .sidebar-menu li a.active {
+                background: rgba(5, 217, 232, 0.1);
+                color: var(--neon-blue);
+                border-left: 3px solid var(--neon-pink);
+            }
+
+            .sidebar-menu li a i {
+                margin-right: 10px;
+                width: 20px;
+                text-align: center;
+            }
+
+            /* Main Content Styles */
+            .main-content {
+                margin-left: 250px;
+                padding: 20px;
+            }
+
+            .header {
+                background: var(--darker-bg);
+                padding: 15px 20px;
+                border-radius: 8px;
+                margin-bottom: 20px;
+                border: 1px solid var(--neon-blue);
+            }
+
+            .header h2 {
+                color: var(--neon-blue);
+                margin: 0;
+            }
+
+            /* Card Styles */
+            .dashboard-card {
+                background: var(--card-bg);
+                border-radius: 8px;
+                padding: 20px;
+                margin-bottom: 20px;
+                border: 1px solid rgba(5, 217, 232, 0.3);
+                transition: all 0.3s;
+            }
+
+            .dashboard-card:hover {
+                border-color: var(--neon-pink);
+                box-shadow: 0 0 15px rgba(255, 42, 109, 0.3);
+            }
+
+            .card-title {
+                color: var(--neon-blue);
+                font-size: 1rem;
+                text-transform: uppercase;
+                margin-bottom: 15px;
+            }
+
+            .card-value {
+                font-size: 1.8rem;
+                font-weight: 700;
+                color: var(--neon-pink);
+            }
+
+            .card-icon {
+                font-size: 2.5rem;
+                color: var(--neon-blue);
+                opacity: 0.7;
+            }
+
+            /* Table Styles */
+            .cyber-table {
+                background: var(--card-bg);
+                border-radius: 8px;
+                overflow: hidden;
+                border: 1px solid var(--neon-blue);
+            }
+
+            .cyber-table thead {
+                background: rgba(5, 217, 232, 0.1);
+                color: var(--neon-blue);
+                text-transform: uppercase;
+                font-size: 0.8rem;
+                letter-spacing: 1px;
+            }
+
+            .cyber-table th {
+                border-bottom: 2px solid var(--neon-purple) !important;
+                padding: 15px !important;
+            }
+
+            .cyber-table td {
+                padding: 12px 15px !important;
+                vertical-align: middle !important;
+                border-color: rgba(5, 217, 232, 0.1) !important;
+            }
+
+            .cyber-table tbody tr:hover {
+                background: rgba(5, 217, 232, 0.05);
+            }
+
+            /* Button Styles */
+            .btn-approve {
+                background-color: rgba(0, 200, 83, 0.1);
+                color: #00c853;
+                border: 1px solid #00c853;
+            }
+
+            .btn-reject {
+                background-color: rgba(255, 41, 41, 0.1);
+                color: #ff2929;
+                border: 1px solid #ff2929;
+            }
+
+            .btn-deliver {
+                background-color: rgba(5, 217, 232, 0.1);
+                color: var(--neon-blue);
+                border: 1px solid var(--neon-blue);
+            }
+
+            .btn-report {
+                background-color: rgba(213, 0, 197, 0.1);
+                color: var(--neon-purple);
+                border: 1px solid var(--neon-purple);
+            }
+
+            .btn-approve:hover {
+                background-color: #00c853;
+                color: white;
+            }
+
+            .btn-reject:hover {
+                background-color: #ff2929;
+                color: white;
+            }
+
+            .btn-deliver:hover {
+                background-color: var(--neon-blue);
+                color: var(--dark-bg);
+            }
+
+            .btn-report:hover {
+                background-color: var(--neon-purple);
+                color: white;
+            }
+
+            /* Chart Container */
+            .chart-container {
+                background: var(--card-bg);
+                border-radius: 8px;
+                padding: 30px 15px 15px 15px; /* More top padding for labels */
+                margin-bottom: 20px;
+                border: 1px solid var(--neon-blue);
+                height: 400px;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .chart-container canvas {
+                width: 100% !important;
+                height: calc(100% - 20px) !important; /* Account for labels */
+                margin-top: 10px; /* Space for labels */
+            }
+
+            /* Product Image */
+            .product-img {
+                width: 60px;
+                height: 60px;
+                object-fit: cover;
+                border-radius: 4px;
+                border: 1px solid rgba(5, 217, 232, 0.3);
+            }
+
+            /* Product management */
+            .btn-add-product {
+                background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
+                color: #ffffff;
+                border: 1px solid var(--neon-pink);
+                font-weight: 700;
+                letter-spacing: 1px;
+                text-transform: uppercase;
+                padding: 10px 18px;
+                box-shadow: 0 0 18px rgba(255, 42, 109, 0.35);
+            }
+
+            .btn-add-product:hover {
+                color: #ffffff;
+                filter: brightness(1.1);
+                box-shadow: 0 0 24px rgba(255, 42, 109, 0.55);
+            }
+
+            .product-status {
+                display: inline-block;
+                padding: 4px 10px;
+                border-radius: 999px;
+                font-size: 0.75rem;
+                font-weight: 700;
+                letter-spacing: 0.8px;
+                text-transform: uppercase;
+                border: 1px solid;
+            }
+
+            .product-status.active {
+                color: #00e676;
+                border-color: #00c853;
+                background: rgba(0, 200, 83, 0.12);
+            }
+
+            .product-status.pending {
+                color: #ffc107;
+                border-color: #ffc107;
+                background: rgba(255, 193, 7, 0.12);
+            }
+
+            .product-status.rejected {
+                color: #ff5252;
+                border-color: #ff5252;
+                background: rgba(255, 82, 82, 0.12);
+            }
+
+            .admin-modal-content {
+                background: var(--card-bg);
+                border: 1px solid var(--neon-blue);
+                border-radius: 12px;
+                box-shadow: 0 0 30px rgba(5, 217, 232, 0.25);
+                color: var(--text-primary);
+            }
+
+            /* Use the available width on tablets and small laptops too, instead
+               of Bootstrap's 500px modal cap until the 1200px xl breakpoint. */
+            .modal-dialog.modal-xl {
+                max-width: 1140px;
+            }
+
+            .admin-modal-header,
+            .admin-modal-footer {
+                border-color: rgba(5, 217, 232, 0.35);
+            }
+
+            .admin-modal-header .modal-title {
+                color: var(--neon-blue);
+                font-weight: 700;
+                letter-spacing: 1.5px;
+                text-transform: uppercase;
+            }
+
+            .admin-label {
+                display: block;
+                color: var(--neon-blue);
+                font-size: 0.8rem;
+                font-weight: 700;
+                letter-spacing: 1.2px;
+                text-transform: uppercase;
+                margin-bottom: 6px;
+            }
+
+            .admin-input {
+                background: rgba(7, 1, 19, 0.85);
+                border: 1px solid rgba(5, 217, 232, 0.4);
+                color: #ffffff;
+                border-radius: 6px;
+            }
+
+            .admin-input:focus {
+                background: rgba(7, 1, 19, 0.95);
+                border-color: var(--neon-blue);
+                color: #ffffff;
+                box-shadow: 0 0 0 0.2rem rgba(5, 217, 232, 0.2);
+            }
+
+            .admin-input::placeholder {
+                color: rgba(184, 194, 204, 0.55);
+            }
+
+            .admin-input option {
+                background: #0d0221;
+                color: #ffffff;
+            }
+
+            .admin-input[type="file"] {
+                color: var(--text-secondary);
+            }
+
+            /* Responsive */
+            @media (max-width: 992px) {
+                .sidebar {
+                    width: 100%;
+                    height: auto;
+                    position: relative;
+                    border-right: none;
+                    border-bottom: 1px solid var(--neon-blue);
+                    box-shadow: 0 4px 18px rgba(5, 217, 232, 0.35);
+                }
+
+                .sidebar-header {
+                    padding: 12px 16px;
+                    border-bottom: 1px solid rgba(5, 217, 232, 0.3);
+                }
+
+                .sidebar-header h3 {
+                    margin-bottom: 0;
+                    font-size: 1.1rem;
+                }
+
+                /* Compact top navigation: keeps the admin content near the
+                   top of the screen instead of stacking eight full-width rows. */
+                .sidebar-menu {
+                    display: flex;
+                    gap: 4px;
+                    padding: 6px 8px;
+                    overflow-x: auto;
+                    -webkit-overflow-scrolling: touch;
+                    scrollbar-width: thin;
+                    scrollbar-color: rgba(5, 217, 232, 0.5) transparent;
+                }
+
+                .sidebar-menu::-webkit-scrollbar {
+                    height: 4px;
+                }
+
+                .sidebar-menu::-webkit-scrollbar-thumb {
+                    background: rgba(5, 217, 232, 0.45);
+                    border-radius: 4px;
+                }
+
+                .sidebar-menu li {
+                    flex: 0 0 auto;
+                }
+
+                .sidebar-menu li a {
+                    padding: 9px 12px;
+                    white-space: nowrap;
+                    border-left: none;
+                    border-bottom: 3px solid transparent;
+                    border-radius: 4px;
+                    font-size: 0.92rem;
+                }
+
+                .sidebar-menu li a i {
+                    width: auto;
+                    margin-right: 6px;
+                }
+
+                .sidebar-menu li a:hover,
+                .sidebar-menu li a.active {
+                    border-left: none;
+                    border-bottom: 3px solid var(--neon-pink);
+                }
+
+                .main-content {
+                    margin-left: 0;
+                    padding: 16px;
+                }
+
+                /* Let dense admin tables swipe sideways instead of clipping columns. */
+                div.cyber-table.table-responsive {
+                    overflow-x: auto;
+                    -webkit-overflow-scrolling: touch;
+                    scrollbar-width: thin;
+                    scrollbar-color: rgba(5, 217, 232, 0.55) rgba(7, 1, 19, 0.45);
+                }
+
+                div.cyber-table.table-responsive::-webkit-scrollbar {
+                    height: 6px;
+                }
+
+                div.cyber-table.table-responsive::-webkit-scrollbar-track {
+                    background: rgba(7, 1, 19, 0.45);
+                }
+
+                div.cyber-table.table-responsive::-webkit-scrollbar-thumb {
+                    background: rgba(5, 217, 232, 0.55);
+                    border-radius: 6px;
+                }
+
+                div.cyber-table.table-responsive > table {
+                    min-width: 720px;
+                    margin-bottom: 0;
+                }
+
+                div.cyber-table.table-responsive > table th {
+                    white-space: nowrap;
+                }
+
+                #pending-products div.cyber-table.table-responsive > table { min-width: 700px; }
+                #orders div.cyber-table.table-responsive > table { min-width: 680px; }
+                #users div.cyber-table.table-responsive > table { min-width: 640px; }
+                #products div.cyber-table.table-responsive > table { min-width: 840px; }
+                #product-listing div.cyber-table.table-responsive > table { min-width: 1020px; }
+                #order-report div.cyber-table.table-responsive > table { min-width: 720px; }
+
+                #dashboard .table-responsive {
+                    -webkit-overflow-scrolling: touch;
+                }
+
+                #dashboard .table-responsive > .cyber-table {
+                    min-width: 640px;
+                    margin-bottom: 0;
+                }
+            }
+
+            @media (max-width: 576px) {
+                .main-content {
+                    padding: 12px;
+                }
+
+                .header {
+                    padding: 14px 16px;
+                }
+
+                .header h2 {
+                    font-size: 1.4rem;
+                }
+
+                .dashboard-card {
+                    padding: 16px;
+                }
+
+                .card-value {
+                    font-size: 1.5rem;
+                }
+
+                .card-icon {
+                    font-size: 2rem;
+                }
+
+                .chart-container {
+                    height: 300px;
+                    padding: 22px 10px 10px;
+                }
+
+                .btn-add-product {
+                    width: 100%;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="wrapper">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="sidebar-header">
+                    <h3>VELORA ADMIN PANEL</h3>
+                </div>
+                <ul class="sidebar-menu">
+                    <li><a href="#" class="active" onclick="showSection('dashboard')"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="#" onclick="showSection('pending-products')"><i class="fas fa-clock"></i> Pending Products</a></li>
+                    <li><a href="#" onclick="showSection('product-listing')"><i class="fas fa-boxes"></i> Product Listing</a></li>
+                    <li><a href="#" onclick="showSection('orders')"><i class="fas fa-shopping-bag"></i> Orders</a></li>
+                    <li><a href="#" onclick="showSection('users')"><i class="fas fa-users"></i> User Report</a></li>
+                    <li><a href="#" onclick="showSection('products')"><i class="fas fa-box-open"></i> Product Report</a></li>
+                    <li><a href="#" onclick="showSection('order-report')"><i class="fas fa-file-alt"></i> Order Report</a></li>
+                    <li><a href="#" onclick="signOut(); return false;"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </div>
+
+            <!-- Main Content -->
+            <div class="main-content">
+                <!-- Dashboard Section -->
+                <div id="dashboard" class="content-section">
+                    <div class="header">
+                        <h2><i class="fas fa-tachometer-alt"></i> Dashboard</h2>
+                        <p class="mb-0">Welcome back, Admin</p>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 col-lg-3">
+                            <div class="dashboard-card">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="card-title">Total Income</h6>
+                                        <div class="card-value">Rs. <span id="total-income">&mdash;</span></div>
+                                    </div>
+                                    <i class="fas fa-money-bill-wave card-icon"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="dashboard-card">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="card-title">Total Orders</h6>
+                                        <div class="card-value"><span id="total-orders">&mdash;</span></div>
+                                    </div>
+                                    <i class="fas fa-shopping-bag card-icon"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="dashboard-card">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="card-title">Products Count</h6>
+                                        <div class="card-value"><span id="products-count">&mdash;</span></div>
+                                    </div>
+                                    <i class="fas fa-box card-icon"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="dashboard-card">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="card-title">Users Count</h6>
+                                        <div class="card-value"><span id="users-count">&mdash;</span></div>
+                                    </div>
+                                    <i class="fas fa-users card-icon"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="chart-container">
+                                <h6 class="card-title">Monthly Sales</h6>
+                                <canvas id="salesChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="chart-container">
+                                <h6 class="card-title">Products by Brand</h6>
+                                <canvas id="categoryChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="dashboard-card">
+                                <h6 class="card-title">Recent Orders</h6>
+                                <div class="table-responsive">
+                                    <table class="table cyber-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Order ID</th>
+                                                <th>Customer</th>
+                                                <th>Date</th>
+                                                <th>Amount</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="recent-orders-container">
+                                            <tr>
+                                                <td colspan="5" class="text-center py-4">Loading recent orders...</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pending Products Section -->
+                <div id="pending-products" class="content-section" style="display: none;">
+                    <div class="header">
+                        <h2><i class="fas fa-clock"></i> Pending Products</h2>
+                        <p class="mb-0">Products awaiting approval</p>
+                    </div>
+
+                    <div class="table-responsive cyber-table">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Image</th>
+                                    <th>Title</th>
+                                    <th>Price</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pending-products-container">
+                                <!-- Pending products will be loaded here -->
+                            </tbody>
+                        </table>
+
+                        <div id="pending-pagination" class="cyberpunk-pagination">
+                            <button id="pending-prev" class="cyberpunk-btn" disabled>
+                                <i class="fas fa-arrow-left"></i> Previous
+                            </button>
+                            <span id="pending-page-info" class="cyberpunk-page-info">Page 1</span>
+                            <button id="pending-next" class="cyberpunk-btn">
+                                Next <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Listing / Management Section -->
+                <div id="product-listing" class="content-section" style="display: none;">
+                    <div class="header d-flex flex-wrap justify-content-between align-items-center gap-3">
+                        <div>
+                            <h2><i class="fas fa-boxes"></i> Product Listing</h2>
+                            <p class="mb-0">Add products and manage every product in the store</p>
+                        </div>
+                        <button class="btn btn-add-product" onclick="openAddProductModal()">
+                            <i class="fas fa-plus-circle"></i> Add Product
+                        </button>
+                    </div>
+
+                    <div class="table-responsive cyber-table">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Image</th>
+                                    <th>Product</th>
+                                    <th>Color</th>
+                                    <th>Storage</th>
+                                    <th>Status</th>
+                                    <th>Price</th>
+                                    <th>Quantity</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="product-listing-container">
+                                <!-- All products (all statuses) will be loaded here -->
+                            </tbody>
+                        </table>
+
+                        <div id="product-listing-pagination" class="cyberpunk-pagination">
+                            <button id="product-listing-prev" class="cyberpunk-btn" disabled>
+                                <i class="fas fa-arrow-left"></i> Previous
+                            </button>
+                            <span id="product-listing-page-info" class="cyberpunk-page-info">Page 1</span>
+                            <button id="product-listing-next" class="cyberpunk-btn">
+                                Next <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Orders Section -->
+                <div id="orders" class="content-section" style="display: none;">
+                    <div class="header">
+                        <h2><i class="fas fa-shopping-bag"></i> Orders</h2>
+                        <p class="mb-0">Manage customer orders</p>
+                    </div>
+
+                    <div class="table-responsive cyber-table">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Products</th>
+                                    <th>Date</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="orders-container">
+                                <!-- Orders will be loaded here -->
+                            </tbody>
+                        </table>
+
+                        <div id="orders-pagination" class="cyberpunk-pagination">
+                            <button id="orders-prev" class="cyberpunk-btn" disabled>
+                                <i class="fas fa-arrow-left"></i> Previous
+                            </button>
+                            <span id="orders-page-info" class="cyberpunk-page-info">Page 1</span>
+                            <button id="orders-next" class="cyberpunk-btn">
+                                Next <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Users Section -->
+                <div id="users" class="content-section" style="display: none;">
+                    <div class="header">
+                        <h2><i class="fas fa-users"></i> User Report</h2>
+                        <p class="mb-0">Manage system users</p>
+                    </div>
+
+                    <div class="mb-3 text-end">
+                        <button class="btn btn-report" onclick="generateUserReport()">
+                            <i class="fas fa-file-pdf"></i> Generate Report
+                        </button>
+                    </div>
+
+                    <div class="table-responsive cyber-table">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>First Name</th>
+                                    <th>Last Name</th>
+                                    <th>Email</th>
+                                    <th>Joined Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="users-container">
+                                <!-- Users will be loaded here -->
+                            </tbody>
+                        </table>
+
+                        <div id="users-pagination" class="cyberpunk-pagination">
+                            <button id="users-prev" class="cyberpunk-btn" disabled>
+                                <i class="fas fa-arrow-left"></i> Previous
+                            </button>
+                            <span id="users-page-info" class="cyberpunk-page-info">Page 1</span>
+                            <button id="users-next" class="cyberpunk-btn">
+                                Next <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Velora Products Section -->
+                <div id="products" class="content-section" style="display: none;">
+                    <div class="header">
+                        <h2><i class="fas fa-box-open"></i> Product Report</h2>
+                        <p class="mb-0">Manage product inventory</p>
+                    </div>
+
+                    <div class="mb-3 text-end">
+                        <button class="btn btn-report" onclick="generateProductReport()">
+                            <i class="fas fa-file-pdf"></i> Generate Report
+                        </button>
+                    </div>
+
+                    <div class="table-responsive cyber-table">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Product Name</th>
+                                    <th>Color</th>
+                                    <th>Storage</th>
+                                    <th>Status</th>
+                                    <th>Price</th>
+                                    <th>Quantity</th>
+                                </tr>
+                            </thead>
+                            <tbody id="products-container">
+                                <!-- Products will be loaded here -->
+                            </tbody>
+                        </table>
+
+                        <div id="products-pagination" class="cyberpunk-pagination">
+                            <button id="products-prev" class="cyberpunk-btn" disabled>
+                                <i class="fas fa-arrow-left"></i> Previous
+                            </button>
+                            <span id="products-page-info" class="cyberpunk-page-info">Page 1</span>
+                            <button id="products-next" class="cyberpunk-btn">
+                                Next <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+
+                        <style>
+                            /* Cyberpunk Pagination Styles */
+                            .cyberpunk-pagination {
+                                margin-top: 1rem;
+                                text-align: center;
+                                display: flex;
+                                flex-wrap: wrap;
+                                justify-content: center;
+                                align-items: center;
+                                gap: 1.5rem;
+                                position: sticky;
+                                left: 0;
+                            }
+
+                            .cyberpunk-btn {
+                                background: rgba(5, 217, 232, 0.1);
+                                color: #05d9e8;
+                                border: 1px solid #05d9e8;
+                                padding: 0.5rem 1.5rem;
+                                font-family: 'Rajdhani', 'Orbitron', sans-serif;
+                                font-weight: 600;
+                                text-transform: uppercase;
+                                letter-spacing: 1px;
+                                cursor: pointer;
+                                transition: all 0.3s ease;
+                                position: relative;
+                                overflow: hidden;
+                                box-shadow: 0 0 10px rgba(5, 217, 232, 0.3);
+                            }
+
+                            .cyberpunk-btn:hover:not(:disabled) {
+                                background: #05d9e8;
+                                color: #0d0221;
+                                box-shadow: 0 0 15px rgba(5, 217, 232, 0.7);
+                                transform: translateY(-2px);
+                            }
+
+                            .cyberpunk-btn:disabled {
+                                opacity: 0.5;
+                                cursor: not-allowed;
+                                border-color: #ff2a6d;
+                                color: #ff2a6d;
+                            }
+
+                            .cyberpunk-btn::after {
+                                content: '';
+                                position: absolute;
+                                top: -50%;
+                                left: -60%;
+                                width: 200%;
+                                height: 200%;
+                                background: linear-gradient(
+                                    to right,
+                                    rgba(255, 255, 255, 0) 0%,
+                                    rgba(255, 255, 255, 0.1) 50%,
+                                    rgba(255, 255, 255, 0) 100%
+                                    );
+                                transform: rotate(30deg);
+                                transition: all 0.3s ease;
+                            }
+
+                            .cyberpunk-btn:hover:not(:disabled)::after {
+                                left: 100%;
+                            }
+
+                            .cyberpunk-page-info {
+                                color: #ff2a6d;
+                                font-family: 'Rajdhani', 'Orbitron', sans-serif;
+                                font-weight: 700;
+                                text-transform: uppercase;
+                                letter-spacing: 1px;
+                                min-width: 80px;
+                                display: inline-block;
+                                text-shadow: 0 0 5px rgba(255, 42, 109, 0.5);
+                            }
+
+                            .cyberpunk-btn i {
+                                margin: 0 0.5rem;
+                                font-size: 0.9em;
+                            }
+
+                            @media (max-width: 576px) {
+                                .cyberpunk-pagination {
+                                    gap: 0.6rem;
+                                    padding-top: 0.25rem;
+                                }
+
+                                .cyberpunk-btn {
+                                    padding: 0.5rem 0.9rem;
+                                    font-size: 0.82rem;
+                                }
+
+                                .cyberpunk-page-info {
+                                    min-width: 0;
+                                    font-size: 0.85rem;
+                                }
+                            }
+                        </style>
+
+                    </div>
+                </div>
+
+                <!-- Order Report Section -->
+                <div id="order-report" class="content-section" style="display: none;">
+                    <div class="header">
+                        <h2><i class="fas fa-file-alt"></i> Order Report</h2>
+                        <p class="mb-0">View and export order reports</p>
+                    </div>
+
+                    <div class="mb-3 text-end">
+                        <button class="btn btn-report" onclick="generateOrderReport()">
+                            <i class="fas fa-file-pdf"></i> Generate Report
+                        </button>
+                    </div>
+
+                    <div class="table-responsive cyber-table">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Customer</th>
+                                    <th>Products</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="order-report-container">
+                                <!-- Order reports will be loaded here -->
+                            </tbody>
+                        </table>
+
+                        <div id="order-report-pagination" class="cyberpunk-pagination">
+                            <button id="order-report-prev" class="cyberpunk-btn" disabled>
+                                <i class="fas fa-arrow-left"></i> Previous
+                            </button>
+                            <span id="order-report-page-info" class="cyberpunk-page-info">Page 1</span>
+                            <button id="order-report-next" class="cyberpunk-btn">
+                                Next <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Product Modal -->
+        <div class="modal fade" id="addProductModal" tabindex="-1" aria-labelledby="addProductModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+                <div class="modal-content admin-modal-content">
+                    <div class="modal-header admin-modal-header">
+                        <h5 class="modal-title" id="addProductModalLabel"><i class="fas fa-plus-circle me-2"></i>Add New Product</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="admin-label" for="ap-brand">Brand</label>
+                                <select id="ap-brand" class="form-select admin-input" onchange="loadAdminModels()">
+                                    <option value="0">SELECT BRAND</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="admin-label" for="ap-model">Model</label>
+                                <select id="ap-model" class="form-select admin-input">
+                                    <option value="0">SELECT MODEL</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="admin-label" for="ap-title">Title</label>
+                                <input type="text" id="ap-title" class="form-control admin-input" maxlength="250" placeholder="ENTER PRODUCT TITLE">
+                            </div>
+                            <div class="col-12">
+                                <label class="admin-label" for="ap-description">Description</label>
+                                <textarea id="ap-description" class="form-control admin-input" rows="3" maxlength="5000" placeholder="ENTER PRODUCT DESCRIPTION"></textarea>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="admin-label" for="ap-storage">Storage</label>
+                                <select id="ap-storage" class="form-select admin-input">
+                                    <option value="0">SELECT STORAGE</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="admin-label" for="ap-color">Color</label>
+                                <select id="ap-color" class="form-select admin-input">
+                                    <option value="0">SELECT COLOR</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="admin-label" for="ap-condition">Condition</label>
+                                <select id="ap-condition" class="form-select admin-input">
+                                    <option value="0">SELECT CONDITION</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="admin-label" for="ap-price">Price (Rs.)</label>
+                                <input type="number" id="ap-price" class="form-control admin-input" min="0.01" step="0.01" placeholder="0.00">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="admin-label" for="ap-qty">Quantity</label>
+                                <input type="number" id="ap-qty" class="form-control admin-input" min="1" step="1" value="1">
+                            </div>
+                            <div class="col-md-6 col-lg-4">
+                                <label class="admin-label" for="ap-img1">Image 1</label>
+                                <input type="file" id="ap-img1" class="form-control admin-input" accept="image/*">
+                            </div>
+                            <div class="col-md-6 col-lg-4">
+                                <label class="admin-label" for="ap-img2">Image 2</label>
+                                <input type="file" id="ap-img2" class="form-control admin-input" accept="image/*">
+                            </div>
+                            <div class="col-md-6 col-lg-4">
+                                <label class="admin-label" for="ap-img3">Image 3</label>
+                                <input type="file" id="ap-img3" class="form-control admin-input" accept="image/*">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer admin-modal-footer">
+                        <button type="button" class="btn btn-reject" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-approve" id="ap-submit" onclick="submitAdminProduct()">
+                            <i class="fas fa-save"></i> Save Product
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bootstrap JS -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        <script>
+                            // Show section function
+                            function showSection(sectionId) {
+                                // Hide all sections
+                                document.querySelectorAll('.content-section').forEach(section => {
+                                    section.style.display = 'none';
+                                });
+
+                                // Show selected section
+                                document.getElementById(sectionId).style.display = 'block';
+
+                                // Update active menu item
+                                document.querySelectorAll('.sidebar-menu a').forEach(link => {
+                                    link.classList.remove('active');
+                                });
+                                const links = document.querySelectorAll('.sidebar-menu a');
+                                const trigger = (typeof event !== 'undefined' && event && event.currentTarget && event.currentTarget.classList)
+                                        ? event.currentTarget
+                                        : [...links].find(link => (link.getAttribute('onclick') || '').includes(`showSection('${sectionId}')`));
+                                if (trigger) {
+                                    trigger.classList.add('active');
+                                }
+
+                                // Load data for the section if needed
+                                if (sectionId === 'dashboard') {
+                                    loadDashboard();
+                                } else if (sectionId === 'pending-products') {
+                                    loadPendingProducts();
+                                } else if (sectionId === 'product-listing') {
+                                    loadProductListingPage();
+                                } else if (sectionId === 'orders') {
+                                    loadOrders();
+                                } else if (sectionId === 'users') {
+                                    loadUsers();
+                                } else if (sectionId === 'products') {
+                                    loadProducts();
+                                } else if (sectionId === 'order-report') {
+                                    loadOrderReports();
+                                }
+                            }
+
+                            const CATEGORY_COLORS = ['#ff2a6d', '#05d9e8', '#d300c5', '#00c853', '#ffab00', '#7c4dff', '#00bfa5', '#ff6d00', '#2962ff', '#c51162'];
+                            let salesChartInstance = null;
+                            let categoryChartInstance = null;
+
+                            function formatAmount(value) {
+                                return new Intl.NumberFormat('en-US', {
+                                    minimumFractionDigits: 2,
+                                    maximumFractionDigits: 2
+                                }).format(Number(value) || 0);
+                            }
+
+                            function formatMoney(value) {
+                                return 'Rs. ' + formatAmount(value);
+                            }
+
+                            function formatNumber(value) {
+                                return new Intl.NumberFormat('en-US').format(Number(value) || 0);
+                            }
+
+                            function renderSalesChart(labels, values) {
+                                const canvas = document.getElementById('salesChart');
+                                if (!canvas || typeof Chart === 'undefined') {
+                                    return;
+                                }
+                                if (salesChartInstance) {
+                                    salesChartInstance.data.labels = labels;
+                                    salesChartInstance.data.datasets[0].data = values;
+                                    salesChartInstance.update();
+                                    return;
+                                }
+                                salesChartInstance = new Chart(canvas.getContext('2d'), {
+                                    type: 'line',
+                                    data: {
+                                        labels: labels,
+                                        datasets: [{
+                                                label: 'Monthly Sales (Rs.)',
+                                                data: values,
+                                                borderColor: '#05d9e8',
+                                                backgroundColor: 'rgba(5, 217, 232, 0.1)',
+                                                borderWidth: 2,
+                                                tension: 0.4,
+                                                fill: true
+                                            }]
+                                    },
+                                    options: {
+                                        responsive: true,
+                                        maintainAspectRatio: false,
+                                        plugins: {
+                                            legend: {
+                                                labels: {
+                                                    color: '#ffffff'
+                                                }
+                                            },
+                                            tooltip: {
+                                                callbacks: {
+                                                    label: function (context) {
+                                                        return formatMoney(context.parsed.y);
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        scales: {
+                                            y: {
+                                                beginAtZero: true,
+                                                grid: {
+                                                    color: 'rgba(255, 255, 255, 0.1)'
+                                                },
+                                                ticks: {
+                                                    color: '#ffffff'
+                                                }
+                                            },
+                                            x: {
+                                                grid: {
+                                                    color: 'rgba(255, 255, 255, 0.1)'
+                                                },
+                                                ticks: {
+                                                    color: '#ffffff'
+                                                }
+                                            }
+                                        }
+                                    }
+                                });
+                            }
+
+                            function renderCategoryChart(labels, values) {
+                                const canvas = document.getElementById('categoryChart');
+                                if (!canvas || typeof Chart === 'undefined') {
+                                    return;
+                                }
+                                const colors = labels.map(function (_, index) {
+                                    return CATEGORY_COLORS[index % CATEGORY_COLORS.length];
+                                });
+                                if (categoryChartInstance) {
+                                    categoryChartInstance.data.labels = labels;
+                                    categoryChartInstance.data.datasets[0].data = values;
+                                    categoryChartInstance.data.datasets[0].backgroundColor = colors;
+                                    categoryChartInstance.update();
+                                    return;
+                                }
+                                categoryChartInstance = new Chart(canvas.getContext('2d'), {
+                                    type: 'doughnut',
+                                    data: {
+                                        labels: labels,
+                                        datasets: [{
+                                                data: values,
+                                                backgroundColor: colors,
+                                                borderColor: '#0d0221',
+                                                borderWidth: 2
+                                            }]
+                                    },
+                                    options: {
+                                        responsive: true,
+                                        maintainAspectRatio: false,
+                                        plugins: {
+                                            legend: {
+                                                position: 'right',
+                                                labels: {
+                                                    color: 'white',
+                                                    font: {
+                                                        family: "'Rajdhani', 'Orbitron', sans-serif"
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        elements: {
+                                            arc: {
+                                                borderColor: '#0d0221'
+                                            }
+                                        }
+                                    }
+                                });
+                            }
+
+                            function orderStatusBadge(status) {
+                                const normalized = String(status || '').toLowerCase();
+                                let badgeClass = 'bg-secondary';
+                                if (normalized === 'delivered') {
+                                    badgeClass = 'bg-success';
+                                } else if (normalized === 'paid') {
+                                    badgeClass = 'bg-info';
+                                } else if (normalized === 'pending') {
+                                    badgeClass = 'bg-warning';
+                                }
+                                return `<span class="badge ${badgeClass}">${escapeHtml(status || 'Unknown')}</span>`;
+                            }
+
+                            async function loadDashboard() {
+                                try {
+                                    const response = await fetch('GetDashboard');
+                                    if (!response.ok) {
+                                        throw new Error('Network response was not ok');
+                                    }
+
+                                    const json = await response.json();
+                                    if (!json.status) {
+                                        throw new Error(json.message || 'Unable to load dashboard');
+                                    }
+
+                                    document.getElementById('total-income').textContent = formatAmount(json.totalIncome);
+                                    document.getElementById('total-orders').textContent = formatNumber(json.totalOrders);
+                                    document.getElementById('products-count').textContent = formatNumber(json.totalProducts);
+                                    document.getElementById('users-count').textContent = formatNumber(json.totalUsers);
+
+                                    const monthly = json.monthlySales || [];
+                                    renderSalesChart(
+                                            monthly.map(item => item.month),
+                                            monthly.map(item => item.amount)
+                                            );
+
+                                    const categories = json.categories || [];
+                                    renderCategoryChart(
+                                            categories.map(item => item.name),
+                                            categories.map(item => item.count)
+                                            );
+
+                                    const container = document.getElementById('recent-orders-container');
+                                    const orders = json.recentOrders || [];
+                                    if (orders.length === 0) {
+                                        container.innerHTML = `
+                                            <tr>
+                                                <td colspan="5" class="text-center py-4">No orders found</td>
+                                            </tr>
+                                        `;
+                                    } else {
+                                        container.innerHTML = orders.map(order => `
+                                            <tr>
+                                                <td>#${String(order.id).padStart(5, '0')}</td>
+                                                <td>${escapeHtml(order.customer)}</td>
+                                                <td>${escapeHtml(order.createdAt)}</td>
+                                                <td>${formatMoney(order.amount)}</td>
+                                                <td>${orderStatusBadge(order.status)}</td>
+                                            </tr>
+                                        `).join('');
+                                    }
+                                } catch (error) {
+                                    console.error("Error loading dashboard:", error);
+                                    new Notification().error({message: "Error loading dashboard"});
+                                    const container = document.getElementById('recent-orders-container');
+                                    if (container && (!container.children.length || container.textContent.includes('Loading recent orders'))) {
+                                        container.innerHTML = `
+                                            <tr>
+                                                <td colspan="5" class="text-center py-4">Unable to load dashboard</td>
+                                            </tr>
+                                        `;
+                                    }
+                                }
+                            }
+
+                            function escapeHtml(value) {
+                                return String(value === null || value === undefined ? "" : value)
+                                        .replace(/&/g, "&amp;")
+                                        .replace(/</g, "&lt;")
+                                        .replace(/>/g, "&gt;")
+                                        .replace(/"/g, "&quot;")
+                                        .replace(/'/g, "&#39;");
+                            }
+
+                            // Load pending products (status_id = 1)
+                            async function loadPendingProducts(page = 1) {
+                                try {
+                                    const response = await fetch(`GetPendingProducts?page=${page}`);
+                                    if (!response.ok)
+                                        throw new Error("Network response was not ok");
+
+                                    const json = await response.json();
+                                    const container = document.getElementById('pending-products-container');
+                                    container.innerHTML = '';
+
+                                    if (json.status && json.products.length > 0) {
+                                        json.products.forEach(product => {
+                                            const row = `
+                                <tr>
+                                    <td>${product.id}</td>
+                                    <td>
+                                        <img src="product-images/${product.id}/image1.png" 
+                                             alt="${escapeHtml(product.title)}" 
+                                             class="product-img">
+                                    </td>
+                                    <td>${escapeHtml(product.title)}</td>
+                                    <td>Rs. ${new Intl.NumberFormat("en-US", {minimumFractionDigits: 2}).format(product.price)}</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-approve me-2" onclick="approveProduct(${product.id})">
+                                            <i class="fas fa-check"></i> Approve
+                                        </button>
+                                        <button class="btn btn-sm btn-reject" onclick="rejectProduct(${product.id})">
+                                            <i class="fas fa-times"></i> Reject
+                                        </button>
+                                    </td>
+                                </tr>
+                            `;
+                                            container.insertAdjacentHTML('beforeend', row);
+                                        });
+                                    } else {
+                                        container.innerHTML = `
+                            <tr>
+                                <td colspan="5" class="text-center py-4">No pending products found</td>
+                            </tr>
+                        `;
+                                    }
+                                    updatePager('pending', json.currentPage || page, json.total || 0, 8);
+                                } catch (error) {
+                                    console.error("Error loading pending products:", error);
+                                    new Notification().error({message: "Error loading pending products"});
+                                }
+                            }
+
+                            // Load orders
+                            async function loadOrders(page = 1) {
+                                try {
+                                    const response = await fetch(`GetOrders?page=${page}`);
+                                    if (!response.ok)
+                                        throw new Error("Network response was not ok");
+
+                                    const json = await response.json();
+                                    const container = document.getElementById('orders-container');
+                                    container.innerHTML = '';
+
+                                    if (json.status && json.orders.length > 0) {
+                                        json.orders.forEach(order => {
+                                            // Format product list
+                                            const productsList = order.products.map(product =>
+                                                    `${escapeHtml(product.title)} (Qty: ${product.quantity}, Status: ${escapeHtml(product.status)})`
+                                            ).join('<br>');
+
+                                            // Format order ID with #000 prefix
+                                            const formattedOrderId = `#${String(order.id).padStart(3, '0')}`;
+
+                                            // Create row HTML
+                                            const row = `
+                                            <tr>
+                                                <td>${formattedOrderId}</td>
+                                                <td>${productsList}</td>
+                                                <td>${escapeHtml(order.createdAt)}</td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-deliver" onclick="markAsDelivered(${order.id})">
+                                                        <i class="fas fa-truck"></i> Update Status
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        `;
+                                            container.insertAdjacentHTML('beforeend', row);
+                                        });
+                                    } else {
+                                        container.innerHTML = `
+                                            <tr>
+                                                <td colspan="4" class="text-center py-4">No orders found</td>
+                                            </tr>
+                                        `;
+                                    }
+                                    updatePager('orders', json.currentPage || page, json.total || 0, 8);
+                                } catch (error) {
+                                    console.error("Error loading orders:", error);
+                                    new Notification().error({message: "Error loading orders"});
+                                }
+                            }
+
+
+                            // Load users
+                            async function loadUsers(page = 1) {
+                                try {
+                                    const response = await fetch(`GetUsers?page=${page}`);
+                                    if (!response.ok)
+                                        throw new Error("Network response was not ok");
+
+                                    const json = await response.json();
+                                    const container = document.getElementById('users-container');
+                                    container.innerHTML = '';
+
+                                    if (json.status && json.users.length > 0) {
+                                        json.users.forEach(user => {
+                                            const row = `
+                                <tr>
+                                    <td>${user.id}</td>
+                                    <td>${escapeHtml(user.first_name)}</td>
+                                    <td>${escapeHtml(user.last_name)}</td>
+                                    <td>${escapeHtml(user.email)}</td>
+                                    <td>${escapeHtml(user.createdAt)}</td>
+                                </tr>
+                            `;
+                                            container.insertAdjacentHTML('beforeend', row);
+                                        });
+                                    } else {
+                                        container.innerHTML = `
+                            <tr>
+                                <td colspan="4" class="text-center py-4">No users found</td>
+                            </tr>
+                        `;
+                                    }
+                                    updatePager('users', json.currentPage || page, json.total || 0, 8);
+                                } catch (error) {
+                                    console.error("Error loading users:", error);
+                                    new Notification().error({message: "Error loading users"});
+                                }
+                            }
+
+                            // Load products
+                            async function loadProducts(page = 1) {
+                                try {
+                                    const response = await fetch(`GetProducts?page=${page}`);
+                                    if (!response.ok)
+                                        throw new Error("Network response was not ok");
+
+                                    const json = await response.json();
+                                    const container = document.getElementById('products-container');
+                                    container.innerHTML = '';
+
+                                    if (json.status && json.products.length > 0) {
+                                        json.products.forEach(product => {
+                                            const row = `
+                                            <tr>
+                                              <td>${product.id}</td>
+                                              <td>${escapeHtml(product.title)}</td>
+                                              <td>${product.color ? escapeHtml(product.color.value) : ''}</td>
+                                              <td>${product.storage ? escapeHtml(product.storage.value) : ''}</td>
+                                              <td>${product.status ? escapeHtml(product.status.value) : ''}</td>
+                                              <td>Rs. ${new Intl.NumberFormat("en-US", {minimumFractionDigits: 2}).format(product.price)}</td>
+                                              <td>${product.qty}</td>
+                                            </tr>
+                                          `;
+                                            container.insertAdjacentHTML('beforeend', row);
+                                        });
+                                    } else {
+                                        container.innerHTML = `
+                                            <tr>
+                                              <td colspan="7" class="text-center py-4">No products found</td>
+                                            </tr>
+                                          `;
+                                    }
+                                    updatePager('products', json.currentPage || page, json.total || 0, 8);
+                                } catch (error) {
+                                    console.error("Error loading products:", error);
+                                    new Notification().error({message: "Error loading products"});
+                                }
+                            }
+
+                            let adminProductOptions = null;
+                            let adminProductOptionsPromise = null;
+
+                            function productStatusBadge(status) {
+                                const normalized = String(status || '').toLowerCase();
+                                let badgeClass = 'pending';
+                                if (normalized === 'active') {
+                                    badgeClass = 'active';
+                                } else if (normalized === 'rejected') {
+                                    badgeClass = 'rejected';
+                                }
+                                return `<span class="product-status ${badgeClass}">${escapeHtml(status || 'Unknown')}</span>`;
+                            }
+
+                            async function loadProductListingPage(page = 1) {
+                                try {
+                                    const response = await fetch(`GetProducts?page=${page}`);
+                                    if (!response.ok) {
+                                        throw new Error("Network response was not ok");
+                                    }
+
+                                    const json = await response.json();
+                                    const container = document.getElementById('product-listing-container');
+                                    container.innerHTML = '';
+
+                                    if (json.status && json.products && json.products.length > 0) {
+                                        json.products.forEach(product => {
+                                            const statusValue = product.status ? product.status.value : 'Unknown';
+                                            const normalized = statusValue.toLowerCase();
+                                            const brandName = product.model && product.model.brand ? product.model.brand.name : '';
+                                            const modelName = product.model ? product.model.name : '';
+                                            const meta = [brandName, modelName]
+                                                    .filter(Boolean)
+                                                    .map(escapeHtml)
+                                                    .join(' / ');
+
+                                            let actions = '';
+                                            if (normalized === 'pending') {
+                                                actions = `
+                                                    <button class="btn btn-sm btn-approve me-2" onclick="approveProduct(${product.id})">
+                                                        <i class="fas fa-check"></i> Approve
+                                                    </button>
+                                                    <button class="btn btn-sm btn-reject" onclick="rejectProduct(${product.id})">
+                                                        <i class="fas fa-times"></i> Reject
+                                                    </button>`;
+                                            } else if (normalized === 'rejected') {
+                                                actions = `
+                                                    <button class="btn btn-sm btn-approve" onclick="approveProduct(${product.id})">
+                                                        <i class="fas fa-check"></i> Approve
+                                                    </button>`;
+                                            } else {
+                                                actions = `
+                                                    <button class="btn btn-sm btn-reject" onclick="rejectProduct(${product.id})">
+                                                        <i class="fas fa-ban"></i> Reject
+                                                    </button>`;
+                                            }
+
+                                            const row = `
+                                                <tr>
+                                                    <td>${product.id}</td>
+                                                    <td>
+                                                        <img src="product-images/${product.id}/image1.png"
+                                                             alt="${escapeHtml(product.title)}"
+                                                             class="product-img">
+                                                    </td>
+                                                    <td>
+                                                        <div class="fw-bold">${escapeHtml(product.title)}</div>
+                                                        ${meta ? `<div class="small" style="color: var(--text-secondary);">${meta}</div>` : ''}
+                                                    </td>
+                                                    <td>${product.color ? escapeHtml(product.color.value) : ''}</td>
+                                                    <td>${product.storage ? escapeHtml(product.storage.value) : ''}</td>
+                                                    <td>${productStatusBadge(statusValue)}</td>
+                                                    <td>Rs. ${formatAmount(product.price)}</td>
+                                                    <td>${product.qty}</td>
+                                                    <td class="text-nowrap">${actions}</td>
+                                                </tr>
+                                            `;
+                                            container.insertAdjacentHTML('beforeend', row);
+                                        });
+                                    } else {
+                                        container.innerHTML = `
+                                            <tr>
+                                                <td colspan="9" class="text-center py-4">No products found</td>
+                                            </tr>
+                                        `;
+                                    }
+                                    updatePager('product-listing', json.currentPage || page, json.total || 0, 8);
+                                } catch (error) {
+                                    console.error("Error loading product listing:", error);
+                                    new Notification().error({message: "Error loading product listing"});
+                                }
+                            }
+
+                            function fillAdminProductSelect(selectId, items, property) {
+                                const select = document.getElementById(selectId);
+                                if (!select) {
+                                    return;
+                                }
+                                while (select.options.length > 1) {
+                                    select.remove(1);
+                                }
+                                (items || []).forEach(item => {
+                                    const option = document.createElement('option');
+                                    option.value = item.id;
+                                    option.textContent = item[property];
+                                    select.appendChild(option);
+                                });
+                            }
+
+                            async function ensureAdminProductOptions() {
+                                if (adminProductOptions) {
+                                    return adminProductOptions;
+                                }
+                                if (!adminProductOptionsPromise) {
+                                    adminProductOptionsPromise = fetch("LoadProdcutData")
+                                            .then(response => {
+                                                if (!response.ok) {
+                                                    throw new Error("HTTP " + response.status);
+                                                }
+                                                return response.json();
+                                            })
+                                            .then(json => {
+                                                if (!json.status) {
+                                                    throw new Error(json.message || "Unable to load product options");
+                                                }
+                                                adminProductOptions = json;
+                                                fillAdminProductSelect("ap-brand", json.brandList, "name");
+                                                fillAdminProductSelect("ap-storage", json.storageList, "value");
+                                                fillAdminProductSelect("ap-color", json.colorList, "value");
+                                                fillAdminProductSelect("ap-condition", json.qualityList, "value");
+                                                return json;
+                                            })
+                                            .catch(error => {
+                                                adminProductOptionsPromise = null;
+                                                throw error;
+                                            });
+                                }
+                                return adminProductOptionsPromise;
+                            }
+
+                            function loadAdminModels() {
+                                const brandId = parseInt(document.getElementById("ap-brand").value, 10) || 0;
+                                const modelSelect = document.getElementById("ap-model");
+                                if (!modelSelect) {
+                                    return;
+                                }
+                                while (modelSelect.options.length > 1) {
+                                    modelSelect.remove(1);
+                                }
+                                modelSelect.value = "0";
+                                if (!adminProductOptions || brandId === 0) {
+                                    return;
+                                }
+                                (adminProductOptions.modelList || []).forEach(model => {
+                                    if (model.brand && model.brand.id === brandId) {
+                                        const option = document.createElement("option");
+                                        option.value = model.id;
+                                        option.textContent = model.name;
+                                        modelSelect.appendChild(option);
+                                    }
+                                });
+                            }
+
+                            function resetAddProductForm() {
+                                ["ap-title", "ap-description", "ap-price", "ap-img1", "ap-img2", "ap-img3"].forEach(id => {
+                                    const element = document.getElementById(id);
+                                    if (element) {
+                                        element.value = "";
+                                    }
+                                });
+                                const qty = document.getElementById("ap-qty");
+                                if (qty) {
+                                    qty.value = "1";
+                                }
+                                ["ap-brand", "ap-model", "ap-storage", "ap-color", "ap-condition"].forEach(id => {
+                                    const element = document.getElementById(id);
+                                    if (element) {
+                                        element.value = "0";
+                                    }
+                                });
+                                const modelSelect = document.getElementById("ap-model");
+                                if (modelSelect) {
+                                    while (modelSelect.options.length > 1) {
+                                        modelSelect.remove(1);
+                                    }
+                                }
+                                const submit = document.getElementById("ap-submit");
+                                if (submit) {
+                                    submit.disabled = false;
+                                }
+                            }
+
+                            function openAddProductModal() {
+                                resetAddProductForm();
+                                const modalElement = document.getElementById("addProductModal");
+                                if (!modalElement || typeof bootstrap === "undefined") {
+                                    new Notification().error({message: "Unable to open the product form"});
+                                    return;
+                                }
+                                bootstrap.Modal.getOrCreateInstance(modalElement).show();
+                                ensureAdminProductOptions().catch(error => {
+                                    console.error("Error loading product options:", error);
+                                    new Notification().error({message: "Unable to load product options"});
+                                });
+                            }
+
+                            async function submitAdminProduct() {
+                                const popup = new Notification();
+                                const button = document.getElementById("ap-submit");
+                                const brandId = document.getElementById("ap-brand").value;
+                                const modelId = document.getElementById("ap-model").value;
+                                const title = document.getElementById("ap-title").value.trim();
+                                const description = document.getElementById("ap-description").value.trim();
+                                const storageId = document.getElementById("ap-storage").value;
+                                const colorId = document.getElementById("ap-color").value;
+                                const conditionId = document.getElementById("ap-condition").value;
+                                const price = document.getElementById("ap-price").value;
+                                const qty = document.getElementById("ap-qty").value;
+                                const image1 = document.getElementById("ap-img1").files[0];
+                                const image2 = document.getElementById("ap-img2").files[0];
+                                const image3 = document.getElementById("ap-img3").files[0];
+
+                                if (brandId === "0") {
+                                    popup.error({message: "Please select a brand!"});
+                                    return;
+                                }
+                                if (modelId === "0") {
+                                    popup.error({message: "Please select a model!"});
+                                    return;
+                                }
+                                if (!title) {
+                                    popup.error({message: "Product title is required"});
+                                    return;
+                                }
+                                if (!description) {
+                                    popup.error({message: "Product description is required"});
+                                    return;
+                                }
+                                if (storageId === "0") {
+                                    popup.error({message: "Please select a valid storage"});
+                                    return;
+                                }
+                                if (colorId === "0") {
+                                    popup.error({message: "Please select a valid color"});
+                                    return;
+                                }
+                                if (conditionId === "0") {
+                                    popup.error({message: "Please select a valid condition"});
+                                    return;
+                                }
+                                if (!(parseFloat(price) > 0)) {
+                                    popup.error({message: "Enter a valid price greater than 0"});
+                                    return;
+                                }
+                                if (!(parseInt(qty, 10) >= 1)) {
+                                    popup.error({message: "Enter a valid quantity greater than 0"});
+                                    return;
+                                }
+                                if (!image1 || !image2 || !image3) {
+                                    popup.error({message: "All three product images are required"});
+                                    return;
+                                }
+
+                                const form = new FormData();
+                                form.append("brandId", brandId);
+                                form.append("modelId", modelId);
+                                form.append("title", title);
+                                form.append("description", description);
+                                form.append("storageId", storageId);
+                                form.append("colorId", colorId);
+                                form.append("conditionId", conditionId);
+                                form.append("price", price);
+                                form.append("qty", qty);
+                                form.append("image1", image1);
+                                form.append("image2", image2);
+                                form.append("image3", image3);
+
+                                button.disabled = true;
+                                try {
+                                    const response = await fetch("SaveProduct", {
+                                        method: "POST",
+                                        body: form
+                                    });
+                                    let json = null;
+                                    try {
+                                        json = await response.json();
+                                    } catch (ignored) {
+                                        json = null;
+                                    }
+
+                                    if (response.ok && json && json.status) {
+                                        popup.success({message: json.message || "Product added successfully"});
+                                        bootstrap.Modal.getOrCreateInstance(document.getElementById("addProductModal")).hide();
+                                        resetAddProductForm();
+                                        loadProductListingPage(1);
+                                        loadProducts(1);
+                                    } else {
+                                        popup.error({message: (json && json.message) || "Unable to save the product. Please try again."});
+                                    }
+                                } catch (error) {
+                                    console.error("Error saving product:", error);
+                                    popup.error({message: "Unable to save the product. Please try again."});
+                                } finally {
+                                    button.disabled = false;
+                                }
+                            }
+
+                            function refreshProductManagementViews() {
+                                loadPendingProducts(adminPagers['pending'] || 1);
+                                loadProductListingPage(adminPagers['product-listing'] || 1);
+                                loadProducts(adminPagers['products'] || 1);
+                            }
+
+                            // Load order reports
+                            async function loadOrderReports(page = 1) {
+                                try {
+                                    const response = await fetch(`GetOrderReports?page=${page}`);
+                                    if (!response.ok) {
+                                        throw new Error("Network response was not ok");
+                                    }
+
+                                    const json = await response.json();
+                                    const container = document.getElementById('order-report-container');
+                                    container.innerHTML = '';
+
+                                    if (json.status && json.orders.length > 0) {
+                                        json.orders.forEach(order => {
+                                            // Format products list with quantities and statuses
+                                            const productsList = order.products.map(product =>
+                                                    `${escapeHtml(product.title)} (Qty: ${product.quantity}, Status: ${escapeHtml(product.status)})`
+                                            ).join('<br>');
+
+                                            const formattedOrderId = `#${String(order.id).padStart(3, '0')}`;
+
+                                            // Format date
+                                            const orderDate = new Date(order.createdAt);
+                                            const formattedDate = orderDate.toLocaleDateString('en-US', {
+                                                year: 'numeric',
+                                                month: 'short',
+                                                day: 'numeric'
+                                            });
+
+                                            const customerName = `${order.user.first_name} ${order.user.last_name}`;
+
+                                            const row = `
+                                                <tr>
+                                                    <td>${formattedOrderId}</td>
+                                                    <td>${escapeHtml(customerName)}</td>
+                                                    <td>${productsList}</td>
+                                                    <td>${formattedDate}</td>
+                                                </tr>
+                                            `;
+                                            container.insertAdjacentHTML('beforeend', row);
+                                        });
+                                    } else {
+                                        container.innerHTML = `
+                                        <tr>
+                                            <td colspan="5" class="text-center py-4">No orders found</td>
+                                        </tr>
+                                    `;
+                                    }
+                                    updatePager('order-report', json.currentPage || page, json.total || 0, 8);
+                                } catch (error) {
+                                    console.error("Error loading order reports:", error);
+                                    new Notification().error({message: "Error loading order reports"});
+                                }
+                            }
+
+                            // Shared pagination controls (same look and 8-per-page size
+                            // as the Product Report).
+                            const adminPagers = {};
+
+                            function initPager(key, loader) {
+                                adminPagers[key] = 1;
+                                document.getElementById(key + '-prev').addEventListener('click', () => {
+                                    if (adminPagers[key] > 1) {
+                                        loader(adminPagers[key] - 1);
+                                    }
+                                });
+                                document.getElementById(key + '-next').addEventListener('click', () => {
+                                    loader(adminPagers[key] + 1);
+                                });
+                            }
+
+                            function updatePager(key, page, total, pageSize) {
+                                const lastPage = Math.max(1, Math.ceil(total / pageSize));
+                                adminPagers[key] = page;
+                                document.getElementById(key + '-page-info').textContent = `Page ${page}`;
+                                document.getElementById(key + '-prev').disabled = page <= 1;
+                                document.getElementById(key + '-next').disabled = page >= lastPage;
+                            }
+
+                            initPager('pending', loadPendingProducts);
+                            initPager('orders', loadOrders);
+                            initPager('users', loadUsers);
+                            initPager('products', loadProducts);
+                            initPager('product-listing', loadProductListingPage);
+                            initPager('order-report', loadOrderReports);
+
+                            // Initial load
+                            loadProducts();
+
+                            // Approve product
+                            async function approveProduct(productId) {
+                                try {
+                                    const response = await fetch(`ApproveProduct?id=${productId}`, {method: "POST"});
+                                    if (!response.ok)
+                                        throw new Error("Network response was not ok");
+
+                                    const json = await response.json();
+                                    if (json.status) {
+                                        new Notification().success({message: json.message});
+                                        refreshProductManagementViews();
+                                    } else {
+                                        new Notification().error({message: json.message});
+                                    }
+                                } catch (error) {
+                                    console.error("Error approving product:", error);
+                                    new Notification().error({message: "Error approving product"});
+                                }
+                            }
+
+                            // Reject product
+                            async function rejectProduct(productId) {
+                                try {
+                                    const response = await fetch(`RejectProduct?id=${productId}`, {method: "POST"});
+                                    if (!response.ok)
+                                        throw new Error("Network response was not ok");
+
+                                    const json = await response.json();
+                                    if (json.status) {
+                                        new Notification().success({message: json.message});
+                                        refreshProductManagementViews();
+                                    } else {
+                                        new Notification().error({message: json.message});
+                                    }
+                                } catch (error) {
+                                    console.error("Error rejecting product:", error);
+                                    new Notification().error({message: "Error rejecting product"});
+                                }
+                            }
+
+                            // Mark order as delivered
+                            async function markAsDelivered(orderId) {
+                                try {
+                                    const response = await fetch(`MarkAsDelivered?id=${orderId}`, {method: "POST"});
+                                    if (!response.ok)
+                                        throw new Error("Network response was not ok");
+
+                                    const json = await response.json();
+                                    if (json.status) {
+                                        new Notification().success({message: json.message});
+                                        loadOrders(adminPagers['orders']);
+                                    } else {
+                                        new Notification().error({message: json.message});
+                                    }
+                                } catch (error) {
+                                    console.error("Error marking order as delivered:", error);
+                                    new Notification().error({message: "Error marking order as delivered"});
+                                }
+                            }
+
+                            // Generate reports (these would trigger PDF generation on the server)
+                            function generateUserReport() {
+                                window.open("GenerateUserReport", "_blank");
+                            }
+
+                            function generateProductReport() {
+                                window.open("GenerateProductReport", "_blank");
+                            }
+
+                            function generateOrderReport() {
+                                window.open("GenerateOrderReport", "_blank");
+                            }
+
+                            // Initialize the page
+                            document.addEventListener('DOMContentLoaded', function () {
+                                // Load dashboard by default
+                                showSection('dashboard');
+                            });
+        </script>
+        <script src="assets/js/notification.js"></script>
+        <script src="assets/js/admin-sign-out.js?v=20261218-1"></script>
+    </body>
+</html>

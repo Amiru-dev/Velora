@@ -1,0 +1,2356 @@
+<!doctype html>
+<html class="no-js" lang="en">
+
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>Velora</title>
+        <meta name="robots" content="noindex, follow" />
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <!-- Favicon -->
+        <link rel="icon" type="image/png" href="assets/images/favicon.png">
+
+        <!-- CSS
+        ============================================ -->
+
+        <!-- Bootstrap CSS -->
+        <link rel="stylesheet" href="assets/css/vendor/bootstrap.min.css">
+        <link rel="stylesheet" href="assets/css/vendor/font-awesome.css">
+        <link rel="stylesheet" href="assets/css/vendor/flaticon/flaticon.css">
+        <link rel="stylesheet" href="assets/css/vendor/slick.css">
+        <link rel="stylesheet" href="assets/css/vendor/slick-theme.css">
+        <link rel="stylesheet" href="assets/css/vendor/jquery-ui.min.css">
+        <link rel="stylesheet" href="assets/css/vendor/sal.css">
+        <link rel="stylesheet" href="assets/css/vendor/magnific-popup.css">
+        <link rel="stylesheet" href="assets/css/vendor/base.css">
+        <link rel="stylesheet" href="assets/css/style.min.css?v=20261220-1">
+
+        <link rel="stylesheet" href="assets/css/notification.css">
+
+        <!-- Font Awesome -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+        <style>
+            :root {
+                --neon-pink: #ff2a6d;
+                --neon-blue: #05d9e8; /* Cyan blue */
+                --neon-purple: #d300c5;
+                --dark-bg: #0d0221;
+                --darker-bg: #070113;
+                --card-bg: #1a1a2e;
+                --text-primary: #ffffff;
+                --text-secondary: #b8c2cc;
+                --glow: 0 0 10px rgba(5, 217, 232, 0.7), 0 0 20px rgba(5, 217, 232, 0.5);
+            }
+
+            body {
+                background-color: var(--dark-bg);
+                color: var(--text-primary);
+                font-family: 'Rajdhani', 'Orbitron', sans-serif;
+                background-image:
+                    radial-gradient(circle at 10% 20%, rgba(255, 42, 109, 0.1) 0%, transparent 20%),
+                    radial-gradient(circle at 90% 80%, rgba(5, 217, 232, 0.1) 0%, transparent 20%);
+            }
+
+            .main-wrapper {
+                padding: 2rem 0;
+            }
+
+            /* Sidebar Styles */
+            .axil-shop-sidebar {
+                background: var(--darker-bg);
+                border: 1px solid var(--neon-blue);
+                border-radius: 8px;
+                padding: 1.5rem;
+                box-shadow: var(--glow);
+                position: relative;
+                overflow: hidden;
+            }
+
+            .axil-shop-sidebar::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 3px;
+                background: linear-gradient(90deg, var(--neon-pink), var(--neon-blue), var(--neon-purple));
+            }
+
+            .sidebar-close {
+                background: transparent;
+                color: var(--neon-pink);
+                border: none;
+                font-size: 1.5rem;
+                position: absolute;
+                right: 15px;
+                top: 15px;
+                z-index: 10;
+            }
+
+            /* Mobile/tablet: turn the filter panel into an off-canvas drawer
+               instead of an in-flow column shifted off-screen. */
+            @media only screen and (max-width: 991px) {
+                .axil-shop-sidebar {
+                    position: fixed;
+                    top: 0;
+                    bottom: 0;
+                    left: -320px;
+                    right: auto;
+                    width: min(300px, 86vw);
+                    height: 100vh;
+                    height: 100dvh;
+                    padding: 72px 20px 40px;
+                    overflow-y: auto;
+                    overflow-x: hidden;
+                    border-width: 0 1px 0 0;
+                    border-radius: 0 8px 8px 0;
+                    z-index: 1000;
+                    box-shadow: 10px 0 35px rgba(0, 0, 0, 0.55), var(--glow);
+                }
+
+                .axil-shop-sidebar.open {
+                    left: 0;
+                }
+
+                .axil-shop-sidebar .sidebar-close,
+                .axil-shop-sidebar .filter-close-btn {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    top: 16px;
+                    left: 20px;
+                    right: auto;
+                    width: 36px;
+                    height: 36px;
+                    padding: 0;
+                    background: rgba(255, 42, 109, 0.12);
+                    border: 1px solid var(--neon-pink);
+                    border-radius: 8px;
+                    color: var(--neon-pink);
+                    font-size: 1rem;
+                    line-height: 1;
+                }
+
+                .axil-shop-sidebar .toggle-list {
+                    padding-bottom: 24px;
+                }
+            }
+
+            .title {
+                color: white !important;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                font-size: 0.9rem;
+                margin-bottom: 1rem;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+                padding-bottom: 0.5rem;
+            }
+
+            .shop-submenu ul {
+                list-style: none;
+                padding-left: 0;
+            }
+
+            .axil-shop-sidebar .toggle-list .title {
+                cursor: pointer;
+                user-select: none;
+            }
+
+            .shop-submenu li {
+                margin-bottom: 0.5rem;
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }
+
+            .shop-submenu li a {
+                color: var(--text-secondary);
+                text-decoration: none;
+                display: block;
+                padding: 0.5rem 0;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                position: relative;
+            }
+
+            .shop-submenu li a:hover,
+            .shop-submenu li a:focus {
+                color: var(--neon-pink);
+                transform: translateX(5px);
+            }
+
+            .shop-submenu li a::before {
+                content: '>';
+                color: var(--neon-blue);
+                position: absolute;
+                left: -15px;
+                opacity: 0;
+                transition: all 0.3s ease;
+            }
+
+            .shop-submenu li a:hover::before {
+                opacity: 1;
+                left: -10px;
+            }
+
+            /* Selected state must stay visible without hovering */
+            #brand-options li.chosen a,
+            #condition-options li.chosen a {
+                color: var(--neon-pink) !important;
+                font-weight: 700;
+            }
+
+            #brand-options li.chosen a::before,
+            #condition-options li.chosen a::before {
+                content: '\2713' !important;
+                font-family: inherit !important;
+                font-size: 11px !important;
+                font-weight: 700 !important;
+                line-height: 15px !important;
+                color: #04121a !important;
+                background: var(--neon-blue) !important;
+                border: 1px solid var(--neon-blue) !important;
+                border-radius: 50% !important;
+                width: 16px !important;
+                height: 16px !important;
+                left: 0 !important;
+                top: 3px !important;
+                opacity: 1 !important;
+                box-shadow: 0 0 10px rgba(5, 217, 232, 0.8);
+            }
+
+            /* Color swatches: ring on hover, neon ring when selected */
+            #color-options li {
+                border: 2px solid rgba(255, 255, 255, 0.25);
+                cursor: pointer;
+                transition: all 0.2s ease;
+            }
+
+            #color-options li:hover {
+                border-color: var(--neon-blue);
+                box-shadow: 0 0 8px rgba(5, 217, 232, 0.6);
+            }
+
+            #color-options li.chosen {
+                border-color: var(--neon-pink) !important;
+                box-shadow: 0 0 12px rgba(255, 42, 109, 0.9);
+                transform: scale(1.12);
+            }
+
+            /* Storage pills */
+            #storage-options li a {
+                background: var(--card-bg);
+                border: 1px solid rgba(5, 217, 232, 0.35);
+                color: var(--text-secondary);
+            }
+
+            #storage-options li a:hover {
+                color: var(--neon-blue);
+                border-color: var(--neon-blue);
+            }
+
+            #storage-options li.chosen a {
+                background: var(--neon-pink);
+                border-color: var(--neon-pink);
+                color: #fff;
+                box-shadow: 0 0 12px rgba(255, 42, 109, 0.8);
+            }
+
+            /* Product Grid Styles */
+            .axil-shop-top {
+                background: var(--darker-bg);
+                padding: 1rem;
+                border-radius: 8px;
+                border: 1px solid var(--neon-purple);
+                margin-bottom: 2rem;
+            }
+
+            .filter-results {
+                color: var(--neon-blue);
+                font-weight: 500;
+            }
+
+            .single-select {
+                background: var(--card-bg);
+                color: white !important;
+                border: 1px solid var(--neon-blue);
+                padding: 0.5rem 1rem;
+                border-radius: 4px;
+                cursor: pointer;
+            }
+
+            /* The native dropdown list opens on a light popup, so options
+               need their own dark text instead of inheriting the white select text. */
+            #st-sort option {
+                color: #0d0221;
+                background-color: #ffffff;
+            }
+
+            #st-sort option:checked {
+                color: #ffffff;
+                background-color: #5956e9;
+            }
+
+            .filter-toggle {
+                background: transparent;
+                color: var(--neon-pink);
+                border: 1px solid var(--neon-pink);
+                padding: 0.5rem 1rem;
+                border-radius: 4px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }
+
+            .filter-toggle:hover {
+                background: var(--neon-pink);
+                color: var(--dark-bg);
+            }
+
+            /* Product Card Styles */
+            .axil-product {
+                background: var(--card-bg);
+                border-radius: 8px;
+                overflow: hidden;
+                border: 1px solid rgba(5, 217, 232, 0.3);
+                transition: all 0.3s ease;
+                position: relative;
+            }
+
+            .axil-product:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 20px rgba(5, 217, 232, 0.2), 0 0 15px rgba(255, 42, 109, 0.3);
+                border-color: var(--neon-blue);
+            }
+
+            .thumbnail {
+                position: relative;
+                overflow: hidden;
+            }
+
+            .thumbnail img {
+                transition: transform 0.5s ease;
+                width: 100%;
+                height: auto;
+            }
+
+            .axil-product:hover .thumbnail img {
+                transform: scale(1.05);
+            }
+
+            .product-hover-action {
+                position: absolute;
+                bottom: -50px;
+                left: 0;
+                right: 0;
+                background: rgba(13, 2, 33, 0.9);
+                padding: 1rem;
+                transition: all 0.3s ease;
+                display: flex;
+                justify-content: center;
+            }
+
+            .axil-product:hover .product-hover-action {
+                bottom: 0;
+            }
+
+            .cart-action {
+                display: flex;
+                gap: 1rem;
+                list-style: none;
+                padding: 0;
+                margin: 0;
+            }
+
+            .cart-action li a {
+                color: var(--text-primary);
+                background: var(--neon-purple);
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: all 0.3s ease;
+            }
+
+            .cart-action li a:hover {
+                background: var(--neon-pink);
+                transform: scale(1.1);
+            }
+
+            .select-option a {
+                width: auto !important;
+                padding: 0 1rem;
+                border-radius: 20px !important;
+                text-transform: uppercase;
+                font-size: 0.8rem;
+                font-weight: 600;
+            }
+
+            .product-content {
+                padding: 1.5rem;
+            }
+
+            .product-content .title a {
+                color: var(--text-primary);
+                text-decoration: none;
+                font-weight: 600;
+                transition: all 0.3s ease;
+            }
+
+            .product-content .title a:hover {
+                color: var(--neon-blue);
+            }
+
+            .current-price {
+                color: var(--neon-blue) !important;
+                font-weight: 700;
+                font-size: 1.2rem;
+            }
+
+            /* Price Range Slider */
+            #slider-range {
+                position: relative;
+                height: 8px;
+                margin: 16px 12px 0;
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                border-radius: 999px;
+                background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03));
+                box-shadow:
+                    inset 0 2px 6px rgba(0, 0, 0, 0.65),
+                    0 1px 0 rgba(255, 255, 255, 0.04);
+                cursor: pointer;
+            }
+
+            #slider-range .ui-slider-range {
+                height: 100% !important;
+                border-radius: 999px;
+                background: linear-gradient(90deg, var(--neon-pink), #b44bff 55%, var(--neon-blue)) !important;
+                box-shadow:
+                    0 0 14px rgba(255, 42, 109, 0.55),
+                    0 0 24px rgba(5, 217, 232, 0.22);
+            }
+
+            #slider-range .ui-slider-handle {
+                width: 22px !important;
+                height: 22px !important;
+                top: 50% !important;
+                margin-left: -11px !important;
+                transform: translateY(-50%);
+                border: 2px solid rgba(255, 255, 255, 0.95) !important;
+                border-radius: 50% !important;
+                background: radial-gradient(circle at 34% 30%, #ffffff 0%, #dcfdff 45%, #7ceef5 100%) !important;
+                box-shadow:
+                    0 0 0 4px rgba(5, 217, 232, 0.16),
+                    0 0 18px rgba(5, 217, 232, 0.85),
+                    0 8px 18px rgba(0, 0, 0, 0.5) !important;
+                cursor: grab;
+                outline: none !important;
+                transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+            }
+
+            #slider-range .ui-slider-handle:hover {
+                transform: translateY(-50%) scale(1.12);
+                box-shadow:
+                    0 0 0 5px rgba(5, 217, 232, 0.2),
+                    0 0 24px rgba(5, 217, 232, 0.95),
+                    0 8px 20px rgba(0, 0, 0, 0.55) !important;
+            }
+
+            #slider-range .ui-slider-handle.ui-state-active {
+                cursor: grabbing;
+                transform: translateY(-50%) scale(1.16);
+                border-color: var(--neon-pink) !important;
+                box-shadow:
+                    0 0 0 6px rgba(255, 42, 109, 0.16),
+                    0 0 26px rgba(255, 42, 109, 0.9),
+                    0 8px 20px rgba(0, 0, 0, 0.55) !important;
+            }
+
+            #slider-range .ui-slider-handle:focus-visible {
+                outline: 2px solid var(--neon-blue) !important;
+                outline-offset: 5px;
+            }
+
+            .price-range-values {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+            }
+
+            .price-range-value {
+                flex: 0 1 auto;
+                min-width: 0;
+                padding: 8px 12px;
+                border: 1px solid rgba(5, 217, 232, 0.28);
+                border-radius: 999px;
+                background: rgba(5, 217, 232, 0.06);
+                color: #eafcff;
+                font-size: 1.2rem;
+                font-weight: 600;
+                letter-spacing: 0.01em;
+                text-align: center;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                box-shadow: inset 0 0 18px rgba(5, 217, 232, 0.06);
+            }
+
+            .price-range-max {
+                border-color: rgba(255, 42, 109, 0.3);
+                background: rgba(255, 42, 109, 0.06);
+            }
+
+            .price-range-sep {
+                flex: 0 0 auto;
+                color: rgba(255, 255, 255, 0.35);
+                font-size: 1rem;
+                line-height: 1;
+            }
+
+            .price-slider-wrap {
+                padding: 2px 0 0;
+            }
+
+            .sidebar-reset {
+                width: 100%;
+            }
+
+            .reset-filters-btn {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 9px;
+                width: 100%;
+                padding: 14px 18px !important;
+                border: 0 !important;
+                border-radius: 999px !important;
+                background: linear-gradient(135deg, var(--neon-pink), #b44bff) !important;
+                color: #ffffff !important;
+                font-size: 1.35rem !important;
+                font-weight: 700 !important;
+                letter-spacing: 0.08em;
+                white-space: nowrap;
+                text-transform: uppercase;
+                cursor: pointer;
+                box-shadow: 0 10px 24px rgba(255, 42, 109, 0.28);
+                transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+            }
+
+            .reset-icon {
+                width: 16px;
+                height: 16px;
+                flex-shrink: 0;
+            }
+
+            .reset-filters-btn:hover {
+                color: #ffffff !important;
+                transform: translateY(-2px);
+                filter: brightness(1.08);
+                box-shadow: 0 14px 30px rgba(255, 42, 109, 0.4);
+            }
+
+            .reset-filters-btn:active {
+                transform: translateY(0) scale(0.98);
+            }
+
+            .reset-filters-btn:focus-visible {
+                outline: 2px solid var(--neon-blue);
+                outline-offset: 3px;
+            }
+
+            /* No Results Message */
+            .no-results {
+                text-align: center;
+                padding: 3rem;
+                background: var(--darker-bg);
+                border-radius: 8px;
+                border: 1px solid var(--neon-pink);
+                margin-top: 2rem;
+            }
+
+            .no-results i {
+                font-size: 3rem;
+                color: var(--neon-pink);
+                margin-bottom: 1rem;
+            }
+
+            .no-results h3 {
+                color: var(--neon-blue);
+                margin-bottom: 1rem;
+            }
+
+            .no-results p {
+                color: var(--text-secondary);
+            }
+
+            /* Pagination */
+            #st-pagination-container {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+                margin-top: 2rem;
+            }
+
+            #st-pagination-container .axil-btn {
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                vertical-align: middle !important;
+                min-width: 46px;
+                height: 46px;
+                margin: 0 !important;
+                padding: 0 18px !important;
+                border: 1px solid rgba(5, 217, 232, 0.35) !important;
+                border-radius: 10px !important;
+                background: rgba(5, 217, 232, 0.05) !important;
+                color: #bdf9ff !important;
+                font-size: 1.4rem !important;
+                font-weight: 700 !important;
+                line-height: 1 !important;
+                box-shadow: none !important;
+                overflow: visible;
+                transition: background 0.18s ease, border-color 0.18s ease,
+                    color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+            }
+
+            #st-pagination-container .axil-btn::before,
+            #st-pagination-container .axil-btn::after {
+                content: none !important;
+            }
+
+            #st-pagination-container .axil-btn:hover {
+                border-color: var(--neon-blue) !important;
+                background: rgba(5, 217, 232, 0.12) !important;
+                color: #ffffff !important;
+                transform: translateY(-2px);
+            }
+
+            /* Current page */
+            #st-pagination-container .axil-btn.btn-primary {
+                border-color: transparent !important;
+                background: linear-gradient(135deg, var(--neon-pink), #b44bff) !important;
+                color: #ffffff !important;
+                box-shadow: 0 8px 20px rgba(255, 42, 109, 0.35) !important;
+            }
+
+            /* Prev / Next */
+            #st-pagination-container .axil-btn.btn-bg-primary {
+                padding: 0 24px !important;
+                border-color: transparent !important;
+                background: linear-gradient(135deg, #3f8cff, #2f6df0) !important;
+                color: #ffffff !important;
+                font-size: 1.25rem !important;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                box-shadow: 0 8px 20px rgba(53, 119, 240, 0.3) !important;
+            }
+
+            #st-pagination-container .axil-btn.btn-bg-primary:hover {
+                filter: brightness(1.1);
+                transform: translateY(-2px);
+            }
+
+            .axil-btn {
+                transition: all 0.3s ease;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .axil-btn::after {
+                content: '';
+                position: absolute;
+                top: -50%;
+                left: -60%;
+                width: 200%;
+                height: 200%;
+                background: linear-gradient(
+                    to right,
+                    rgba(255, 255, 255, 0) 0%,
+                    rgba(255, 255, 255, 0.1) 50%,
+                    rgba(255, 255, 255, 0) 100%
+                    );
+                transform: rotate(30deg);
+                transition: all 0.3s ease;
+            }
+
+            .axil-btn:hover::after {
+                left: 100%;
+            }
+
+            .btn-bg-primary {
+                background: var(--neon-purple);
+                color: white;
+                border: none;
+            }
+
+            .btn-bg-primary:hover {
+                background: var(--neon-pink);
+                color: white;
+            }
+
+            .btn-bg-secondary {
+                background: transparent;
+                color: var(--neon-blue);
+                border: 1px solid var(--neon-blue);
+            }
+
+            .btn-bg-secondary:hover {
+                background: var(--neon-blue);
+                color: var(--dark-bg);
+            }
+        </style>
+
+    </head>
+
+
+    <body class="sticky-header" onload="loadData();">
+        <!--[if lte IE 9]>
+        <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
+    <![endif]-->
+        <a href="#top" class="back-to-top" id="backto-top"><i class="fal fa-arrow-up"></i></a>
+        <header class="header axil-header header-style-1">
+            <div class="axil-header-top">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-sm-6">
+                            <div class="header-top-dropdown">
+                                <div class="dropdown">
+                                    <button class="dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                        English
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" href="#">English</a></li>
+                                    </ul>
+                                </div>
+                                <div class="dropdown">
+                                    <button class="dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                        LKR
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" href="#">LKR</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="header-top-link">
+                                <ul class="quick-link">
+                                    <li><a href="help.html">Help</a></li>
+                                    <li><a href="sign-up.html">Join Us</a></li>
+                                    <li><a href="sign-in.html">Sign In</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Start Mainmenu Area  -->
+            <div id="axil-sticky-placeholder"></div>
+            <div class="axil-mainmenu">
+                <div class="container">
+                    <div class="header-navbar">
+                        <div class="header-brand">
+                            <a href="index.html" class="logo logo-dark">
+                                <img src="assets/images/logo/artwork.png" alt="Site Logo">
+                            </a>
+                        </div>
+                        <div class="header-main-nav">
+                            <!-- Start Mainmanu Nav -->
+                            <nav class="mainmenu-nav">
+                                <button class="mobile-close-btn mobile-nav-toggler"><i class="fas fa-times"></i></button>
+                                <div class="mobile-nav-brand">
+                                    <a href="index.html" class="logo">
+                                        <img src="assets/images/logo/artwork.png" alt="Site Logo">
+                                    </a>
+                                </div>
+                                <ul class="mainmenu">
+                                    <li><a href="index.html">Home</a></li>
+                                    <li><a href="about-us.html">About Us</a></li>
+                                    <li><a href="contact-us.html">Contact Us</a></li>
+                                </ul>
+                            </nav>
+
+
+                            <style>
+                                /* Hero Section Styles */
+                                .header-brand .logo img,
+                                .mobile-nav-brand .logo img {
+                                    max-height: 60px;   /* Prevents it from getting too large */
+                                    min-height: 40px;   /* Ensures it's visible on small screens */
+                                    height: auto;
+                                    width: auto;
+                                }
+                            </style>
+
+                            <!-- End Mainmanu Nav -->
+                        </div>
+                        <div class="header-action">
+                            <ul class="action-list">
+                                <li class="axil-search">
+                                    <a href="javascript:void(0)" class="header-search-icon" title="Search">
+                                        <i class="flaticon-magnifying-glass"></i>
+                                    </a>
+                                </li>
+                                <li class="wishlist">
+                                    <a href="wishlist.html">
+                                        <i class="flaticon-heart"></i>
+                                    </a>
+                                </li>
+                                <li class="shopping-cart">
+                                    <a href="#" onclick="viewCart();" class="cart-dropdown-btn">
+                                        <span class="cart-count">0</span>
+                                        <i class="flaticon-shopping-cart"></i>
+                                    </a>
+                                </li>
+                                <li class="my-account">
+                                    <a href="javascript:void(0)">
+                                        <i class="flaticon-person"></i>
+                                    </a>
+                                    <div class="my-account-dropdown">
+                                        <span class="title">QUICKLINKS</span>
+                                        <ul>
+                                            <li>
+                                                <a href="my-account.html">My Account</a>
+                                            </li>
+                                            <li>
+                                                <a href="help.html">Support</a>
+                                            </li>
+                                        </ul>
+                                        <div class="login-btn">
+                                            <a href="sign-in.html" class="axil-btn cyberpunk-login-btn">
+                                                <span class="cyberpunk-btn-text">Login</span>
+                                                <span class="cyberpunk-btn-glow"></span>
+                                            </a>
+                                        </div>
+
+                                        <style>
+                                            .cyberpunk-login-btn {
+                                                background: linear-gradient(90deg, #00f7ff, #ff00f7);
+                                                color: #000;
+                                                font-weight: 700;
+                                                letter-spacing: 1px;
+                                                text-transform: uppercase;
+                                                border: none;
+                                                padding: 12px 30px;
+                                                border-radius: 4px;
+                                                position: relative;
+                                                overflow: hidden;
+                                                transition: all 0.3s ease;
+                                                text-decoration: none;
+                                                display: inline-block;
+                                                box-shadow: 0 0 10px rgba(0, 247, 255, 0.3);
+                                                position: relative;
+                                                z-index: 1;
+                                            }
+
+                                            .cyberpunk-login-btn:hover {
+                                                background: linear-gradient(90deg, #00f7ff, #ff00f7);
+                                                transform: translateY(-2px);
+                                                box-shadow: 0 0 20px rgba(255, 0, 247, 0.5);
+                                            }
+
+                                            .cyberpunk-login-btn:active {
+                                                transform: translateY(0);
+                                            }
+
+                                            .cyberpunk-btn-text {
+                                                position: relative;
+                                                z-index: 2;
+                                            }
+
+                                            .cyberpunk-btn-glow {
+                                                position: absolute;
+                                                top: 0;
+                                                left: 0;
+                                                width: 100%;
+                                                height: 100%;
+                                                background: linear-gradient(90deg,
+                                                    rgba(0, 247, 255, 0.3),
+                                                    rgba(255, 0, 247, 0.3));
+                                                opacity: 0;
+                                                transition: opacity 0.3s ease;
+                                                z-index: 1;
+                                            }
+
+                                            .cyberpunk-login-btn:hover .cyberpunk-btn-glow {
+                                                opacity: 1;
+                                            }
+                                        </style>
+                                        <div class="reg-footer text-center">No account yet? <a href="sign-up.html" class="btn-link">REGISTER HERE.</a></div>
+                                    </div>
+                                </li>
+                                <li class="axil-mobile-toggle">
+                                    <button class="menu-btn mobile-nav-toggler">
+                                        <i class="flaticon-menu-2"></i>
+                                    </button>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- End Mainmenu Area -->
+        </header>
+        <!-- End Header -->
+
+        <main class="main-wrapper">
+            <!-- Start Shop Area  -->
+            <div class="axil-shop-area axil-section-gap">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-3">
+                            <div class="axil-shop-sidebar">
+                                <div class="d-lg-none">
+                                    <button class="sidebar-close filter-close-btn"><i class="fas fa-times"></i></button>
+                                </div>
+                                <div class="toggle-list product-categories active">
+                                    <h6 class="title">BRAND</h6>
+                                    <div class="shop-submenu">
+                                        <ul id="brand-options">
+                                            <li id="brand-li"><a id="brand-a">Apple</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="toggle-list product-categories product-gender active">
+                                    <h6 class="title">CONDITION</h6>
+                                    <div class="shop-submenu">
+                                        <ul id="condition-options">
+                                            <li id="condition-li"><a id="condition-a">New</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="toggle-list product-color active">
+                                    <h6 class="title">COLOR</h6>
+                                    <div class="shop-submenu">
+                                        <ul id="color-options">
+                                            <li id="color-li" style="border-color: red;">
+                                                <a id="color-a" style="background: red;" class="color-extra-02"></a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="toggle-list product-size active">
+                                    <h6 class="title">STORAGE</h6>
+                                    <div class="shop-submenu">
+                                        <ul id="storage-options">
+                                            <li id="storage-li"><a id="storage-a">128 GB</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="toggle-list product-price-range active">
+                                    <h6 class="title">PRICE</h6>
+                                    <div class="shop-submenu">
+                                        <div class="price-slider-wrap mt--25">
+                                            <div id="slider-range"></div>
+                                            <div class="price-range-values mt--20" id="amount" aria-live="polite">
+                                                <span class="price-range-value" id="amount-min">Rs. 0</span>
+                                                <span class="price-range-sep" aria-hidden="true">—</span>
+                                                <span class="price-range-value price-range-max" id="amount-max" title="Rs. 1,000,000">Rs. 1M</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="sidebar-reset mt--20">
+                                    <button class="axil-btn reset-filters-btn" type="button" onclick="resetFilters();">
+                                        <svg class="reset-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                            <path d="M20 11a8 8 0 1 0-2.34 5.66" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                                            <path d="M20 4v7h-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                        Reset All
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- End .axil-shop-sidebar -->
+                        </div>
+                        <div class="col-lg-9">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="axil-shop-top mb--40">
+                                        <div class="category-select align-items-center justify-content-lg-end justify-content-between">
+                                            <!-- Start Single Select  -->
+                                            <span class="filter-results">Showing 1-10 of <span id="all-item-count"></span> results</span>
+                                            <select class="single-select" id="st-sort">
+                                                <option>Sort by Latest</option>
+                                                <option>Sort by Oldest</option>
+                                                <option>Sort by Name</option>
+                                                <option>Sort by Price</option>
+                                            </select>
+                                            <!-- End Single Select  -->
+                                        </div>
+                                        <div class="d-lg-none">
+                                            <button class="product-filter-mobile filter-toggle"><i class="fas fa-filter"></i> FILTER</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- End .row -->
+                            <div class="row row--15" id="st-product-container">
+
+                                <div class="col-xl-4 col-sm-6" id="st-product">
+                                    <div class="axil-product product-style-one mb--30">
+                                        <div class="thumbnail">
+                                            <a href="#" id="st-product-a-1">
+                                                <img src="assets/images/product/product-01.png" alt="Product Images" id="st-product-img-1">
+                                            </a>
+
+                                            <div class="product-hover-action">
+                                                <ul class="cart-action">
+                                                    <li class="wishlist"><a href="#" ><i class="far fa-heart"></i></a></li>
+                                                    <li class="select-option"><a href="#" id="st-product-add-to-cart">Add to Cart</a></li>
+                                                    <li class="quickview"><a href="#" id="st-product-a-2"><i class="far fa-eye"></i></a></li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                        <div class="product-content">
+                                            <div class="inner">
+                                                <h5 class="title"><a href="#" id="st-product-title-1">Apple iPhone 15 Pro</a></h5>
+                                                <div class="product-price-variant">
+                                                    <span class="price current-price">Rs. <span id="st-product-price-1">350,000.00</span></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- End Single Product  -->
+
+                            </div>
+
+                            <!-- No Results Message (hidden by default) -->
+                            <div class="row">
+                                <div class="col-12 text-center cyber-no-results">
+                                    <div class="cyber-no-results-icon">
+                                        <i class="fas fa-search-minus"></i>
+                                    </div>
+                                    <div class="cyber-no-results-text">
+                                        Sorry! We were not able to find any products
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="text-center pt--20" id="st-pagination-container">
+                                <a href="#" class="axil-btn btn-bg-primary ml--10" id="st-pagination-button">Prev</a>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <!-- End .container -->
+            </div>
+            <!-- End Shop Area  -->
+        </main>
+
+        <!-- Start Footer Area  -->
+        <footer class="axil-footer-area footer-style-2">
+            <!-- Cyberpunk Footer Top Area -->
+            <div class="footer-top cyber-footer-top separator-top">
+                <div class="container">
+                    <div class="row">
+                        <!-- Support Widget -->
+                        <div class="col-lg-3 col-sm-6">
+                            <div class="axil-footer-widget cyber-widget">
+                                <h5 class="widget-title cyber-title"><i class="fas fa-headset"></i> Support</h5>
+                                <div class="inner">
+                                    <ul class="support-list-item cyber-list">
+                                        <li><a href="mailto:support@velora.lk"><i class="fas fa-envelope cyber-icon"></i> <span class="cyber-text">support@velora.lk</span></a></li>
+                                        <li><a href="tel:"><i class="fas fa-phone-alt cyber-icon"></i> <span class="cyber-text">011 253 3785</span></a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Account Widget -->
+                        <div class="col-lg-3 col-sm-6">
+                            <div class="axil-footer-widget cyber-widget">
+                                <h5 class="widget-title cyber-title"><i class="fas fa-user-shield"></i> Account</h5>
+                                <div class="inner">
+                                    <ul class="cyber-list">
+                                        <li><a href="my-account.html"><i class="fas fa-user-cog cyber-icon"></i> <span class="cyber-link-text">My Account</span></a></li>
+                                        <li><a href="sign-in.html"><i class="fas fa-sign-in-alt cyber-icon"></i> <span class="cyber-link-text">Login / Register</span></a></li>
+                                        <li><a href="cart.html"><i class="fas fa-shopping-cart cyber-icon"></i> <span class="cyber-link-text">Cart</span></a></li>
+                                        <li><a href="wishlist.html"><i class="fas fa-heart cyber-icon"></i> <span class="cyber-link-text">Wishlist</span></a></li>
+                                        <li><a href="search.html"><i class="fas fa-store cyber-icon"></i> <span class="cyber-link-text">Shop</span></a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Links Widget -->
+                        <div class="col-lg-3 col-sm-6">
+                            <div class="axil-footer-widget cyber-widget">
+                                <h5 class="widget-title cyber-title"><i class="fas fa-external-link-alt"></i> Quick Links</h5>
+                                <div class="inner">
+                                    <ul class="cyber-list">
+                                        <li><a href="privacy-policy.html"><i class="fas fa-lock cyber-icon"></i> <span class="cyber-link-text">Privacy Policy</span></a></li>
+                                        <li><a href="terms-of-use.html"><i class="fas fa-file-contract cyber-icon"></i> <span class="cyber-link-text">Terms Of Use</span></a></li>
+                                        <li><a href="faq.html"><i class="fas fa-question-circle cyber-icon"></i> <span class="cyber-link-text">FAQ</span></a></li>
+                                        <li><a href="contact-us.html"><i class="fas fa-envelope cyber-icon"></i> <span class="cyber-link-text">Contact</span></a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Download App Widget -->
+                        <div class="col-lg-3 col-sm-6">
+                            <div class="axil-footer-widget cyber-widget">
+                                <h5 class="widget-title cyber-title"><i class="fas fa-mobile-alt"></i> Download App</h5>
+                                <div class="inner">
+                                    <div class="download-btn-group text-center py-8">
+                                        <p class="cyber-text mb-4 text-cyberpink text-lg font-semibold">
+                                            Get our app now
+                                        </p>
+                                        <div class="flex justify-center items-center gap-4 flex-wrap">
+                                            <!-- App Store Button -->
+                                            <a href="#" class="cyber-app-btn">
+                                                <img src="assets/images/others/app-store.png" alt="App Store" class="h-14 w-auto">
+                                            </a>
+
+                                            <!-- Play Store Button -->
+                                            <a href="#" class="cyber-app-btn">
+                                                <img src="assets/images/others/play-store.png" alt="Play Store" class="h-14 w-auto">
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Start Copyright Area  -->
+            <div class="copyright-area cyber-copyright copyright-default separator-top">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-xl-4">
+                            <div class="social-share cyber-social">
+                                <a href="#" class="cyber-social-icon"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#" class="cyber-social-icon"><i class="fab fa-instagram"></i></a>
+                                <a href="#" class="cyber-social-icon"><i class="fab fa-x-twitter"></i></a>
+                                <a href="#" class="cyber-social-icon"><i class="fab fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                        <div class="col-xl-4 col-lg-12">
+                            <div class="copyright-left d-flex flex-wrap justify-content-center">
+                                <ul class="quick-link cyber-copyright-text">
+                                    <li>©2025. All rights reserved by <a target="_blank" href="index.html" class="cyber-brand">VELORA</a>.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-xl-4 col-lg-12">
+                            <div class="copyright-right d-flex flex-wrap justify-content-xl-end justify-content-center align-items-center">
+                                <span class="card-text cyber-payment-text">Secure Payments:</span>
+                                <ul class="payment-icons-bottom quick-link cyber-payments">
+                                    <li><img src="assets/images/icons/mastercard.png" alt="Mastercard" class="cyber-payment-icon"></li>
+                                    <li><img src="assets/images/icons/visa.png" alt="Visa" class="cyber-payment-icon"></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- End Copyright Area  -->
+        </footer>
+        <!-- End Footer Area  -->
+
+        <!-- Header Search Modal End -->
+        <div class="header-search-modal cyber-search-modal" id="header-search-modal">
+            <button class="card-close sidebar-close cyber-close-btn"><i class="fas fa-times"></i></button>
+            <div class="header-search-wrap cyber-search-wrap">
+                <div class="card-header cyber-search-header">
+                    <form action="#">
+                        <div class="input-group cyber-search-group">
+                            <input type="search" 
+                                   class="form-control cyber-search-input me-5" 
+                                   name="prod-search" 
+                                   id="prod-search" 
+                                   placeholder="SEARCH..." 
+                                   style="color: white;::placeholder {
+                                       color: white !important;
+                                   }">
+                            <button type="submit" class="axil-btn cyber-search-btn">
+                                <i class="fas fa-search"></i>
+                                <span class="cyber-btn-glow"></span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-body cyber-search-body">
+                    <div class="search-result-header cyber-result-header">
+                        <h6 class="title cyber-result-title"><i class="fas fa-bolt text-warning"></i> 0 RESULT FOUND</h6>
+                        <a href="#" class="view-all cyber-view-all">VIEW ALL <i class="fas fa-external-link-alt"></i></a>
+                    </div>
+
+                    <div class="psearch-results" style="color: white;">
+                        What are you looking for?
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <style>
+            /* Cyberpunk Search Modal Styles */
+            .cyber-search-modal {
+                background: rgba(15, 12, 41, 0.98) !important;
+                backdrop-filter: blur(10px);
+                border-left: 3px solid #00f7ff;
+                box-shadow: 0 0 30px rgba(0, 247, 255, 0.3);
+            }
+
+            .cyber-close-btn {
+                color: #ff00f7 !important;
+                background: transparent;
+                border: none;
+                font-size: 1.5rem;
+                position: absolute;
+                top: 20px;
+                right: 20px;
+                transition: all 0.3s ease;
+                text-shadow: 0 0 5px rgba(255, 0, 247, 0.5);
+            }
+
+            .cyber-close-btn:hover {
+                transform: rotate(90deg);
+                color: #00f7ff !important;
+                text-shadow: 0 0 5px rgba(0, 247, 255, 0.5);
+            }
+
+            .cyber-search-wrap {
+                background: transparent;
+                border: none;
+            }
+
+            .cyber-search-header {
+                border-bottom: 1px solid rgba(255, 0, 247, 0.3);
+            }
+
+            .cyber-search-group {
+                border: 1px solid rgba(0, 247, 255, 0.3);
+                border-radius: 4px;
+                overflow: hidden;
+                padding: 5px; /* Added padding to container */
+                background: rgba(0, 0, 0, 0.3);
+                align-items: center; /* Better vertical alignment */
+            }
+
+            .cyber-search-input {
+                background: transparent !important;
+                border: none !important;
+                padding: 10px 15px;
+                flex-grow: 1;
+                margin-right: 20px; /* Added space between input and button */
+            }
+
+            .cyber-search-input::placeholder {
+                color: rgba(255,255,255,0.7) !important;
+                text-transform: uppercase;
+            }
+
+            .cyber-search-input:focus {
+                background: rgba(0, 0, 0, 0.5) !important;
+                box-shadow: 0 0 10px rgba(0, 247, 255, 0.3);
+            }
+
+            .cyber-search-btn {
+                background: linear-gradient(90deg, #00f7ff, #ff00f7);
+                color: #000 !important;
+                border: none;
+                padding: 0 20px;
+                height: 100%; /* Full height button */
+                min-width: 50px; /* Minimum width */
+                transition: all 0.3s ease;
+            }
+
+            .cyber-btn-glow {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(90deg,
+                    rgba(0, 247, 255, 0.3),
+                    rgba(255, 0, 247, 0.3));
+                opacity: 0;
+                transition: opacity 0.3s ease;
+            }
+
+            .cyber-search-btn:hover .cyber-btn-glow {
+                opacity: 1;
+            }
+
+            .cyber-result-header {
+                border-bottom: 1px solid rgba(255, 0, 247, 0.3);
+                padding-bottom: 15px;
+            }
+
+            .cyber-result-title {
+                color: #00f7ff;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                font-size: 0.9rem;
+            }
+
+            .cyber-view-all {
+                color: #fff;
+                text-decoration: none;
+                transition: all 0.3s;
+                font-size: 0.9rem;
+            }
+
+            .cyber-view-all:hover {
+                color: #ff00f7;
+            }
+
+            .cyber-view-all i {
+                margin-left: 5px;
+                transition: transform 0.3s;
+            }
+
+            .cyber-view-all:hover i {
+                transform: translateX(3px);
+            }
+
+            body {
+                background-color: #121212;
+                color: #e0e0e0;
+            }
+
+            .psearch-results {
+                background-color: #1e1e1e;
+                padding: 20px;
+                border-radius: 8px;
+                margin: 15px 0;
+            }
+
+            .axil-product-list {
+                display: flex;
+                gap: 20px;
+                padding: 15px;
+                border-radius: 6px;
+                transition: all 0.3s ease;
+            }
+
+            .axil-product-list:hover {
+                background-color: #2a2a2a;
+            }
+
+            .thumbnail {
+                position: relative;
+                flex-shrink: 0;
+            }
+
+            .cyber-product-result {
+                background: rgba(15, 12, 41, 0.5);
+                border: 1px solid rgba(0, 247, 255, 0.2);
+                transition: all 0.3s ease;
+            }
+
+            .cyber-product-result:hover {
+                border-color: #ff00f7;
+                transform: translateX(5px);
+                box-shadow: 0 5px 15px rgba(255, 0, 247, 0.2);
+            }
+
+            .cyber-result-img {
+                max-height: 80px;
+                width: auto;
+            }
+
+            .cyber-img-overlay {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(135deg,
+                    rgba(0, 247, 255, 0.1),
+                    rgba(255, 0, 247, 0.1));
+                opacity: 0;
+                transition: opacity 0.3s;
+            }
+
+            .cyber-product-result:hover .cyber-img-overlay {
+                opacity: 1;
+            }
+
+            .cyber-result-content {
+                flex-grow: 1;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+            }
+
+            .cyber-product-link {
+                color: #fff;
+                text-decoration: none;
+                transition: all 0.3s;
+                font-weight: 600;
+            }
+
+            .cyber-product-link:hover {
+                color: #00f7ff;
+            }
+
+            .cyber-product-link i {
+                margin-left: 5px;
+                transition: transform 0.3s;
+            }
+
+            .cyber-product-link:hover i {
+                transform: translateX(3px);
+            }
+
+            .cyber-result-price {
+                color: #00f7ff !important;
+                font-weight: 700;
+            }
+
+            .cyber-product-actions {
+                display: flex;
+                gap: 10px;
+            }
+
+            .cart-btn, .cyber-cart-btn {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 36px;
+                height: 36px;
+                border-radius: 50%;
+                background-color: #ffffff;
+                color: #121212;
+                text-decoration: none;
+                transition: all 0.3s ease;
+            }
+
+            .cyber-cart-btn:hover {
+                background: #ff00f7;
+                color: #000;
+                transform: translateY(-3px);
+            }
+
+            /* Cyberpunk Cart Styles */
+            .cyber-cart-area {
+                background: rgba(10, 10, 20, 0.8);
+                border: 1px solid var(--neon-pink);
+                box-shadow: 0 0 30px rgba(255, 0, 247, 0.1);
+                border-radius: 8px;
+                padding: 30px;
+            }
+
+            .cyber-cart-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 30px;
+                padding-bottom: 15px;
+                border-bottom: 1px solid rgba(0, 247, 255, 0.3);
+            }
+
+            .cyber-title {
+                font-size: 1.8rem;
+                letter-spacing: 1px;
+                text-shadow: 0 0 10px rgba(255, 0, 247, 0.5);
+            }
+
+            .cyber-table {
+                width: 100%;
+                color: var(--text-primary);
+                border-collapse: separate;
+                border-spacing: 0;
+            }
+
+            .cyber-table th {
+                padding: 15px;
+                text-align: left;
+                font-weight: 700;
+                letter-spacing: 1px;
+                background: rgba(0, 247, 255, 0.1);
+            }
+
+            .cyber-table td {
+                padding: 20px 15px;
+                vertical-align: middle;
+                border-bottom: 1px solid rgba(0, 247, 255, 0.1);
+            }
+
+            .cyber-thumbnail img {
+                width: 80px;
+                height: 80px;
+                object-fit: cover;
+                border: 1px solid var(--neon-cyan);
+                border-radius: 4px;
+                transition: all 0.3s ease;
+            }
+
+            .cyber-thumbnail img:hover {
+                transform: scale(1.05);
+                box-shadow: 0 0 15px rgba(0, 247, 255, 0.5);
+            }
+
+            /* Quantity Input */
+            .cyber-quantity {
+                display: flex;
+                justify-content: left;
+            }
+
+            .cyber-quantity-btn {
+                background: #222;
+                color: #0ff;
+                border: 1px solid #0ff;
+                width: 30px;
+                height: 30px;
+                font-size: 16px;
+                cursor: pointer;
+                transition: all 0.3s;
+                box-shadow: 0 0 5px rgba(0, 255, 255, 0.5);
+            }
+
+            .cyber-quantity-btn:hover {
+                background: #0ff;
+                color: #000;
+                box-shadow: 0 0 15px rgba(0, 255, 255, 0.8);
+            }
+
+            .cyber-quantity-btn:active {
+                transform: scale(0.9);
+                box-shadow: 0 0 20px rgba(0, 255, 255, 1);
+            }
+
+            .cyber-quantity-value {
+                display: inline-block;
+                width: 40px;
+                text-align: center;
+                margin: 0 5px;
+                padding: 5px;
+                background: rgba(0, 255, 255, 0.1);
+                border: 1px solid #0ff;
+                color: #0ff;
+            }
+
+            /* Buttons */
+            .cyber-btn {
+                cursor: pointer;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                padding: 12px 24px;
+                border-radius: 4px;
+                font-weight: 700;
+                letter-spacing: 1px;
+                text-transform: uppercase;
+                transition: all 0.3s ease;
+                text-decoration: none;
+            }
+
+            .cyber-btn-primary {
+                background: linear-gradient(45deg, var(--neon-pink), var(--neon-purple));
+                color: white !important; /* Changed from black to white */
+                box-shadow: 0 0 15px rgba(255, 0, 247, 0.3);
+                width: 100%;
+                text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+            }
+
+            .cyber-btn-primary:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 0 25px rgba(255, 0, 247, 0.5);
+                color: white !important;
+            }
+
+            .cyber-btn-clear {
+                background: rgba(255, 0, 60, 0.1);
+                border: 1px solid var(--neon-red);
+                color: var(--neon-red);
+            }
+
+            .cyber-btn-clear:hover {
+                background: rgba(255, 0, 60, 0.2);
+            }
+
+            .cyber-btn-outline {
+                border: 1px solid var(--neon-cyan);
+                color: var(--neon-cyan);
+                background: transparent;
+            }
+
+            .cyber-btn-outline:hover {
+                background: rgba(0, 247, 255, 0.1);
+            }
+
+            /* Order Summary */
+            .cyber-order-summary {
+                background: rgba(15, 15, 25, 0.8);
+                border: 1px solid var(--neon-cyan);
+                border-radius: 8px;
+                padding: 25px;
+                box-shadow: 0 0 20px rgba(0, 247, 255, 0.1);
+            }
+
+            .cyber-summary-title {
+                font-size: 1.4rem;
+                padding-bottom: 10px;
+                border-bottom: 1px solid rgba(255, 0, 247, 0.3);
+            }
+
+            .cyber-total-amount {
+                text-align: right;
+                font-weight: 700;
+            }
+
+            /* Remove button */
+            .remove-wishlist {
+                color: var(--neon-red);
+                font-size: 1.2rem;
+                transition: all 0.3s ease;
+            }
+
+            .remove-wishlist:hover {
+                transform: scale(1.2);
+                color: #ff003c;
+            }
+
+            .cyber-no-results {
+                display: none; /* Hidden by default */
+                padding: 3rem;
+                background: rgba(13, 2, 33, 0.7);
+                border: 1px solid var(--neon-pink);
+                border-radius: 8px;
+                margin: 2rem 0;
+                box-shadow: 0 0 15px rgba(255, 42, 109, 0.3);
+                position: relative;
+                overflow: hidden;
+            }
+
+            .cyber-no-results::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 3px;
+                background: linear-gradient(90deg, var(--neon-pink), var(--neon-blue), var(--neon-purple));
+            }
+
+            .cyber-no-results-icon {
+                font-size: 3.5rem;
+                color: var(--neon-blue);
+                margin-bottom: 1.5rem;
+                text-shadow: 0 0 10px rgba(5, 217, 232, 0.7);
+                animation: pulse 2s infinite;
+            }
+
+            .cyber-no-results-text {
+                color: white;
+                font-size: 1.5rem;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+
+            @keyframes pulse {
+                0% {
+                    transform: scale(1);
+                }
+                50% {
+                    transform: scale(1.1);
+                }
+                100% {
+                    transform: scale(1);
+                }
+            }
+        </style>
+
+        <!-- Cyberpunk Cart Dropdown -->
+        <div class="cart-dropdown cyber-cart-dropdown" id="cart-dropdown">
+            <div class="cart-content-wrap cyber-cart-wrap">
+                <div class="cart-header cyber-cart-header">
+                    <h2 class="header-title cyber-cart-title"><i class="fas fa-shopping-bag"></i> CART REVIEW</h2>
+                    <button class="cart-close sidebar-close cyber-close-btn"><i class="fas fa-times"></i></button>
+                </div>
+                <div class="cart-body cyber-cart-body">
+                    <ul class="cart-item-list cyber-cart-list" id="side-panal-cart-item-list">
+                        <!-- Cart items will be dynamically inserted here -->
+                    </ul>
+                </div>
+                <div class="cart-footer cyber-cart-footer">
+                    <h3 class="cart-subtotal cyber-cart-total">
+                        <span class="subtotal-title">SUBTOTAL:</span>
+                        <span class="subtotal-amount cyber-total-amount" id="side-panel-cart-sub-total">Rs. 0.00</span>
+                    </h3>
+                    <div class="group-btn cyber-cart-btns">
+                        <a href="cart.html" class="axil-btn btn-bg-primary cyber-view-cart">VIEW CART</a>
+                        <a href="checkout.html" class="axil-btn btn-bg-secondary cyber-checkout">CHECKOUT</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="closeMask cyber-mask"></div>
+
+
+        <style>
+            /* Cyberpunk Footer Styles */
+            .cyber-footer-top {
+                background: linear-gradient(135deg, #0f0c29, #302b63);
+                padding: 60px 0 40px;
+                border-top: 1px solid #ff00f7;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .cyber-footer-top::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 3px;
+                background: linear-gradient(90deg, #00f7ff, #ff00f7);
+            }
+
+            .cyber-widget {
+                margin-bottom: 30px;
+            }
+
+            .cyber-title {
+                color: #00f7ff;
+                font-size: 18px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                margin-bottom: 25px;
+                position: relative;
+                display: flex;
+                align-items: center;
+            }
+
+            .cyber-title i {
+                margin-right: 10px;
+            }
+
+            .cyber-list {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+            }
+
+            .cyber-list li {
+                margin-bottom: 12px;
+                position: relative;
+                padding-left: 25px;
+            }
+
+            .cyber-list li::before {
+                content: '>';
+                position: absolute;
+                left: 0;
+                color: #ff00f7;
+                font-weight: bold;
+            }
+
+            .cyber-list a {
+                color: #fff !important; /* Force white text */
+                text-decoration: none;
+                transition: all 0.3s;
+                display: flex;
+                align-items: center;
+            }
+
+            .cyber-list a:hover {
+                color: #fff !important; /* Keep white on hover */
+                transform: translateX(5px);
+            }
+
+            .cyber-icon {
+                position: static;
+                flex-shrink: 0;
+                margin-right: 10px;
+                color: #ff00f7;
+                width: 16px;
+                text-align: center;
+            }
+
+            .cyber-text {
+                color: #fff;
+                transition: all 0.3s;
+            }
+
+            .cyber-app-btn {
+                display: inline-block;
+                margin-right: 10px;
+                margin-bottom: 10px;
+                transition: all 0.3s;
+                border-radius: 6px;
+                overflow: hidden;
+                border: 1px solid rgba(255,255,255,0.1);
+            }
+
+            .cyber-app-btn:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 5px 15px rgba(0, 247, 255, 0.3);
+            }
+
+            .cyber-app-img {
+                max-height: 40px;
+                width: auto;
+            }
+
+            .cyber-link-text {
+                color: inherit; /* Inherits the white color from parent */
+                transition: inherit;
+            }
+
+            /* Copyright Area */
+            .cyber-copyright {
+                background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+                padding: 20px 0;
+                border-top: 1px solid rgba(255, 0, 247, 0.2);
+                color: #fff;
+            }
+
+            .cyber-copyright-text {
+                color: rgba(255, 255, 255, 0.75);
+                font-size: 14px;
+                list-style: none;
+                padding: 0;
+                margin: 0;
+            }
+
+            .cyber-copyright-text a {
+                color: #00f7ff;
+                text-decoration: none;
+                font-weight: bold;
+            }
+
+            .cyber-copyright-text a:hover {
+                color: #ff00c8;
+            }
+
+            .cyber-social-icon {
+                color: #fff;
+                width: 36px;
+                height: 36px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: rgba(255, 255, 255, 0.08);
+                transition: all 0.3s;
+                box-shadow: 0 0 10px rgba(0, 247, 255, 0.3);
+            }
+
+            .cyber-social-icon:hover {
+                background: #00f7ff;
+                color: #000;
+                transform: translateY(-3px);
+            }
+
+            .cyber-payment-text {
+                color: rgba(255, 255, 255, 0.7);
+                margin-right: 10px;
+                font-size: 14px;
+            }
+
+            .cyber-payments {
+                display: flex;
+                gap: 10px;
+            }
+
+            .cyber-payment-icon {
+                height: 24px;
+                filter: grayscale(100%) brightness(2);
+                transition: all 0.3s ease;
+            }
+
+            .cyber-payment-icon:hover {
+                filter: none;
+            }
+
+            /* Search Modal */
+            .cyber-search-modal {
+                background: rgba(15, 12, 41, 0.95);
+                backdrop-filter: blur(10px);
+                border-left: 3px solid #00f7ff;
+            }
+
+            .cyber-close-btn {
+                color: #fff;
+                background: transparent;
+                border: none;
+                font-size: 24px;
+                transition: all 0.3s;
+            }
+
+            .cyber-close-btn:hover {
+                color: #ff00f7;
+                transform: rotate(90deg);
+            }
+
+            .cyber-search-wrap {
+                background: transparent;
+            }
+
+            .cyber-search-header {
+                border-bottom: 1px solid rgba(255, 0, 247, 0.2);
+            }
+
+            .cyber-search-group {
+                border: 1px solid rgba(0, 247, 255, 0.2);
+            }
+
+            .cyber-search-input {
+                background: rgba(0, 0, 0, 0.3);
+                color: #fff;
+                border: none;
+                padding: 15px;
+                font-family: 'Orbitron', sans-serif;
+                letter-spacing: 1px;
+            }
+
+            .cyber-search-input::placeholder {
+                color: rgba(255,255,255,0.5);
+                text-transform: uppercase;
+            }
+
+            .cyber-search-btn {
+                background: linear-gradient(90deg, #ff00f7, #00f7ff);
+                color: #000;
+                border: none;
+                padding: 0 20px;
+            }
+
+            .cyber-result-header {
+                border-bottom: 1px solid rgba(255, 0, 247, 0.2);
+                padding-bottom: 15px;
+            }
+
+            .cyber-result-title {
+                color: #00f7ff;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+
+            .cyber-view-all {
+                color: #fff;
+                text-decoration: none;
+                transition: all 0.3s;
+            }
+
+            .cyber-view-all:hover {
+                color: #ff00f7;
+            }
+
+            .cyber-product-result {
+                background: rgba(0, 0, 0, 0.3);
+                border: 1px solid rgba(0, 247, 255, 0.1);
+                transition: all 0.3s;
+            }
+
+            .cyber-product-result:hover {
+                border-color: #ff00f7;
+                transform: translateX(5px);
+            }
+
+            .cyber-result-img {
+                max-height: 80px;
+                width: auto;
+            }
+
+            .cyber-result-name a {
+                color: #fff;
+                text-decoration: none;
+                transition: all 0.3s;
+            }
+
+            .cyber-result-name a:hover {
+                color: #00f7ff;
+            }
+
+            .cyber-result-price {
+                color: #00f7ff;
+                font-weight: 700;
+            }
+
+            .cart-btn, .cyber-cart-btn {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 36px;
+                height: 36px;
+                border-radius: 50%;
+                background-color: #ffffff;
+                color: #121212;
+                text-decoration: none;
+                transition: all 0.3s ease;
+            }
+
+            .cyber-cart-btn:hover {
+                background: #ff00f7;
+                color: #000;
+            }
+
+            /* Cart Dropdown */
+            .cyber-cart-dropdown {
+                background: rgba(15, 12, 41, 0.95);
+                backdrop-filter: blur(10px);
+                border-left: 3px solid #ff00f7;
+            }
+
+            .cyber-cart-header {
+                border-bottom: 1px solid rgba(255, 0, 247, 0.2);
+            }
+
+            .cyber-cart-title {
+                color: #00f7ff;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                display: flex;
+                align-items: center;
+            }
+
+            .cyber-cart-title i {
+                margin-right: 10px;
+            }
+
+            .cyber-cart-list {
+                max-height: 300px;
+                overflow-y: auto;
+            }
+
+            .cyber-cart-footer {
+                border-top: 1px solid rgba(255, 0, 247, 0.2);
+            }
+
+            .cyber-cart-total {
+                color: #fff;
+                font-size: 18px;
+            }
+
+            .cyber-total-amount {
+                color: black;
+                font-weight: 700;
+            }
+
+            .cyber-view-cart {
+                background: linear-gradient(45deg, #111 0%, #222 100%);
+                color: #0ff;
+                text-shadow: 0 0 5px #0ff;
+                outline-color: #0ff;
+            }
+
+            .cyber-checkout {
+                background: linear-gradient(45deg, #111 0%, #222 100%);
+                color: #f0f;
+                text-shadow: 0 0 5px #f0f;
+                outline-color: #f0f;
+            }
+
+            .cyber-mask {
+                background: rgba(0, 0, 0, 0.7);
+                backdrop-filter: blur(5px);
+            }
+
+            /* Responsive Adjustments */
+            @media (max-width: 991px) {
+                .cyber-footer-top {
+                    padding: 40px 0 20px;
+                }
+
+                .cyber-widget {
+                    margin-bottom: 30px;
+                }
+
+                .cyber-title {
+                    font-size: 16px;
+                }
+            }
+
+            .group-btn.cyber-cart-btns {
+                display: flex;
+                gap: 15px;
+                margin-top: 20px;
+            }
+
+
+            .axil-btn {
+                position: relative;
+                padding: 12px 30px;
+                font-family: 'Courier New', monospace;
+                font-weight: bold;
+                text-transform: uppercase;
+                letter-spacing: 2px;
+                border: none;
+                border-radius: 0;
+                outline: 2px solid transparent;
+                transition: all 0.3s ease;
+                cursor: pointer;
+                text-decoration: none;
+                text-align: center;
+                overflow: hidden;
+                box-shadow: 0 0 10px rgba(0, 255, 255, 0);
+                background: #111;
+                color: #0ff;
+            }
+
+
+            .cyber-view-cart:hover {
+                background: linear-gradient(45deg, #111 0%, #0ff 100%);
+                color: #000;
+                text-shadow: 0 0 5px #000;
+                box-shadow: 0 0 15px #0ff, 0 0 25px #0ff;
+                outline-color: transparent;
+                transform: translateY(-2px);
+            }
+
+
+            .cyber-checkout:hover {
+                background: linear-gradient(45deg, #111 0%, #f0f 100%);
+                color: #000;
+                text-shadow: 0 0 5px #000;
+                box-shadow: 0 0 15px #f0f, 0 0 25px #f0f;
+                outline-color: transparent;
+                transform: translateY(-2px);
+            }
+            .axil-btn:hover::before {
+                content: '';
+                position: absolute;
+                top: -2px;
+                left: -2px;
+                right: -2px;
+                bottom: -2px;
+                background: linear-gradient(45deg, #0ff, #f0f, #0ff, #f0f);
+                background-size: 400%;
+                opacity: 0;
+                z-index: -1;
+                filter: blur(5px);
+                animation: cyberGlow 3s linear infinite;
+                transition: opacity 0.3s ease;
+            }
+
+            .axil-btn:hover::before {
+                opacity: 0.7;
+            }
+            @keyframes cyberGlow {
+                0% {
+                    background-position: 0 0;
+                }
+                50% {
+                    background-position: 300% 0;
+                }
+                100% {
+                    background-position: 0 0;
+                }
+            }
+
+            /* Optional: Add scanline effect to buttons */
+            .axil-btn::after {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 1px;
+                background: rgba(0, 255, 255, 0.3);
+                animation: scanline 2s linear infinite;
+                opacity: 0.5;
+            }
+
+            @keyframes scanline {
+                from {
+                    top: 0;
+                }
+                to {
+                    top: 100%;
+                }
+            }
+
+            @media (max-width: 767px) {
+                .cyber-copyright-text,
+                .cyber-payment-text {
+                    text-align: center;
+                    margin-bottom: 15px;
+                }
+
+                .cyber-social {
+                    justify-content: center;
+                    margin-bottom: 15px;
+                }
+
+                .cyber-payments {
+                    justify-content: center;
+                }
+            }
+
+            /* Service Cards */
+            .cyber-service-card {
+                background: rgba(20, 20, 30, 0.7);
+                border: var(--cyber-border);
+                border-radius: 0.5rem;
+                transition: all 0.3s ease;
+            }
+
+            .cyber-service-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 20px rgba(255, 0, 247, 0.2);
+            }
+
+            /* Text Styles */
+            .neon-text {
+                color: var(--text-primary);
+                text-shadow: 0 0 5px rgba(224, 224, 224, 0.3);
+            }
+
+            .neon-text-pink {
+                color: var(--neon-pink);
+                text-shadow: 0 0 10px rgba(255, 0, 247, 0.5);
+            }
+
+            .neon-text-cyan {
+                color: var(--neon-cyan);
+                text-shadow: 0 0 10px rgba(0, 247, 255, 0.5);
+            }
+
+            .neon-text-purple {
+                color: var(--neon-purple);
+                text-shadow: 0 0 10px rgba(157, 0, 255, 0.5);
+            }
+
+            .neon-text-secondary {
+                color: var(--text-secondary);
+            }
+
+            /* Link Styles */
+            .neon-link-pink {
+                color: var(--neon-pink);
+                text-decoration: none;
+                transition: all 0.3s ease;
+            }
+
+            .neon-link-pink:hover {
+                text-shadow: 0 0 10px var(--neon-pink);
+            }
+
+            /* Cyberpunk Product Image Styles */
+            .cyber-product-img {
+                width: 150px;
+                height: 150px;
+                object-fit: cover;
+                border: 2px solid var(--neon-cyan);
+                border-radius: 4px;
+                transition: all 0.3s ease;
+                box-shadow: 0 0 10px rgba(0, 247, 255, 0.3);
+                background: linear-gradient(45deg,
+                    rgba(0, 247, 255, 0.1),
+                    rgba(255, 0, 247, 0.1));
+            }
+
+            .cyber-product-img:hover {
+                transform: scale(1.05);
+                box-shadow: 0 0 20px rgba(0, 247, 255, 0.5);
+                border-color: var(--neon-pink);
+            }
+
+            /* Fallback for broken images */
+            .cyber-product-img[src*="image1.png"]:before {
+                content: "";
+                display: block;
+                width: 150px;
+                height: 150px;
+                background: rgba(20, 20, 30, 0.8);
+                border: 2px dashed var(--neon-purple);
+                color: var(--neon-cyan);
+                text-align: center;
+                line-height: 150px;
+                font-family: 'Font Awesome 5 Free';
+                font-weight: 900;
+                content: "\f03e"; /* fa-image icon */
+            }
+
+        </style>
+
+
+        <script>
+            const script = document.createElement('script');
+            script.src = "assets/js/search-handler.js?v=20261216-3";
+            document.body.appendChild(script);
+        </script>
+
+        <!-- JS
+    ============================================ -->
+        <!-- Modernizer JS -->
+        <script src="assets/js/vendor/modernizr.min.js"></script>
+        <!-- jQuery JS -->
+        <script src="assets/js/vendor/jquery.js"></script>
+        <!-- Bootstrap JS -->
+        <script src="assets/js/vendor/popper.min.js"></script>
+        <script src="assets/js/vendor/bootstrap.min.js"></script>
+        <script src="assets/js/vendor/slick.min.js"></script>
+        <script src="assets/js/vendor/js.cookie.js"></script>
+        <!-- <script src="assets/js/vendor/jquery.style.switcher.js"></script> -->
+        <script src="assets/js/vendor/jquery-ui.min.js"></script>
+        <script src="assets/js/vendor/jquery.ui.touch-punch.min.js"></script>
+        <script src="assets/js/vendor/jquery.countdown.min.js"></script>
+        <script src="assets/js/vendor/sal.js"></script>
+        <script src="assets/js/vendor/jquery.magnific-popup.min.js"></script>
+        <script src="assets/js/vendor/imagesloaded.pkgd.min.js"></script>
+        <script src="assets/js/vendor/isotope.pkgd.min.js"></script>
+        <script src="assets/js/vendor/counterup.js"></script>
+        <script src="assets/js/vendor/waypoints.min.js"></script>
+
+        <!-- Main JS -->
+        <script src="assets/js/main.js?v=20261220-1"></script>
+
+        <script src="assets/js/sign-out.js"></script>
+        <script src="assets/js/search.js?v=20261216-10"></script>
+        <script src="assets/js/notification.js"></script>
+        <script src="assets/js/content-loader.js?v=20261216-19"></script>
+        <script src="assets/js/search-handler.js?v=20261216-3"></script> 
+        <script src="assets/js/index.js?v=20261219-2"></script> 
+        <script src="assets/js/wishlist.js"></script> 
+
+        <script>
+
+            const colorOptions = document.querySelectorAll('#color-options li');
+            colorOptions.forEach(option => {
+                option.addEventListener('click', function () {
+                    colorOptions.forEach(opt => opt.classList.remove('chosen'));
+                    this.classList.add('chosen');
+                });
+            });
+
+            const storageOptions = document.querySelectorAll('#storage-options li');
+            storageOptions.forEach(option => {
+                option.addEventListener('click', function () {
+                    storageOptions.forEach(opt => opt.classList.remove('chosen'));
+                    this.classList.add('chosen');
+                });
+            });
+        </script>
+
+        <script>
+            // This function would be called when no results are found
+            function showNoResults() {
+                document.getElementById('st-product-container').style.display = 'none';
+                document.getElementById('st-pagination-container').style.display = 'none';
+                document.querySelector('.cyber-no-results').style.display = 'block';
+            }
+
+            function hideNoResults() {
+                document.getElementById('st-product-container').style.display = 'flex';
+                document.getElementById('st-pagination-container').style.display = 'flex';
+                document.querySelector('.cyber-no-results').style.display = 'none';
+            }
+
+        </script>
+
+    </body>
+
+</html>
+
+

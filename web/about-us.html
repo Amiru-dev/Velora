@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>About Velora</title>
+        <!-- Bootstrap CSS -->
+                <link rel="stylesheet" href="assets/css/vendor/bootstrap.min.css">
+        <link rel="stylesheet" href="assets/css/vendor/flaticon/flaticon.css">
+        <link rel="stylesheet" href="assets/css/vendor/slick.css">
+        <link rel="stylesheet" href="assets/css/vendor/slick-theme.css">
+        <link rel="stylesheet" href="assets/css/vendor/jquery-ui.min.css">
+        <link rel="stylesheet" href="assets/css/vendor/sal.css">
+        <link rel="stylesheet" href="assets/css/vendor/magnific-popup.css">
+        <link rel="stylesheet" href="assets/css/vendor/base.css">
+        <link rel="stylesheet" href="assets/css/style.min.css?v=20261220-1">
+        <link rel="stylesheet" href="assets/css/notification.css">
+        <!-- Font Awesome -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+        <!-- Google Fonts (Orbitron for cyberpunk feel) -->
+        <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+        <link rel="icon" type="image/png" href="assets/images/favicon.png">
+        <style>
+            :root {
+                --cyber-primary: #00f7ff;
+                --cyber-secondary: #ff00f7;
+                --cyber-dark: #0f0c29;
+                --cyber-darker: #080616;
+                --cyber-bg: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            }
+
+            body {
+                background: var(--cyber-bg);
+                color: #fff;
+                font-family: 'Rajdhani', sans-serif;
+                overflow-x: hidden;
+            }
+
+            h1, h2, h3, h4, h5, h6 {
+                font-family: 'Orbitron', sans-serif;
+                font-weight: 700;
+            }
+
+            .cyber-navbar {
+                background: rgba(15, 12, 41, 0.95);
+                backdrop-filter: blur(10px);
+                border-bottom: 1px solid var(--cyber-secondary);
+                box-shadow: 0 0 20px rgba(255, 0, 247, 0.3);
+            }
+
+            .cyber-hero {
+                min-height: 60vh;
+                background: url('https://images.unsplash.com/photo-1639762681057-408e52192e55?q=80&w=2232&auto=format&fit=crop') no-repeat center center;
+                background-size: cover;
+                position: relative;
+                display: flex;
+                align-items: center;
+                overflow: hidden;
+            }
+
+            .cyber-hero::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(135deg, rgba(15, 12, 41, 0.9), rgba(48, 43, 99, 0.8));
+                z-index: 1;
+            }
+
+            .cyber-hero-content {
+                position: relative;
+                z-index: 2;
+            }
+
+            .cyber-title {
+                color: var(--cyber-primary);
+                text-shadow: 0 0 10px rgba(0, 247, 255, 0.5);
+                letter-spacing: 2px;
+                text-transform: uppercase;
+            }
+
+            .cyber-subtitle {
+                color: #fff;
+                font-weight: 300;
+                letter-spacing: 1px;
+            }
+
+            .cyber-section {
+                padding: 80px 0;
+                position: relative;
+            }
+
+            .cyber-section::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(15, 12, 41, 0.8);
+                backdrop-filter: blur(5px);
+                z-index: -1;
+            }
+
+            .cyber-card {
+                background: rgba(15, 12, 41, 0.7);
+                border: 1px solid var(--cyber-primary);
+                border-radius: 8px;
+                padding: 30px;
+                transition: all 0.3s ease;
+                height: 100%;
+            }
+
+            .cyber-card:hover {
+                border-color: var(--cyber-secondary);
+                box-shadow: 0 0 20px rgba(255, 0, 247, 0.3);
+                transform: translateY(-5px);
+            }
+
+            .cyber-card .cyber-icon {
+                font-size: 2.5rem;
+                color: var(--cyber-primary);
+                margin-bottom: 20px;
+            }
+
+            .cyber-btn {
+                cursor: pointer;
+                background: transparent;
+                border: 2px solid var(--cyber-primary);
+                color: var(--cyber-primary);
+                font-weight: 600;
+                letter-spacing: 1px;
+                padding: 10px 25px;
+                text-transform: uppercase;
+                transition: all 0.3s ease;
+            }
+
+            .cyber-btn:hover {
+                background: var(--cyber-primary);
+                color: #000;
+                box-shadow: 0 0 15px rgba(0, 247, 255, 0.5);
+            }
+
+            .cyber-divider {
+                height: 3px;
+                background: linear-gradient(90deg, var(--cyber-primary), var(--cyber-secondary));
+                margin: 30px 0;
+                border: none;
+            }
+
+            .cyber-team-member {
+                position: relative;
+                overflow: hidden;
+                border-radius: 8px;
+                margin-bottom: 30px;
+            }
+
+            .cyber-team-img {
+                width: 100%;
+                transition: all 0.5s ease;
+            }
+
+            .cyber-team-overlay {
+                position: absolute;
+                bottom: -100%;
+                left: 0;
+                width: 100%;
+                background: rgba(15, 12, 41, 0.9);
+                padding: 20px;
+                transition: all 0.3s ease;
+            }
+
+            .cyber-team-member:hover .cyber-team-overlay {
+                bottom: 0;
+            }
+
+            .cyber-team-member:hover .cyber-team-img {
+                transform: scale(1.1);
+            }
+
+            .cyber-footer {
+                background: var(--cyber-darker);
+                padding: 50px 0 20px;
+                border-top: 1px solid var(--cyber-secondary);
+            }
+
+            .cyber-footer-link {
+                color: #fff;
+                text-decoration: none;
+                transition: all 0.3s ease;
+            }
+
+            .cyber-footer-link:hover {
+                color: var(--cyber-primary);
+                padding-left: 5px;
+            }
+
+            .cyber-glow-text {
+                animation: cyberGlow 2s infinite alternate;
+            }
+
+            @keyframes cyberGlow {
+                from {
+                    text-shadow: 0 0 5px var(--cyber-primary);
+                }
+                to {
+                    text-shadow: 0 0 15px var(--cyber-primary), 0 0 20px var(--cyber-secondary);
+                }
+            }
+
+            .cyber-pulse {
+                animation: cyberPulse 2s infinite;
+            }
+
+            @keyframes cyberPulse {
+                0% {
+                    opacity: 1;
+                }
+                50% {
+                    opacity: 0.5;
+                }
+                100% {
+                    opacity: 1;
+                }
+            }
+        </style>
+        <style>
+            /* Restore readable content text sizes (theme root is 10px) */
+            .cyber-hero, .cyber-section { font-size: 16px; }
+            .cyber-hero h1 { font-size: 44px; }
+            h2.cyber-title { font-size: 34px; }
+            .cyber-subtitle { font-size: 18px; }
+            .cyber-card h3 { font-size: 24px; }
+            .cyber-card p { font-size: 16px; color: #fff; }
+            .cyber-section ul li,
+            .cyber-team-overlay p { color: #fff; }
+            .cyber-btn {
+                cursor: pointer; font-size: 15px; }
+            h1.cyber-title, h2.cyber-title { display: block !important; }
+            .cyber-title span { display: inline !important; margin-left: 0 !important; }
+        </style>    </head>
+    <body class="sticky-header">
+        <a href="#top" class="back-to-top" id="backto-top"><i class="fas fa-arrow-up"></i></a>
+
+        <!-- Shared header (same as index) -->
+        <header class="header axil-header header-style-1" id="page-header">
+
+        </header>
+
+        <!-- Hero Section -->
+        <section class="cyber-hero">
+            <div class="container cyber-hero-content">
+                <div class="row">
+                    <div class="col-lg-8">
+                        <h1 class="cyber-title mb-4">ABOUT <span class="cyber-glow-text">VELORA</span></h1>
+                        <p class="cyber-subtitle lead">Where cutting-edge technology meets aesthetics. We're redefining the future of tech retail.</p>
+                        <a href="#our-story" class="btn cyber-btn mt-3">OUR STORY <i class="fas fa-arrow-down"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Story Section -->
+        <section id="our-story" class="cyber-section">
+            <div class="container">
+                <div class="row justify-content-center mb-5">
+                    <div class="col-lg-8 text-center">
+                        <h2 class="cyber-title mb-3">OUR <span class="cyber-glow-text">JOURNEY</span></h2>
+                        <hr class="cyber-divider">
+                        <p class="cyber-subtitle">From a small tech startup to the leading cyber-tech retailer in the region</p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-6 mb-4">
+                        <div class="cyber-card">
+                            <i class="fas fa-rocket cyber-icon"></i>
+                            <h3 class="text-white mb-3">THE BEGINNING</h3>
+                            <p>Founded in 2020, Velora started as a passion project between three tech enthusiasts in a small garage. Our vision was simple - bring the most advanced technology to everyone with a cyberpunk aesthetic that makes tech exciting.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 mb-4">
+                        <div class="cyber-card">
+                            <i class="fas fa-chart-line cyber-icon"></i>
+                            <h3 class="text-white mb-3">RAPID GROWTH</h3>
+                            <p>Within two years, we expanded to 5 physical locations across the country while maintaining our strong online presence. Our unique blend of high-tech products and cyberpunk culture resonated with tech lovers everywhere.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 mb-4">
+                        <div class="cyber-card">
+                            <i class="fas fa-globe-asia cyber-icon"></i>
+                            <h3 class="text-white mb-3">GLOBAL REACH</h3>
+                            <p>Today, we ship to over 50 countries worldwide and have been featured in major tech publications. Our community of cyber-tech enthusiasts continues to grow every day.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 mb-4">
+                        <div class="cyber-card">
+                            <i class="fas fa-lightbulb cyber-icon"></i>
+                            <h3 class="text-white mb-3">THE FUTURE</h3>
+                            <p>We're investing heavily in VR shopping experiences, AI-powered product recommendations, and expanding our line of exclusive cyberpunk-themed tech accessories.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mission Section -->
+        <section class="cyber-section" style="background: rgba(255, 0, 247, 0.05);">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 mb-4 mb-lg-0">
+                        <h2 class="cyber-title mb-4">OUR <span class="cyber-glow-text">MISSION</span></h2>
+                        <p class="cyber-subtitle mb-4">We believe technology should be accessible, exciting, and visually stunning. Our mission is to bridge the gap between cutting-edge tech and cyberpunk culture.</p>
+                        <ul class="list-unstyled">
+                            <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> Curate the most advanced tech products</li>
+                            <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> Provide exceptional customer service</li>
+                            <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> Push the boundaries of tech retail experience</li>
+                            <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> Build a community of tech enthusiasts</li>
+                        </ul>
+                        <a href="#" class="btn cyber-btn mt-3">JOIN OUR COMMUNITY <i class="fas fa-users"></i></a>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="cyber-card p-0 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop" alt="Velora Mission" class="img-fluid">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section class="cyber-section">
+            <div class="container">
+                <div class="row justify-content-center mb-5">
+                    <div class="col-lg-8 text-center">
+                        <h2 class="cyber-title mb-3">MEET THE <span class="cyber-glow-text">TEAM</span></h2>
+                        <hr class="cyber-divider">
+                        <p class="cyber-subtitle">The brilliant minds powering Velora's cyber-tech revolution</p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="cyber-team-member">
+                            <img src="https://randomuser.me/api/portraits/women/43.jpg" alt="Team Member" class="cyber-team-img">
+                            <div class="cyber-team-overlay">
+                                <h4 class="text-white">Sarah K.</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="cyber-team-member">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Team Member" class="cyber-team-img">
+                            <div class="cyber-team-overlay">
+                                <h4 class="text-white">David L.</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="cyber-team-member">
+                            <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Team Member" class="cyber-team-img">
+                            <div class="cyber-team-overlay">
+                                <h4 class="text-white">Maya R.</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="cyber-team-member">
+                            <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Team Member" class="cyber-team-img">
+                            <div class="cyber-team-overlay">
+                                <h4 class="text-white">Alex T.</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="cyber-section" style="background: rgba(0, 247, 255, 0.05);">
+            <div class="container">
+                <div class="row text-center">
+                    <div class="col-md-3 col-6 mb-4">
+                        <h2 class="cyber-title cyber-glow-text">50K+</h2>
+                        <p class="cyber-subtitle">PRODUCTS SOLD</p>
+                    </div>
+                    <div class="col-md-3 col-6 mb-4">
+                        <h2 class="cyber-title cyber-glow-text">5+</h2>
+                        <p class="cyber-subtitle">PHYSICAL STORES</p>
+                    </div>
+                    <div class="col-md-3 col-6 mb-4">
+                        <h2 class="cyber-title cyber-glow-text">50+</h2>
+                        <p class="cyber-subtitle">COUNTRIES SERVED</p>
+                    </div>
+                    <div class="col-md-3 col-6 mb-4">
+                        <h2 class="cyber-title cyber-glow-text">24/7</h2>
+                        <p class="cyber-subtitle">CUSTOMER SUPPORT</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cyber-section text-center">
+            <div class="container">
+                <h2 class="cyber-title mb-4">READY TO EXPERIENCE THE <span class="cyber-glow-text">FUTURE</span>?</h2>
+                <p class="cyber-subtitle mb-5">Join thousands of satisfied customers in our cyber-tech revolution</p>
+                <a href="index.html" class="btn cyber-btn me-3">SHOP NOW <i class="fas fa-shopping-cart"></i></a>
+                <a href="contact-us.html" class="btn cyber-btn">CONTACT US <i class="fas fa-envelope"></i></a>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="axil-footer-area footer-style-2" id="page-footer">
+
+        </footer>
+
+                <!-- JS
+        ============================================ -->
+        <script src="assets/js/vendor/modernizr.min.js"></script>
+        <script src="assets/js/vendor/jquery.js"></script>
+        <script src="assets/js/vendor/popper.min.js"></script>
+        <script src="assets/js/vendor/bootstrap.min.js"></script>
+        <script src="assets/js/vendor/slick.min.js"></script>
+        <script src="assets/js/vendor/js.cookie.js"></script>
+        <script src="assets/js/vendor/jquery-ui.min.js"></script>
+        <script src="assets/js/vendor/jquery.ui.touch-punch.min.js"></script>
+        <script src="assets/js/vendor/jquery.countdown.min.js"></script>
+        <script src="assets/js/vendor/sal.js"></script>
+        <script src="assets/js/vendor/jquery.magnific-popup.min.js"></script>
+        <script src="assets/js/vendor/imagesloaded.pkgd.min.js"></script>
+        <script src="assets/js/vendor/isotope.pkgd.min.js"></script>
+        <script src="assets/js/vendor/counterup.js"></script>
+        <script src="assets/js/vendor/waypoints.min.js"></script>
+        <script src="assets/js/main.js?v=20261220-1"></script>
+        <script src="assets/js/notification.js"></script>
+        <script src="assets/js/content-loader.js?v=20261216-19"></script>
+        <script src="assets/js/search-handler.js?v=20261216-3"></script>
+        <script src="assets/js/wishlist.js"></script>
+        <script>
+            // Simple animation for cyberpunk elements
+            document.addEventListener('DOMContentLoaded', function () {
+                const cyberElements = document.querySelectorAll('.cyber-card, .cyber-btn');
+
+                cyberElements.forEach(el => {
+                    el.addEventListener('mouseenter', function () {
+                        this.style.boxShadow = '0 0 15px rgba(0, 247, 255, 0.5)';
+                    });
+
+                    el.addEventListener('mouseleave', function () {
+                        this.style.boxShadow = '';
+                    });
+                });
+            });
+        </script>
+    </body>
+</html>

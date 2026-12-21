@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Velora Admin Sign In</title>
+
+        <link rel="icon" type="image/png" href="assets/images/favicon.png">
+        <!-- Bootstrap CSS -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+        <!-- Font Awesome -->
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="assets/css/notification.css">
+
+        <style>
+            body {
+                background: radial-gradient(circle at center, #0d0d0d, #000000);
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                color: #fff;
+                min-height: 100vh;
+                min-height: 100dvh;
+                margin: 0;
+                padding: 1.25rem;
+                box-sizing: border-box;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                overflow-x: hidden;
+                overflow-y: auto;
+            }
+
+            /* Neon Rain Canvas */
+            #rain-canvas {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                z-index: -3;
+            }
+
+            /* Reflection Overlay */
+            .reflection {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: radial-gradient(circle at top, rgba(255, 0, 255, 0.08), rgba(0, 240, 255, 0.05), transparent 70%);
+                mix-blend-mode: screen;
+                pointer-events: none;
+                z-index: 1;
+            }
+
+            .login-card {
+                background: rgba(20, 20, 20, 0.9);
+                border: 1px solid #ff00ff;
+                border-radius: 15px;
+                padding: 2rem;
+                box-shadow: 0 0 25px #ff00ff;
+                max-width: 400px;
+                width: 100%;
+                animation: fadeIn 1s ease-in-out;
+                position: relative;
+                z-index: 2;
+                overflow: hidden;
+            }
+
+            .login-title {
+                text-align: center;
+                font-size: 2rem;
+                margin-bottom: 1.5rem;
+                color: #00f0ff;
+                text-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff;
+                font-weight: bold;
+                animation: flicker 3s infinite alternate;
+            }
+
+            /* Shimmering Cyberpunk Input Borders */
+            .form-control {
+                background: rgba(0, 0, 0, 0.7);
+                border: 2px solid transparent;
+                color: #fff !important;
+                border-radius: 5px;
+                padding: 10px;
+                background-clip: padding-box;
+                position: relative;
+                animation: shimmerBorder 4s infinite linear;
+            }
+
+            .form-control::placeholder {
+                color: rgba(255, 255, 255, 0.6); /* white-ish placeholder */
+            }
+
+            @keyframes shimmerBorder {
+                0% {
+                    box-shadow: 0 0 5px #ff00ff, inset 0 0 5px #ff00ff;
+                }
+                25% {
+                    box-shadow: 0 0 8px #00f0ff, inset 0 0 8px #00f0ff;
+                }
+                50% {
+                    box-shadow: 0 0 12px #ff00ff, inset 0 0 12px #ff00ff;
+                }
+                75% {
+                    box-shadow: 0 0 8px #00f0ff, inset 0 0 8px #00f0ff;
+                }
+                100% {
+                    box-shadow: 0 0 5px #ff00ff, inset 0 0 5px #ff00ff;
+                }
+            }
+
+            .form-control:focus {
+                outline: none;
+                background: rgba(0, 0, 0, 0.9);
+            }
+
+            .btn-cyberpunk {
+                background: linear-gradient(45deg, #ff00ff, #00f0ff);
+                border: none;
+                color: #000;
+                font-weight: bold;
+                transition: 0.3s;
+                animation: flickerGlow 4s infinite;
+            }
+
+            .btn-cyberpunk:hover {
+                background: linear-gradient(45deg, #00f0ff, #ff00ff);
+                box-shadow: 0 0 15px #ff00ff, 0 0 25px #00f0ff;
+            }
+
+            .icon {
+                color: #ff00ff;
+                margin-right: 10px;
+            }
+
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(-20px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            @keyframes flicker {
+                0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+                    opacity: 1;
+                    text-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff, 0 0 30px #00f0ff;
+                }
+                20%, 24%, 55% {
+                    opacity: 0.8;
+                    text-shadow: none;
+                }
+            }
+
+            @keyframes flickerGlow {
+                0%, 50%, 100% {
+                    box-shadow: 0 0 15px #ff00ff, 0 0 25px #00f0ff;
+                }
+                25%, 75% {
+                    box-shadow: 0 0 5px #ff00ff, 0 0 10px #00f0ff;
+                }
+            }
+
+            /* Neon grid moving background */
+            .neon-bg {
+                position: fixed;
+                inset: 0;
+                width: auto;
+                height: auto;
+                background: repeating-linear-gradient(45deg, #ff00ff 0px, #ff00ff 2px, transparent 2px, transparent 20px);
+                opacity: 0.05;
+                animation: move-bg 10s linear infinite;
+                pointer-events: none;
+                z-index: -2;
+            }
+
+            @keyframes move-bg {
+                from { background-position: 0 0; }
+                to { background-position: 50px 50px; }
+            }
+        </style>
+    </head>
+    <body>
+
+        <canvas id="rain-canvas"></canvas>
+        <div class="neon-bg"></div>
+
+        <div class="login-card">
+            <div class="reflection"></div>
+            <div class="login-title">Velora Admin</div>
+            <form>
+                <div class="mb-3">
+                    <label for="email" class="form-label"><i class="fa-solid fa-envelope icon"></i>Email</label>
+                    <input type="email" class="form-control" id="email" placeholder="Enter admin email" required>
+                </div>
+                <div class="mb-4">
+                    <label for="password" class="form-label"><i class="fa-solid fa-lock icon"></i>Password</label>
+                    <input type="password" class="form-control" id="password" placeholder="Enter admin password" required>
+                </div>
+                <button type="submit" class="btn btn-cyberpunk w-100" onclick="signIn();">Sign In</button>
+            </form>
+        </div>
+
+        <script src="assets/js/admin-sign-in.js"></script>
+        <script src="assets/js/notification.js"></script>
+        <!-- Bootstrap JS -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+        <!-- Neon Rain Script -->
+        <script>
+                    const canvas = document.getElementById('rain-canvas');
+                    const ctx = canvas.getContext('2d');
+
+                    function resizeCanvas() {
+                        canvas.width = window.innerWidth;
+                        canvas.height = window.innerHeight;
+                    }
+                    window.addEventListener('resize', resizeCanvas);
+                    resizeCanvas();
+
+                    let drops = [];
+                    const dropCount = 200;
+
+                    for (let i = 0; i < dropCount; i++) {
+                        drops.push({
+                            x: Math.random() * canvas.width,
+                            y: Math.random() * canvas.height,
+                            length: Math.random() * 20 + 10,
+                            speed: Math.random() * 4 + 2,
+                            color: Math.random() > 0.5 ? '#00f0ff' : '#ff00ff'
+                        });
+                    }
+
+                    function drawRain() {
+                        ctx.clearRect(0, 0, canvas.width, canvas.height);
+                        for (let drop of drops) {
+                            ctx.beginPath();
+                            ctx.strokeStyle = drop.color;
+                            ctx.moveTo(drop.x, drop.y);
+                            ctx.lineTo(drop.x, drop.y + drop.length);
+                            ctx.stroke();
+
+                            drop.y += drop.speed;
+                            if (drop.y > canvas.height) {
+                                drop.y = -drop.length;
+                                drop.x = Math.random() * canvas.width;
+                            }
+                        }
+                        requestAnimationFrame(drawRain);
+                    }
+
+                    drawRain();
+        </script>
+
+    </body>
+</html>

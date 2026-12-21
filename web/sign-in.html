@@ -1,0 +1,428 @@
+<!doctype html>
+<html class="no-js" lang="en">
+
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>Velora | Sign In</title>
+        <meta name="robots" content="noindex, follow" />
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <!-- Favicon -->
+        <link rel="icon" type="image/png" href="assets/images/favicon.png">
+
+        <!-- CSS
+        ============================================ -->
+        <link rel="stylesheet" href="assets/css/vendor/bootstrap.min.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+        <link rel="stylesheet" href="assets/css/vendor/flaticon/flaticon.css">
+        <link rel="stylesheet" href="assets/css/vendor/slick.css">
+        <link rel="stylesheet" href="assets/css/vendor/slick-theme.css">
+        <link rel="stylesheet" href="assets/css/vendor/jquery-ui.min.css">
+        <link rel="stylesheet" href="assets/css/vendor/sal.css">
+        <link rel="stylesheet" href="assets/css/vendor/magnific-popup.css">
+        <link rel="stylesheet" href="assets/css/vendor/base.css">
+        <link rel="stylesheet" href="assets/css/style.min.css?v=20261220-1">
+        <link rel="stylesheet" href="assets/css/notification.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+
+        <style>
+            :root {
+                --cyber-primary: #00f7ff;
+                --cyber-secondary: #ff00f7;
+                --cyber-dark: #0f0c29;
+                --cyber-darker: #080616;
+                --cyber-bg: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            }
+
+            body {
+                background: var(--cyber-bg);
+                background-attachment: fixed;
+                color: #fff;
+                font-family: 'Rajdhani', 'Orbitron', sans-serif;
+                min-height: 100vh;
+            }
+
+            .auth-section {
+                padding: 70px 0 90px;
+            }
+
+            .auth-card {
+                position: relative;
+                max-width: 480px;
+                margin: 0 auto;
+                padding: 42px 40px 36px;
+                background: rgba(15, 12, 41, 0.8);
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+                border: 1px solid var(--cyber-secondary);
+                border-radius: 12px;
+                box-shadow: 0 0 30px rgba(255, 0, 247, 0.2);
+                overflow: hidden;
+            }
+
+            .auth-card::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 3px;
+                background: linear-gradient(90deg, var(--cyber-primary), var(--cyber-secondary));
+            }
+
+            .auth-eyebrow {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                color: var(--cyber-primary);
+                font-size: 13px;
+                font-weight: 600;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+                text-shadow: 0 0 5px var(--cyber-primary);
+                margin-bottom: 10px;
+            }
+
+            .auth-title {
+                color: #fff;
+                font-size: 34px;
+                font-weight: 700;
+                letter-spacing: 1px;
+                text-shadow: 0 0 10px var(--cyber-primary);
+                margin-bottom: 10px;
+            }
+
+            .auth-title::after {
+                content: '';
+                display: block;
+                position: static !important;
+                padding: 0 !important;
+                width: 56px;
+                height: 3px;
+                margin-top: 14px;
+                border-radius: 3px;
+                background: linear-gradient(90deg, var(--cyber-secondary), var(--cyber-primary));
+            }
+
+            .auth-subtitle {
+                color: rgba(255, 255, 255, 0.72);
+                font-size: 16px;
+                line-height: 1.55;
+                margin-bottom: 28px;
+            }
+
+            .auth-card .form-group {
+                margin-bottom: 20px;
+            }
+
+            .auth-card label {
+                display: block;
+                position: static !important;
+                padding: 0 !important;
+                background: transparent;
+                color: var(--cyber-primary);
+                font-size: 13px;
+                font-weight: 600;
+                letter-spacing: 1.5px;
+                text-transform: uppercase;
+                margin-bottom: 10px !important;
+            }
+
+            .auth-card label i {
+                margin-right: 7px;
+            }
+
+            .auth-input-wrap {
+                position: relative;
+            }
+
+            .auth-card .form-control {
+                height: 52px;
+                padding: 12px 44px 12px 16px;
+                background: rgba(8, 6, 22, 0.65);
+                border: 1px solid rgba(0, 247, 255, 0.35);
+                border-radius: 10px;
+                color: #fff;
+                font-family: 'Rajdhani', sans-serif;
+                font-size: 16px;
+                transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+            }
+
+            .auth-card .form-control::placeholder {
+                color: rgba(255, 255, 255, 0.45);
+            }
+
+            .auth-card .form-control:focus {
+                background: rgba(8, 6, 22, 0.85);
+                border-color: var(--cyber-secondary);
+                box-shadow: 0 0 0 3px rgba(255, 0, 247, 0.15), 0 0 15px rgba(255, 0, 247, 0.25);
+                color: #fff;
+                outline: none;
+            }
+
+            .auth-toggle-password {
+                position: absolute;
+                top: 50%;
+                right: 6px;
+                transform: translateY(-50%);
+                width: 38px;
+                height: 38px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border: 0;
+                border-radius: 8px;
+                background: transparent;
+                color: rgba(255, 255, 255, 0.55);
+                font-size: 16px;
+                cursor: pointer;
+                transition: color 0.2s ease, background 0.2s ease;
+            }
+
+            .auth-toggle-password:hover {
+                color: var(--cyber-primary);
+                background: rgba(0, 247, 255, 0.08);
+            }
+
+            .auth-forgot-row {
+                display: flex;
+                justify-content: flex-end;
+                margin: -4px 0 22px;
+            }
+
+            .auth-forgot-link {
+                color: var(--cyber-primary);
+                font-size: 15px;
+                font-weight: 600;
+                text-decoration: none;
+                cursor: pointer;
+                transition: color 0.2s ease;
+            }
+
+            .auth-forgot-link:hover {
+                color: var(--cyber-secondary);
+                text-decoration: none;
+            }
+
+            .auth-submit-btn {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+                width: 100%;
+                padding: 15px 30px;
+                border: 0;
+                border-radius: 10px;
+                background: linear-gradient(135deg, var(--cyber-secondary), #9d00ff);
+                color: #fff;
+                font-family: 'Rajdhani', sans-serif;
+                font-size: 17px;
+                font-weight: 700;
+                letter-spacing: 1.5px;
+                text-transform: uppercase;
+                cursor: pointer;
+                box-shadow: 0 10px 24px rgba(255, 0, 247, 0.25);
+                transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+            }
+
+            .auth-submit-btn:hover {
+                transform: translateY(-2px);
+                filter: brightness(1.08);
+                box-shadow: 0 14px 30px rgba(255, 0, 247, 0.4);
+            }
+
+            .auth-submit-btn:active {
+                transform: translateY(0) scale(0.99);
+            }
+
+            .auth-submit-btn:focus-visible {
+                outline: 2px solid var(--cyber-primary);
+                outline-offset: 3px;
+            }
+
+            .auth-switch {
+                margin-top: 26px;
+                text-align: center;
+                color: rgba(255, 255, 255, 0.72);
+                font-size: 16px;
+            }
+
+            .auth-switch a {
+                color: var(--cyber-primary);
+                font-weight: 700;
+                text-decoration: none;
+                cursor: pointer;
+                transition: color 0.2s ease;
+            }
+
+            .auth-switch a:hover {
+                color: var(--cyber-secondary);
+                text-decoration: none;
+            }
+
+            .auth-message {
+                display: none;
+                margin-bottom: 22px;
+                padding: 12px 16px;
+                border: 1px solid rgba(255, 42, 109, 0.55);
+                border-left: 4px solid #ff2a6d;
+                border-radius: 8px;
+                background: rgba(255, 42, 109, 0.12);
+                color: #ffd7e6;
+                font-size: 15px;
+                font-weight: 500;
+                line-height: 1.45;
+            }
+
+            .auth-message.auth-message-success {
+                border-color: rgba(0, 247, 255, 0.55);
+                border-left-color: var(--cyber-primary);
+                background: rgba(0, 247, 255, 0.12);
+                color: #d9fdff !important;
+            }
+
+            .auth-perks {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px 18px;
+                margin-top: 26px;
+                padding-top: 20px;
+                border-top: 1px solid rgba(0, 247, 255, 0.18);
+                color: rgba(255, 255, 255, 0.65);
+                font-size: 14px;
+                font-weight: 500;
+            }
+
+            .auth-perks span {
+                display: inline-flex;
+                align-items: center;
+                gap: 7px;
+            }
+
+            .auth-perks i {
+                color: var(--cyber-primary);
+            }
+
+            @media (max-width: 575px) {
+                .auth-section {
+                    padding: 44px 0 60px;
+                }
+
+                .auth-card {
+                    padding: 34px 24px 28px;
+                }
+
+                .auth-title {
+                    font-size: 28px;
+                }
+            }
+        </style>
+    </head>
+
+    <body class="sticky-header">
+        <a href="#top" class="back-to-top" id="backto-top"><i class="fas fa-arrow-up"></i></a>
+
+        <header class="header axil-header header-style-1" id="page-header">
+
+        </header>
+
+        <main class="main-wrapper">
+            <section class="auth-section">
+                <div class="container">
+                    <div class="auth-card">
+                        <span class="auth-eyebrow"><i class="fas fa-bolt"></i> Welcome Back</span>
+                        <h3 class="auth-title">Sign In</h3>
+                        <p class="auth-subtitle">Sign in to Velora to continue shopping with exclusive deals and faster checkout.</p>
+
+                        <p class="text-danger auth-message" id="message"></p>
+
+                        <form class="singin-form">
+                            <div class="form-group">
+                                <label for="email"><i class="fas fa-envelope"></i>Email</label>
+                                <div class="auth-input-wrap">
+                                    <input type="email" id="email" class="form-control" placeholder="Enter your email" autocomplete="email" value="">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="password"><i class="fas fa-key"></i>Password</label>
+                                <div class="auth-input-wrap">
+                                    <input type="password" id="password" class="form-control" placeholder="Enter your password" autocomplete="current-password" value="">
+                                    <button type="button" class="auth-toggle-password" data-target="password" aria-label="Show password"><i class="fas fa-eye"></i></button>
+                                </div>
+                            </div>
+                            <div class="auth-forgot-row">
+                                <a href="forgot-password.html" class="auth-forgot-link">Forgot Password?</a>
+                            </div>
+                            <button type="button" class="auth-submit-btn" onclick="signIn();">
+                                <i class="fas fa-sign-in-alt"></i> Sign In
+                            </button>
+                        </form>
+
+                        <p class="auth-switch">Don't have an account? <a href="sign-up.html">Sign Up Now</a></p>
+
+                        <div class="auth-perks">
+                            <span><i class="fas fa-lock"></i> Secure sign-in</span>
+                            <span><i class="fas fa-shield-halved"></i> Protected account</span>
+                            <span><i class="fas fa-bolt"></i> Faster checkout</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="axil-footer-area footer-style-2" id="page-footer">
+
+        </footer>
+
+        <!-- JS
+        ============================================ -->
+        <script src="assets/js/vendor/modernizr.min.js"></script>
+        <script src="assets/js/vendor/jquery.js"></script>
+        <script src="assets/js/vendor/popper.min.js"></script>
+        <script src="assets/js/vendor/bootstrap.min.js"></script>
+        <script src="assets/js/vendor/slick.min.js"></script>
+        <script src="assets/js/vendor/js.cookie.js"></script>
+        <script src="assets/js/vendor/jquery-ui.min.js"></script>
+        <script src="assets/js/vendor/jquery.ui.touch-punch.min.js"></script>
+        <script src="assets/js/vendor/jquery.countdown.min.js"></script>
+        <script src="assets/js/vendor/sal.js"></script>
+        <script src="assets/js/vendor/jquery.magnific-popup.min.js"></script>
+        <script src="assets/js/vendor/imagesloaded.pkgd.min.js"></script>
+        <script src="assets/js/vendor/isotope.pkgd.min.js"></script>
+        <script src="assets/js/vendor/counterup.js"></script>
+        <script src="assets/js/vendor/waypoints.min.js"></script>
+
+        <script src="assets/js/main.js?v=20261220-1"></script>
+        <script src="assets/js/notification.js"></script>
+        <script src="assets/js/content-loader.js?v=20261216-19"></script>
+        <script src="assets/js/search-handler.js?v=20261216-3"></script>
+        <script src="assets/js/wishlist.js"></script>
+        <script src="assets/js/sign-in.js?v=20261219-1"></script>
+
+        <script>
+            document.querySelectorAll('.auth-toggle-password').forEach(function (button) {
+                button.addEventListener('click', function () {
+                    var input = document.getElementById(button.dataset.target);
+                    var icon = button.querySelector('i');
+                    var show = input.type === 'password';
+                    input.type = show ? 'text' : 'password';
+                    icon.className = show ? 'fas fa-eye-slash' : 'fas fa-eye';
+                    button.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+                });
+            });
+
+            (function () {
+                var params = new URLSearchParams(window.location.search);
+                if (params.get('reset') === 'success') {
+                    var message = document.getElementById('message');
+                    message.textContent = 'Password reset successful. Please sign in with your new password.';
+                    message.classList.add('auth-message-success');
+                    message.style.display = 'block';
+                }
+            })();
+        </script>
+    </body>
+
+</html>

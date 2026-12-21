@@ -1,0 +1,38 @@
+# Build output
+build/
+*.class
+
+# NetBeans
+nbproject/
+nbbuild/
+nbdist/
+dist/
+.nb-gradle/
+
+# IDE / editor
+.idea/
+*.iml
+*.iws
+.nbattrs/
+configuration/
+*.gradle/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment / secrets
+.env
+*.env
+.env.local
+*.log
+
+# Local database dumps may contain real customer data
+*.sql
+# Sanitized setup dump safe to track
+!velora.sql
+
+# Velora-generated admin password
+.velora/
+nbproject/project.properties

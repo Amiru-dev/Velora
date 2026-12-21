@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Invoice</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+        <link rel="icon" type="image/png" href="assets/images/favicon.png">
+        <style>
+            body {
+                background-color: white;
+                color: black;
+                font-family: Arial, sans-serif;
+                padding: 20px;
+            }
+            .invoice-container {
+                max-width: 800px;
+                margin: 0 auto;
+                border: 1px solid #ddd;
+                padding: 30px;
+                box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            }
+            .invoice-header {
+                border-bottom: 2px solid #333;
+                padding-bottom: 20px;
+                margin-bottom: 30px;
+            }
+            .invoice-title {
+                font-size: 24px;
+                font-weight: bold;
+            }
+            .invoice-details {
+                margin-bottom: 30px;
+            }
+            .table {
+                width: 100%;
+                margin-bottom: 30px;
+            }
+            .table th {
+                background-color: #f8f9fa;
+                text-align: left;
+                padding: 10px;
+            }
+            .table td {
+                padding: 10px;
+                border-bottom: 1px solid #eee;
+            }
+            .total-row {
+                font-weight: bold;
+                background-color: #f8f9fa;
+            }
+            .btn-download {
+                background-color: #28a745;
+                color: white;
+            }
+            .btn-back {
+                background-color: #6c757d;
+                color: white;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="invoice-container">
+            <div class="invoice-header d-flex justify-content-between">
+                <div>
+                    <div class="invoice-title">INVOICE</div>
+                    <div id="invoice-number">Order #<span id="order-id"></span></div>
+                    <div id="invoice-date"></div>
+                </div>
+                <div class="text-end">
+                    <div>Velora</div>
+                    <div>123 Cyber Avenue</div>
+                    <div>Neon District</div>
+                    <div>Tech City</div>
+                </div>
+            </div>
+
+            <div class="row invoice-details">
+                <div class="col-md-6">
+                    <h5>Bill To:</h5>
+                    <div id="customer-name"></div>
+                    <div id="customer-email"></div>
+                    <div id="customer-address"></div>
+                    <div id="customer-city"></div>
+                    <div id="customer-postal"></div>
+                    <div id="customer-phone"></div>
+                </div>
+                <div class="col-md-6 text-end">
+                    <h5>Order Details:</h5>
+                    <div>Order Date: <span id="order-date"></span></div>
+                    <div>Payment Method: Online Payment</div>
+                    <div>Status: <span id="invoice-status">Pending</span></div>
+                </div>
+            </div>
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Price</th>
+                        <th>Qty</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody id="invoice-items">
+                    <!-- Items will be populated here -->
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="3" class="text-end">Subtotal:</td>
+                        <td>Rs. <span id="subtotal">0.00</span></td>
+                    </tr>
+                    <tr>
+                        <td colspan="3" class="text-end">Shipping:</td>
+                        <td>Rs. <span id="shipping">0.00</span></td>
+                    </tr>
+                    <tr class="total-row">
+                        <td colspan="3" class="text-end">Total:</td>
+                        <td>Rs. <span id="total">0.00</span></td>
+                    </tr>
+                </tfoot>
+            </table>
+
+            <div class="text-center mt-4">
+                <button id="download-btn" class="btn btn-download me-2">
+                    <i class="fas fa-download me-2"></i>Download PDF
+                </button>
+                <a href="my-account.html" class="btn btn-back">
+                    <i class="fas fa-arrow-left me-2"></i>Back to Account
+                </a>
+            </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                // Get order ID from URL
+                const urlParams = new URLSearchParams(window.location.search);
+                const orderId = urlParams.get('order_id');
+                document.getElementById('order-id').textContent = orderId;
+
+                // Fetch order details from your backend
+                fetchOrderDetails(orderId);
+
+                // Set up download button
+                document.getElementById('download-btn').addEventListener('click', downloadAsPDF);
+            });
+
+            async function fetchOrderDetails(orderId) {
+                try {
+                    if (!orderId) {
+                        throw new Error("No order was specified");
+                    }
+
+                    const response = await fetch(`GetInvoiceDetails?order_id=${encodeURIComponent(orderId)}`);
+
+                    if (response.status === 401) {
+                        window.location.href = "sign-in.html";
+                        return;
+                    }
+                    if (!response.ok) {
+                        throw new Error(response.status === 403
+                                ? "You are not allowed to view this invoice"
+                                : "Failed to load invoice data");
+                    }
+
+                    const data = await response.json();
+
+                    if (!data.status) {
+                        throw new Error(data.message || "Failed to load invoice data");
+                    }
+
+                    populateInvoice(data);
+                } catch (error) {
+                    console.error("Error fetching order details:", error);
+                    alert("Error loading invoice: " + error.message);
+                    window.location.href = "my-account.html?error=invoice_load_failed";
+                }
+            }
+
+
+            function populateInvoice(data) {
+                // Verify data structure
+                if (!data || !data.user || !data.order || !data.items) {
+                    throw new Error("Invalid invoice data structure");
+                }
+
+                // Populate order info
+                document.getElementById("order-id").textContent = data.order.id;
+                document.getElementById("invoice-date").textContent = `Date: ${new Date(data.order.created_at).toLocaleDateString()}`;
+                document.getElementById("invoice-status").textContent = data.order.status || "Pending";
+
+                // Populate customer info
+                document.getElementById("customer-name").textContent =
+                        `${data.user.first_name || ""} ${data.user.last_name || ""}`.trim();
+                document.getElementById("customer-email").textContent = data.user.email || "N/A";
+
+                // Populate address info
+                if (data.address) {
+                    document.getElementById("customer-address").textContent =
+                            `${data.address.line_1 || ""}, ${data.address.line_2 || ""}`.trim();
+                    document.getElementById("customer-city").textContent = data.city?.name || "N/A";
+                    document.getElementById("customer-postal").textContent = data.address.postal_code || "N/A";
+                    document.getElementById("customer-phone").textContent = data.address.mobile || "N/A";
+                }
+
+                // Populate items
+                const itemsContainer = document.getElementById("invoice-items");
+                itemsContainer.innerHTML = "";
+
+                data.items.forEach(item => {
+                    const unitPrice = Number(item.unit_price !== undefined ? item.unit_price : item.product.price);
+                    const itemTotal = Number(item.line_total !== undefined ? item.line_total : unitPrice * item.qty);
+
+                    const row = document.createElement("tr");
+
+                    const titleCell = document.createElement("td");
+                    titleCell.textContent = item.product.title || "Unavailable product";
+
+                    const priceCell = document.createElement("td");
+                    priceCell.textContent = `Rs. ${unitPrice.toFixed(2)}`;
+
+                    const qtyCell = document.createElement("td");
+                    qtyCell.textContent = item.qty;
+
+                    const totalCell = document.createElement("td");
+                    totalCell.textContent = `Rs. ${itemTotal.toFixed(2)}`;
+
+                    row.appendChild(titleCell);
+                    row.appendChild(priceCell);
+                    row.appendChild(qtyCell);
+                    row.appendChild(totalCell);
+                    itemsContainer.appendChild(row);
+                });
+
+                // Totals are computed on the server from the price captured at order time.
+                const subtotal = Number(data.subtotal || 0);
+                const shipping = Number(data.shipping || 0);
+                const total = Number(data.total !== undefined ? data.total : subtotal + shipping);
+
+                document.getElementById("subtotal").textContent = subtotal.toFixed(2);
+                document.getElementById("shipping").textContent = shipping.toFixed(2);
+                document.getElementById("total").textContent = total.toFixed(2);
+            }
+
+
+            function downloadAsPDF() {
+                const element = document.querySelector('.invoice-container');
+                const buttons = element.querySelector('.text-center.mt-4');
+                buttons.style.display = 'none'; // Hide buttons
+
+                const opt = {
+                    margin: 10,
+                    filename: `invoice_${document.getElementById('order-id').textContent}.pdf`,
+                    image: {type: 'jpeg', quality: 0.98},
+                    html2canvas: {
+                        scale: 2,
+                        onclone: function (clonedDoc) {
+                            clonedDoc.querySelector('.text-center.mt-4').style.display = 'none';
+                        }
+                    },
+                    jsPDF: {unit: 'mm', format: 'a4', orientation: 'portrait'}
+                };
+
+                html2pdf().set(opt).from(element).save().then(() => {
+                    buttons.style.display = ''; // Show buttons again after PDF generation
+                });
+            }
+        </script>
+    </body>
+</html>

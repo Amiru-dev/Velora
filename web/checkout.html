@@ -1,0 +1,701 @@
+<!doctype html>
+<html class="no-js" lang="en">
+
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>Velora</title>
+        <meta name="robots" content="noindex, follow" />
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <!-- Favicon -->
+        <link rel="icon" type="image/png" href="assets/images/favicon.png">
+
+        <!-- CSS
+        ============================================ -->
+
+        <!-- Bootstrap CSS -->
+        <link rel="stylesheet" href="assets/css/vendor/bootstrap.min.css">
+        <link rel="stylesheet" href="assets/css/vendor/font-awesome.css">
+        <link rel="stylesheet" href="assets/css/vendor/flaticon/flaticon.css">
+        <link rel="stylesheet" href="assets/css/vendor/slick.css">
+        <link rel="stylesheet" href="assets/css/vendor/slick-theme.css">
+        <link rel="stylesheet" href="assets/css/vendor/jquery-ui.min.css">
+        <link rel="stylesheet" href="assets/css/vendor/sal.css">
+        <link rel="stylesheet" href="assets/css/vendor/magnific-popup.css">
+        <link rel="stylesheet" href="assets/css/vendor/base.css">
+        <link rel="stylesheet" href="assets/css/style.min.css?v=20261220-1">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+        <link rel="stylesheet" href="assets/css/notification.css">
+
+        <style>
+            :root {
+                --neon-pink: #ff2a6d;
+                --neon-blue: #05d9e8;
+                --neon-purple: #d300c5;
+                --dark-bg: #0d0221;
+                --darker-bg: #070118;
+                --text-primary: #f8f8f8;
+                --text-secondary: #b8b8b8;
+            }
+
+            body {
+                background-color: var(--dark-bg);
+                color: var(--text-primary);
+                font-family: 'Rajdhani', 'Orbitron', sans-serif;
+                overflow-x: hidden;
+            }
+
+            /* Cyberpunk Glow Effects */
+            .cyber-glow {
+                text-shadow: 0 0 5px var(--neon-blue),
+                    0 0 10px var(--neon-blue),
+                    0 0 20px var(--neon-blue);
+            }
+
+            .cyber-pink-glow {
+                text-shadow: 0 0 5px var(--neon-pink),
+                    0 0 10px var(--neon-pink);
+            }
+
+            /* Form Styling */
+            .cyber-form {
+                position: relative;
+                overflow: hidden;
+                background: rgba(15, 12, 41, 0.8);
+                border: 1px solid var(--neon-pink);
+                border-radius: 12px;
+                box-shadow: 0 0 30px rgba(255, 0, 247, 0.18);
+                padding: 2.2rem;
+                backdrop-filter: blur(10px);
+            }
+
+            .cyber-form::before,
+            .cyber-summary::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 3px;
+                background: linear-gradient(90deg, var(--neon-blue), var(--neon-pink));
+            }
+
+            .cyber-form label {
+                position: static !important;
+                display: block;
+                color: var(--neon-blue);
+                font-size: 13px;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 1.5px;
+                margin-bottom: 8px;
+                background: transparent;
+                padding: 0;
+                border: none;
+                box-shadow: none;
+                text-shadow: 0 0 5px rgba(5, 217, 232, 0.35);
+            }
+
+            .cyber-form .text-danger {
+                color: var(--neon-pink) !important;
+                background-color: transparent;
+                border: none;
+                box-shadow: none;
+                text-shadow: none;
+            }
+
+            .cyber-form input,
+            .cyber-form select {
+                height: 52px;
+                background-color: rgba(8, 6, 22, 0.65);
+                border: 1px solid rgba(5, 217, 232, 0.35);
+                color: #ffffff;
+                border-radius: 10px;
+                padding: 0.75rem 1rem;
+                font-size: 16px;
+                transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+            }
+
+            .cyber-form input::placeholder {
+                color: rgba(255, 255, 255, 0.45);
+            }
+
+            .cyber-form select option {
+                color: #0d0221;
+                background-color: #ffffff;
+            }
+
+            .cyber-form input:focus,
+            .cyber-form select:focus {
+                border-color: var(--neon-pink);
+                box-shadow: 0 0 0 3px rgba(255, 0, 247, 0.15), 0 0 15px rgba(255, 0, 247, 0.25);
+                background-color: rgba(8, 6, 22, 0.9);
+                color: #ffffff;
+                outline: none;
+            }
+
+            /* Checkbox Styling */
+            .form-group.input-group {
+                display: flex;
+                align-items: center;
+                cursor: pointer;
+            }
+
+            .form-group.input-group input[type="checkbox"] {
+                width: 20px;
+                height: 20px;
+                appearance: none;
+                border-radius: 6px;
+                background-color: rgba(8, 6, 22, 0.65);
+                border: 2px solid var(--neon-pink);
+                position: relative;
+                cursor: pointer;
+                margin-right: 10px; /* Added space between checkbox and label */
+                flex-shrink: 0;
+            }
+
+            .form-group.input-group input[type="checkbox"]:checked {
+                background-color: var(--neon-pink);
+                box-shadow: 0 0 10px var(--neon-pink);
+            }
+
+            .form-group.input-group input[type="checkbox"]:checked::after {
+                content: "\f00c";
+                font-family: "Font Awesome 6 Free";
+                font-weight: 900;
+                position: absolute;
+                color: white;
+                font-size: 10px;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+            }
+
+            .form-group.input-group label {
+                cursor: pointer;
+                margin-bottom: 0 !important; /* Remove default margin */
+                user-select: none; /* Prevent text selection */
+                color: #ffffff;
+                text-shadow: none;
+                font-size: 16px;
+                letter-spacing: 0.3px;
+                text-transform: none;
+            }
+
+            /* Order Summary */
+            .cyber-summary {
+                position: relative;
+                overflow: hidden;
+                background: rgba(15, 12, 41, 0.8);
+                border: 1px solid var(--neon-pink);
+                border-radius: 12px;
+                box-shadow: 0 0 30px rgba(255, 0, 247, 0.18);
+                padding: 2.2rem;
+                backdrop-filter: blur(10px);
+            }
+
+            .summery-table {
+                width: 100%;
+                color: var(--text-primary);
+                border-collapse: separate;
+                border-spacing: 0;
+                background-color: transparent;
+            }
+
+            .summery-table th {
+                color: var(--neon-blue);
+                text-transform: uppercase;
+                letter-spacing: 1.5px;
+                font-size: 13px;
+                border-bottom: 1px solid rgba(5, 217, 232, 0.35);
+                padding: 12px 6px;
+                background-color: transparent;
+            }
+
+            .summery-table td {
+                padding: 14px 6px;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+                background-color: transparent;
+                color: #ffffff;
+                font-size: 16px;
+            }
+
+            .summery-table tr:last-child td {
+                border-bottom: none;
+            }
+
+            .order-total-amount {
+                color: var(--neon-pink);
+                font-weight: bold;
+                font-size: 1.2rem;
+            }
+
+
+            /* Special styling for total row */
+            .summery-table tr.order-total td {
+                background-color: rgba(255, 0, 247, 0.07);
+                border-top: 1px solid rgba(255, 42, 109, 0.45);
+                border-bottom: none;
+                font-weight: bold;
+                font-size: 18px;
+            }
+
+            /* Shipping row styling */
+            .summery-table tr.order-shipping td {
+                background-color: transparent;
+                padding: 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+            }
+
+            .summery-table .shipping-amount {
+                padding: 14px 6px;
+                width: 100%;
+                background-color: transparent;
+            }
+
+            .summery-table .amount,
+            .summery-table .order-total-amount {
+                color: var(--neon-pink);
+                font-weight: bold;
+            }
+
+            /* Hover effects */
+            .summery-table tr:hover td {
+                background-color: rgba(5, 217, 232, 0.05);
+                transition: background-color 0.3s ease;
+            }
+
+            /* Payment Method */
+            .single-payment {
+                background-color: rgba(8, 6, 22, 0.6);
+                border: 1px solid rgba(157, 0, 255, 0.45);
+                border-radius: 10px;
+                padding: 1.1rem 1.2rem;
+                margin-bottom: 1rem;
+            }
+
+            .single-payment label {
+                color: var(--neon-blue);
+                font-weight: bold;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .single-payment input[type="radio"] {
+                appearance: none;
+                width: 18px;
+                height: 18px;
+                border: 2px solid var(--neon-pink);
+                border-radius: 50%;
+                position: relative;
+            }
+
+            .single-payment input[type="radio"]:checked {
+                background-color: var(--neon-pink);
+                box-shadow: 0 0 10px var(--neon-pink);
+            }
+
+            .single-payment input[type="radio"]:checked::after {
+                content: "";
+                position: absolute;
+                width: 8px;
+                height: 8px;
+                background-color: white;
+                border-radius: 50%;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+            }
+
+            .single-payment p {
+                color: rgba(255, 255, 255, 0.75);
+                font-size: 14px;
+                margin-top: 0.5rem;
+                margin-left: 28px;
+                margin-bottom: 0;
+            }
+
+            /* Checkout submit button */
+            .checkout-btn {
+                border: 0 !important;
+                border-radius: 10px !important;
+                background: linear-gradient(135deg, var(--neon-pink), #9d00ff) !important;
+                color: #ffffff !important;
+                font-size: 17px !important;
+                font-weight: 700 !important;
+                letter-spacing: 1.5px;
+                text-transform: uppercase;
+                padding: 15px 30px !important;
+                cursor: pointer;
+                box-shadow: 0 10px 24px rgba(255, 0, 247, 0.25) !important;
+                transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease !important;
+            }
+
+            .checkout-btn:hover {
+                filter: brightness(1.08);
+                transform: translateY(-2px);
+                box-shadow: 0 14px 30px rgba(255, 0, 247, 0.4) !important;
+            }
+
+            .checkout-btn:active {
+                transform: translateY(0) scale(0.99);
+            }
+
+            .checkout-btn:focus-visible {
+                outline: 2px solid var(--neon-blue) !important;
+                outline-offset: 3px;
+            }
+
+            .checkout-btn::before,
+            .checkout-btn::after {
+                content: none !important;
+            }
+
+            .single-payment img {
+                height: 25px;
+                margin-left: 10px;
+                filter: drop-shadow(0 0 5px var(--neon-blue));
+            }
+
+            /* Section Titles */
+            .section-title {
+                color: var(--neon-blue);
+                text-transform: uppercase;
+                letter-spacing: 2px;
+                font-weight: bold;
+                margin-bottom: 1.5rem;
+                position: relative;
+                padding-bottom: 10px;
+            }
+
+            .section-title::after {
+                content: "";
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                width: 50px;
+                height: 3px;
+                background: linear-gradient(90deg, var(--neon-pink), var(--neon-blue));
+            }
+
+            /* Responsive Adjustments */
+            @media (max-width: 991px) {
+                .cyber-form, .cyber-summary {
+                    margin-bottom: 2rem;
+                }
+            }
+        </style>
+    </head>
+
+
+    <body class="sticky-header" onload="loadCheckoutData();">
+        <!--[if lte IE 9]>
+        <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
+    <![endif]-->
+        <a href="#top" class="back-to-top" id="backto-top"><i class="fal fa-arrow-up"></i></a>
+        <!-- Start Header -->
+        <header class="header axil-header header-style-1">
+
+        </header>
+        <!-- End Header -->
+
+        <main class="main-wrapper">
+            <!-- Cyberpunk Checkout Area -->
+            <div class="container py-5">
+                <div class="row g-4">
+                    <!-- Shipping Details -->
+                    <div class="col-lg-6">
+                        <div class="cyber-form">
+                            <h4 class="section-title cyber-glow">Shipping Details</h4>
+
+                            <div class="form-group input-group mb-5 mt-5">
+                                <input type="checkbox" id="checkbox1" class="me-2">
+                                <label for="checkbox1" class="cyber-pink-glow mb-0">Same as your current address?</label>
+                            </div>
+
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="first-name">First Name <span class="text-danger">*</span></label>
+                                        <input type="text" id="first-name" class="form-control cyber-input" placeholder="First name" autocomplete="given-name">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="last-name">Last Name <span class="text-danger">*</span></label>
+                                        <input type="text" id="last-name" class="form-control cyber-input" placeholder="Last name" autocomplete="family-name">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group mt-2" id="city-field">
+                                <label for="city-select">City <span class="text-danger">*</span></label>
+                                <select id="city-select" class="form-select cyber-input" disabled>
+                                    <option value="0">Select</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group mt-3">
+                                <label for="line-one">Address Line 1 <span class="text-danger">*</span></label>
+                                <input type="text" id="line-one" class="form-control cyber-input" placeholder="House number and street name">
+                            </div>
+
+                            <div class="form-group mt-3">
+                                <label for="line-two">Address Line 2 <span class="text-danger">*</span></label>
+                                <input type="text" id="line-two" class="form-control cyber-input" placeholder="Apartment, suite, unit, etc.">
+                            </div>
+
+                            <div class="row g-3 mt-3">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="postal-code">Postal Code <span class="text-danger">*</span></label>
+                                        <input type="text" id="postal-code" class="form-control cyber-input" placeholder="e.g. 10300" autocomplete="postal-code">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="mobile">Mobile <span class="text-danger">*</span></label>
+                                        <input type="text" id="mobile" class="form-control cyber-input" placeholder="07XXXXXXXX" autocomplete="tel">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Order Summary -->
+                    <div class="col-lg-6">
+                        <div class="cyber-summary">
+                            <h5 class="section-title cyber-glow">Your Order</h5>
+                            <div class="summery-table-wrap">
+                                <table class="table summery-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Product</th>
+                                            <th>Subtotal</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="st-tbody">
+                                        <tr class="order-product" id="st-item-tr">
+                                            <td>
+                                                <span id="st-product-title" class="text-white">Cyber Engine X</span> × 
+                                                <span class="quantity text-white" id="st-product-qty">1</span>
+                                            </td>
+                                            <td>Rs. <span id="st-product-price" class="text-white">250,000.00</span></td>
+                                        </tr>
+
+                                        <tr class="order-subtotal" id="st-subtotal-tr">
+                                            <td>Total</td>
+                                            <td>Rs. <span id="st-product-total-amount" class="text-white">250,000.00</span></td>
+                                        </tr>
+
+                                        <tr class="order-shipping" id="st-order-shipping-tr">
+                                            <td colspan="2">
+                                                <div class="shipping-amount d-flex justify-content-between">
+                                                    <span class="title">Shipping Charges</span>
+                                                    <span class="amount">Rs. <span id="st-product-shipping-charges" class="text-white">1,000.00</span></span>
+                                                </div>
+                                            </td>
+                                        </tr>
+
+                                        <tr class="order-total" id="st-order-total-tr">
+                                            <td>Total</td>
+                                            <td class="order-total-amount">Rs. <span id="st-order-total-amount">251,000.00</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="order-payment-method mt-4">
+                                <div class="single-payment">
+                                    <div class="input-group justify-content-between align-items-center">
+                                        <div class="d-flex align-items-center">
+                                            <input type="radio" id="radio6" name="payment" checked>
+                                            <label for="radio6">Visa/Master Card</label>
+                                        </div>
+                                        <div>
+                                            <img src="https://cdn-icons-png.flaticon.com/512/196/196578.png" alt="Visa">
+                                            <img src="https://cdn-icons-png.flaticon.com/512/196/196561.png" alt="Mastercard">
+                                        </div>
+                                    </div>
+                                    <p>You can pay with your credit or debit card.</p>
+                                </div>
+                            </div>
+
+                            <!-- Preserved original checkout button -->
+                            <button type="button" class="axil-btn btn-bg-primary checkout-btn w-100 mt-4" onclick="checkout();">Process to Checkout</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Cyber Services Grid -->
+        <div class="cyber-services py-5">
+            <div class="container">
+                <div class="row g-4">
+                    <div class="col-xl-3 col-sm-6">
+                        <div class="cyber-service-card p-4 h-100">
+                            <div class="service-hologram mb-3">
+                                <img src="./assets/images/icons/service1.png" alt="Fast Delivery" class="neon-filter-cyan">
+                            </div>
+                            <div class="service-info">
+                                <h6 class="neon-text-pink mb-2">FAST & SECURE DELIVERY</h6>
+                                <p class="neon-text-secondary">Quantum encrypted transport</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Repeat for other 3 service cards -->
+                    <div class="col-xl-3 col-sm-6">
+                        <div class="cyber-service-card p-4 h-100">
+                            <div class="service-hologram mb-3">
+                                <img src="./assets/images/icons/service2.png" alt="Guarantee" class="neon-filter-pink">
+                            </div>
+                            <div class="service-info">
+                                <h6 class="neon-text-cyan mb-2">MONEY BACK GUARANTEE</h6>
+                                <p class="neon-text-secondary">Within 10 cycles</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-sm-6">
+                        <div class="cyber-service-card p-4 h-100">
+                            <div class="service-hologram mb-3">
+                                <img src="./assets/images/icons/service3.png" alt="Return Policy" class="neon-filter-purple">
+                            </div>
+                            <div class="service-info">
+                                <h6 class="neon-text-cyan mb-2">24 HOUR RETURN POLICY</h6>
+                                <p class="neon-text-secondary">No questions asked</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-sm-6">
+                        <div class="cyber-service-card p-4 h-100">
+                            <div class="service-hologram mb-3">
+                                <img src="./assets/images/icons/service4.png" alt="Support" class="neon-filter-cyan">
+                            </div>
+                            <div class="service-info">
+                                <h6 class="neon-text-pink mb-2">PRO QUALITY SUPPORT</h6>
+                                <p class="neon-text-secondary">24/7 AI live support</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Start Footer Area  -->
+        <footer class="axil-footer-area footer-style-2">
+
+        </footer>
+
+        <style>
+            .neon-text {
+                color: var(--text-primary);
+                text-shadow: 0 0 5px rgba(224, 224, 224, 0.3);
+            }
+
+            .neon-text-pink {
+                color: var(--neon-pink);
+                text-shadow: 0 0 10px rgba(255, 0, 247, 0.5);
+            }
+
+            .neon-text-cyan {
+                color: var(--neon-cyan);
+                text-shadow: 0 0 10px rgba(0, 247, 255, 0.5);
+            }
+
+            .neon-text-purple {
+                color: var(--neon-purple);
+                text-shadow: 0 0 10px rgba(157, 0, 255, 0.5);
+            }
+
+            .neon-text-secondary {
+                color: var(--text-secondary);
+            }
+
+            /* Link Styles */
+            .neon-link-pink {
+                color: var(--neon-pink);
+                text-decoration: none;
+                transition: all 0.3s ease;
+            }
+
+            .neon-link-pink:hover {
+                text-shadow: 0 0 10px var(--neon-pink);
+            }
+
+            /* Disabled field styling */
+            .cyber-input:disabled {
+                background-color: rgba(7, 1, 24, 0.5) !important;
+                color: var(--text-secondary) !important;
+                border-color: var(--neon-purple) !important;
+                opacity: 0.7;
+            }
+
+            /* Special styling for matched address fields */
+            .address-matched .cyber-input {
+                background-color: rgba(7, 1, 24, 0.7) !important;
+                border-color: var(--neon-blue) !important;
+                box-shadow: 0 0 8px rgba(5, 217, 232, 0.3);
+            }
+
+            .address-matched label {
+                color: var(--neon-blue) !important;
+                text-decoration: line-through;
+                opacity: 0.8;
+            }
+        </style>
+
+        <script>
+            document.getElementById('checkbox1').addEventListener('change', function () {
+                const citySelect = document.getElementById('city-select');
+                const cityField = document.getElementById('city-field');
+
+                if (this.checked) {
+                    // When checked - disable and style differently
+                    citySelect.disabled = true;
+                    cityField.classList.add('address-matched');
+                } else {
+                    // When unchecked - enable and restore normal style
+                    citySelect.disabled = false;
+                    cityField.classList.remove('address-matched');
+                }
+            });
+        </script>
+        <!-- JS
+    ============================================ -->
+        <script type="text/javascript" src="https://www.payhere.lk/lib/payhere.js"></script>
+        <!-- Modernizer JS -->
+        <script src="assets/js/vendor/modernizr.min.js"></script>
+        <!-- jQuery JS -->
+        <script src="assets/js/vendor/jquery.js"></script>
+        <!-- Bootstrap JS -->
+        <script src="assets/js/vendor/popper.min.js"></script>
+        <script src="assets/js/vendor/bootstrap.min.js"></script>
+        <script src="assets/js/vendor/slick.min.js"></script>
+        <script src="assets/js/vendor/js.cookie.js"></script>
+        <!-- <script src="assets/js/vendor/jquery.style.switcher.js"></script> -->
+        <script src="assets/js/vendor/jquery-ui.min.js"></script>
+        <script src="assets/js/vendor/jquery.ui.touch-punch.min.js"></script>
+        <script src="assets/js/vendor/jquery.countdown.min.js"></script>
+        <script src="assets/js/vendor/sal.js"></script>
+        <script src="assets/js/vendor/jquery.magnific-popup.min.js"></script>
+        <script src="assets/js/vendor/imagesloaded.pkgd.min.js"></script>
+        <script src="assets/js/vendor/isotope.pkgd.min.js"></script>
+        <script src="assets/js/vendor/counterup.js"></script>
+        <script src="assets/js/vendor/waypoints.min.js"></script>
+
+        <!-- Main JS -->
+        <script src="assets/js/main.js?v=20261220-1"></script>
+        <script src="assets/js/notification.js"></script>
+        <script src="assets/js/content-loader.js?v=20261216-19"></script>
+        <script src="assets/js/checkout.js"></script>
+        <script src="assets/js/search-handler.js?v=20261216-3"></script> 
+
+    <script src="assets/js/wishlist.js"></script>
+    </body>
+
+</html>

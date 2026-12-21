@@ -1,0 +1,915 @@
+<!doctype html>
+<html class="no-js" lang="en">
+
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>Velora</title>
+        <meta name="robots" content="noindex, follow" />
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <!-- Favicon -->
+        <link rel="icon" type="image/png" href="assets/images/favicon.png">
+
+        <!-- CSS
+        ============================================ -->
+        <!-- Bootstrap CSS -->
+        <link rel="stylesheet" href="assets/css/vendor/bootstrap.min.css">
+        <link rel="stylesheet" href="assets/css/vendor/font-awesome.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+        <link rel="stylesheet" href="assets/css/vendor/flaticon/flaticon.css">
+        <link rel="stylesheet" href="assets/css/vendor/slick.css">
+        <link rel="stylesheet" href="assets/css/vendor/slick-theme.css">
+        <link rel="stylesheet" href="assets/css/vendor/jquery-ui.min.css">
+        <link rel="stylesheet" href="assets/css/vendor/sal.css">
+        <link rel="stylesheet" href="assets/css/vendor/magnific-popup.css">
+        <link rel="stylesheet" href="assets/css/vendor/base.css">
+        <link rel="stylesheet" href="assets/css/style.min.css?v=20261220-1">
+
+        <link rel="stylesheet" href="assets/css/notification.css">
+
+        <style>
+            :root {
+                --cyber-primary: #00f7ff;
+                --cyber-secondary: #ff00f7;
+                --cyber-dark: #0f0c29;
+                --cyber-darker: #080616;
+                --cyber-bg: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            }
+
+            body {
+                background: var(--cyber-bg);
+                color: #fff;
+                font-family: 'Rajdhani', 'Orbitron', sans-serif;
+            }
+
+            .axil-main-slider-area {
+                background: rgba(15, 12, 41, 0.7);
+                backdrop-filter: blur(10px);
+                border-bottom: 1px solid var(--cyber-secondary);
+                box-shadow: 0 0 30px rgba(255, 0, 247, 0.3);
+            }
+
+            .main-slider-content .subtitle {
+                color: var(--cyber-primary);
+                text-shadow: 0 0 5px var(--cyber-primary);
+                font-weight: 600;
+                letter-spacing: 1px;
+            }
+
+            .main-slider-content .title {
+                color: #fff;
+                font-size: 48px;
+                font-weight: 700;
+                text-shadow: 0 0 10px var(--cyber-primary);
+                letter-spacing: 1px;
+                margin: 20px 0;
+            }
+
+            .axil-btn.btn-bg-white {
+                background: transparent;
+                border: 2px solid var(--cyber-primary);
+                color: var(--cyber-primary);
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                transition: all 0.3s;
+            }
+
+            .axil-btn.btn-bg-white:hover {
+                background: var(--cyber-primary);
+                color: #000;
+                box-shadow: 0 0 15px var(--cyber-primary);
+            }
+
+            .product-price {
+                background: rgba(0, 247, 255, 0.1);
+                border: 1px solid var(--cyber-primary);
+                padding: 10px 20px;
+                border-radius: 30px;
+                display: inline-block;
+            }
+
+            .product-price .text {
+                color: var(--cyber-primary);
+                font-weight: 600;
+            }
+
+            .product-price .price-amount {
+                color: #fff;
+                font-weight: 700;
+            }
+
+            .axil-categorie-area, .axil-product-area {
+                background: rgba(15, 12, 41, 0.8);
+                backdrop-filter: blur(10px);
+                border: 1px solid var(--cyber-secondary);
+                box-shadow: 0 0 30px rgba(255, 0, 247, 0.2);
+                border-radius: 10px;
+                margin: 30px auto;
+                padding: 30px;
+            }
+
+            .section-title-wrapper .title-highlighter {
+                color: var(--cyber-primary);
+                font-weight: 600;
+            }
+
+            .section-title-wrapper .title {
+                color: #fff;
+                text-shadow: 0 0 5px var(--cyber-primary);
+                font-weight: 700;
+            }
+
+            .categrie-product {
+                background: rgba(15, 12, 41, 0.8);
+                border: 1px solid var(--cyber-secondary);
+                transition: all 0.3s;
+                border-radius: 10px;
+                overflow: hidden;
+            }
+
+            .categrie-product:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 5px 15px rgba(255, 0, 247, 0.4);
+            }
+
+            .cat-title {
+                color: #000;
+                font-weight: 600;
+                transition: all 0.3s;
+            }
+
+            .categrie-product:hover .cat-title {
+                color: var(--cyber-secondary);
+            }
+
+            .axil-product {
+                background: rgba(15, 12, 41, 0.8);
+                border: 1px solid var(--cyber-secondary);
+                transition: all 0.3s;
+                border-radius: 10px;
+                overflow: hidden;
+            }
+
+            .axil-product:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 5px 15px rgba(255, 0, 247, 0.4);
+            }
+
+            .product-content {
+                background: rgba(15, 12, 41, 0.9);
+            }
+
+            .product-content .title a {
+                color: #fff;
+                transition: all 0.3s;
+            }
+
+            .product-content .title a:hover {
+                color: var(--cyber-primary);
+            }
+
+            .current-price {
+                color: var(--cyber-primary) !important;
+                font-weight: 700;
+            }
+
+            .product-hover-action {
+                background: rgba(15, 12, 41, 0.9);
+            }
+
+            .cart-action li a {
+                color: #fff;
+                transition: all 0.3s;
+            }
+
+            .cart-action li a:hover {
+                color: var(--cyber-primary);
+            }
+
+            .btn-bg-lighter {
+                background: transparent;
+                border: 2px solid var(--cyber-primary);
+                color: var(--cyber-primary);
+                font-weight: 600;
+                transition: all 0.3s;
+            }
+
+            .btn-bg-lighter:hover {
+                background: var(--cyber-primary);
+                color: #000;
+                box-shadow: 0 0 15px var(--cyber-primary);
+            }
+
+            .service-box {
+                background: rgba(15, 12, 41, 0.8);
+                border: 1px solid var(--cyber-secondary);
+                border-radius: 10px;
+                padding: 30px 20px;
+                transition: all 0.3s;
+            }
+
+            .service-box:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 5px 15px rgba(255, 0, 247, 0.4);
+            }
+
+            .service-box .title {
+                color: #fff;
+                font-weight: 600;
+            }
+
+            .back-to-top {
+                background: var(--cyber-secondary);
+                color: #000;
+                width: 50px;
+                height: 50px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 20px;
+                box-shadow: 0 0 10px var(--cyber-secondary);
+                transition: all 0.3s;
+            }
+
+            .back-to-top:hover {
+                background: var(--cyber-primary);
+                box-shadow: 0 0 15px var(--cyber-primary);
+            }
+
+            @media (max-width: 767px) {
+                .main-slider-content .title {
+                    font-size: 36px;
+                }
+            }
+        </style>
+    </head>
+
+    <body class="sticky-header newsletter-popup-modal" onload="indexOnloadFunctions();">
+
+        <!--[if lte IE 9]>
+        <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
+        <![endif]-->
+        <a href="#top" class="back-to-top" id="backto-top"><i class="fas fa-arrow-up"></i></a>
+        <header class="header axil-header header-style-1" id="page-header">
+
+        </header>
+
+        <main class="main-wrapper">
+            <!-- Hero Section -->
+            <section class="cyber-hero-section">
+                <div class="hero-slider">
+                    <!-- Slide 1 -->
+                    <div class="hero-slide active" style="background-image: url('assets/images/product/main-01.png')">
+                        <div class="container">
+                            <div class="row align-items-center">
+                                <div class="col-lg-5 col-md-6">
+                                    <div class="hero-content" data-sal="slide-up" data-sal-delay="300">
+                                        <span class="subtitle"><i class="fas fa-bolt"></i> Hot Deal This Week</span>
+                                        <h1 id="st-product-title-1">iPhone 15 Pro</h1>
+                                        <div class="price-tag">
+                                            <span>From Rs.</span>
+                                            <span id="st-product-price-1">12,700</span>
+                                        </div>
+                                        <a id="st-product-link-1" href="single-product.html?id=6" class="hero-btn">
+                                            <i class="fas fa-shopping-cart"></i> Shop Now
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div class="hero-slide" style="background-image: url('assets/images/product/main-02.png')">
+                        <div class="container">
+                            <div class="row align-items-center">
+                                <div class="col-lg-5 col-md-6">
+                                    <div class="hero-content" data-sal="slide-up" data-sal-delay="300">
+                                        <span class="subtitle"><i class="fas fa-bolt"></i> Limited Time Offer</span>
+                                        <h1 id="st-product-title-2">Samsung Galaxy S25 Ultra</h1>
+                                        <div class="price-tag">
+                                            <span>From Rs.</span>
+                                            <span id="st-product-price-2">31,000</span>
+                                        </div>
+                                        <a id="st-product-link-2" href="single-product.html?id=9" class="hero-btn">
+                                            <i class="fas fa-shopping-cart"></i> Shop Now
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3 -->
+                    <div class="hero-slide" style="background-image: url('assets/images/product/main-03.png')">
+                        <div class="container">
+                            <div class="row align-items-center">
+                                <div class="col-lg-5 col-md-6">
+                                    <div class="hero-content" data-sal="slide-up" data-sal-delay="300">
+                                        <span class="subtitle"><i class="fas fa-bolt"></i> New Arrival</span>
+                                        <h1 id="st-product-title-3">Sony Xperia 5 J9210</h1>
+                                        <div class="price-tag">
+                                            <span>From Rs.</span>
+                                            <span id="st-product-price-3">19,000</span>
+                                        </div>
+                                        <a id="st-product-link-3" href="single-product.html?id=3" class="hero-btn">
+                                            <i class="fas fa-shopping-cart"></i> Shop Now
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slider Controls -->
+                <div class="slider-controls">
+                    <button class="prev-slide"><i class="fas fa-chevron-left"></i></button>
+                    <div class="slide-indicators">
+                        <span class="indicator active"></span>
+                        <span class="indicator"></span>
+                        <span class="indicator"></span>
+                    </div>
+                    <button class="next-slide"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </section>
+
+            <style>
+                /* Color Variant Container */
+
+                .color-variant-wrapper {
+                    display: inline-block;
+                    margin: 0.5rem 0;
+                }
+
+                .color-variant {
+                    list-style: none;
+                    padding: 0;
+                    margin: 0;
+                    display: flex;
+                    gap: 0.5rem;
+                }
+
+                /* Color Display Elements */
+                .color-outer {
+                    display: inline-block;
+                    width: 30px;
+                    height: 30px;
+                    border-radius: 50%;
+                    padding: 2px;
+                    border: 2px solid var(--border-color, #00f0ff);
+                    box-shadow: 0 0 5px 1px rgba(0, 240, 255, 0.7);
+                    transition: all 0.3s ease;
+                }
+
+                .color-inner {
+                    display: block;
+                    width: 100%;
+                    height: 100%;
+                    border-radius: 50%;
+                    border: 1px solid rgba(0, 0, 0, 0.1);
+                }
+
+                /* Active State */
+                .color-extra-01.active .color-outer {
+                    box-shadow: 0 0 10px 2px rgba(0, 240, 255, 0.9);
+                    transform: scale(1.05);
+                }
+
+                /* Hover Effect */
+                .color-outer:hover {
+                    box-shadow: 0 0 15px 3px rgba(0, 240, 255, 0.9);
+                }
+                /* Hero Section Styles */
+                .cyber-hero-section {
+                    position: relative;
+                    height: 80vh;
+                    min-height: 600px;
+                    overflow: hidden;
+                    background: linear-gradient(135deg, #0f0c29, #302b63);
+                }
+
+                .hero-slider {
+                    height: 100%;
+                    position: relative;
+                    overflow: hidden;
+                }
+
+                .hero-slide {
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background-size: cover;
+                    background-position: center;
+                    background-repeat: no-repeat;
+                    opacity: 0;
+                    transition: opacity 1s ease-in-out;
+                    display: flex;
+                    align-items: center;
+                }
+
+                .hero-slide::before {
+                    content: '';
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: rgba(15, 12, 41, 0.6);
+                    z-index: 1;
+                }
+
+                .hero-slide.active {
+                    opacity: 1;
+                    z-index: 2;
+                }
+
+                .hero-content {
+                    position: relative;
+                    z-index: 3;
+                    color: #fff;
+                    padding: 2rem;
+                    background: rgba(15, 12, 41, 0.7);
+                    backdrop-filter: blur(10px);
+                    border-left: 3px solid #00f7ff;
+                    max-width: 500px;
+                }
+
+                .hero-content .subtitle {
+                    color: #00f7ff;
+                    font-size: 1.1rem;
+                    font-weight: 600;
+                    text-transform: uppercase;
+                    letter-spacing: 1px;
+                    margin-bottom: 1rem;
+                    display: block;
+                }
+
+                .hero-content h1 {
+                    font-size: 2.5rem;
+                    font-weight: 700;
+                    margin-bottom: 1.5rem;
+                    line-height: 1.2;
+                    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+                    color: white;
+                }
+
+                .price-tag {
+                    background: rgba(255, 255, 255, 0.1);
+                    padding: 0.8rem 1.5rem;
+                    display: inline-block;
+                    margin-bottom: 2rem;
+                    border-radius: 30px;
+                }
+
+                .price-tag span:first-child {
+                    color: #00f7ff;
+                    margin-right: 0.5rem;
+                }
+
+                .price-tag span:last-child {
+                    font-size: 1.5rem;
+                    font-weight: 700;
+                }
+
+                .hero-btn {
+                    display: inline-block;
+                    padding: 0.8rem 2rem;
+                    background: transparent;
+                    color: #00f7ff;
+                    border: 2px solid #00f7ff;
+                    font-weight: 600;
+                    text-transform: uppercase;
+                    letter-spacing: 1px;
+                    transition: all 0.3s ease;
+                    text-decoration: none;
+                }
+
+                .hero-btn:hover {
+                    background: #00f7ff;
+                    color: #000;
+                    box-shadow: 0 0 20px rgba(0, 247, 255, 0.5);
+                }
+
+                .slider-controls {
+                    position: absolute;
+                    bottom: 2rem;
+                    left: 0;
+                    width: 100%;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    /* Below the sticky navbar (z-index: 5) so the dots scroll under it */
+                    z-index: 4;
+                }
+
+                .slide-indicators {
+                    display: flex;
+                    margin: 0 2rem;
+                }
+
+                .slide-indicators .indicator {
+                    width: 12px;
+                    height: 12px;
+                    border-radius: 50%;
+                    background: rgba(255, 255, 255, 0.3);
+                    margin: 0 0.5rem;
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                }
+
+                .slide-indicators .indicator.active {
+                    background: #00f7ff;
+                    transform: scale(1.2);
+                }
+
+                .prev-slide, .next-slide {
+                    background: rgba(255, 255, 255, 0.1);
+                    border: none;
+                    color: #fff;
+                    width: 40px;
+                    height: 40px;
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                }
+
+                .prev-slide:hover, .next-slide:hover {
+                    background: #00f7ff;
+                    color: #000;
+                }
+
+                /* Responsive Adjustments */
+                @media (max-width: 992px) {
+                    .hero-content {
+                        max-width: 400px;
+                    }
+
+                    .hero-content h1 {
+                        font-size: 2rem;
+                    }
+                }
+
+                @media (max-width: 768px) {
+                    .cyber-hero-section {
+                        height: 70vh;
+                        min-height: 500px;
+                    }
+
+                    .hero-content {
+                        max-width: 100%;
+                        margin: 0 auto;
+                    }
+
+                    .hero-content h1 {
+                        font-size: 1.8rem;
+                    }
+                }
+
+                @media (max-width: 576px) {
+                    .cyber-hero-section {
+                        height: 60vh;
+                        min-height: 400px;
+                    }
+
+                    .hero-content {
+                        padding: 1.5rem;
+                    }
+
+                    .hero-content h1 {
+                        font-size: 1.5rem;
+                    }
+
+                    .price-tag {
+                        padding: 0.6rem 1.2rem;
+                    }
+                }
+            </style>
+
+            <script>
+                document.addEventListener('DOMContentLoaded', function () {
+                    const slides = document.querySelectorAll('.hero-slide');
+                    const indicators = document.querySelectorAll('.indicator');
+                    const prevBtn = document.querySelector('.prev-slide');
+                    const nextBtn = document.querySelector('.next-slide');
+                    let currentSlide = 0;
+                    let slideInterval;
+
+                    // Initialize slider
+                    function initSlider() {
+                        slides.forEach((slide, index) => {
+                            slide.style.opacity = '0';
+                            slide.style.transform = 'scale(1.05)';
+                        });
+
+                        slides[0].classList.add('active');
+                        slides[0].style.opacity = '1';
+                        slides[0].style.transform = 'scale(1)';
+                        indicators[0].classList.add('active');
+
+                        startSlideShow();
+                    }
+
+                    // Go to specific slide
+                    function goToSlide(n) {
+                        slides[currentSlide].classList.remove('active');
+                        slides[currentSlide].style.opacity = '0';
+                        slides[currentSlide].style.transform = 'scale(1.05)';
+                        indicators[currentSlide].classList.remove('active');
+
+                        currentSlide = (n + slides.length) % slides.length;
+
+                        slides[currentSlide].classList.add('active');
+                        slides[currentSlide].style.opacity = '1';
+                        slides[currentSlide].style.transform = 'scale(1)';
+                        indicators[currentSlide].classList.add('active');
+                    }
+
+                    // Next slide
+                    function nextSlide() {
+                        goToSlide(currentSlide + 1);
+                    }
+
+                    // Previous slide
+                    function prevSlide() {
+                        goToSlide(currentSlide - 1);
+                    }
+
+                    // Start automatic slideshow
+                    function startSlideShow() {
+                        slideInterval = setInterval(nextSlide, 5000);
+                    }
+
+                    // Pause slideshow when hovering over slider
+                    function pauseSlideShow() {
+                        clearInterval(slideInterval);
+                    }
+
+                    // Event listeners
+                    nextBtn.addEventListener('click', () => {
+                        pauseSlideShow();
+                        nextSlide();
+                        startSlideShow();
+                    });
+
+                    prevBtn.addEventListener('click', () => {
+                        pauseSlideShow();
+                        prevSlide();
+                        startSlideShow();
+                    });
+
+                    indicators.forEach((indicator, index) => {
+                        indicator.addEventListener('click', () => {
+                            pauseSlideShow();
+                            goToSlide(index);
+                            startSlideShow();
+                        });
+                    });
+
+                    // Initialize
+                    initSlider();
+                });
+            </script>
+
+
+            <!-- Start Categorie Area  -->
+            <div class="axil-categorie-area bg-color-white axil-section-gapcommon">
+                <div class="container mb-0">
+                    <div class="section-title-wrapper">
+                        <span class="title-highlighter highlighter-secondary"> <i class="fas fa-tags"></i> Categories</span>
+                        <h2 class="title">Browse by BRANDS</h2>
+                    </div>
+
+                    <div class="categrie-product-activation slick-layout-wrapper--15 axil-slick-arrow  arrow-top-slide" id="product-brand-container">
+
+                        <div class="slick-single-layout" id="product-brand-card">
+                            <div class="categrie-product" data-sal="zoom-out" data-sal-delay="200" data-sal-duration="500" id="product-brand-mini-card">
+                                <a href="search.html?brand=Apple" id="product-brand-a">
+                                    <img class="img-fluid" src="./assets/images/apple.png" alt="product categorie" style="width: 80px; height: 80px;">
+                                    <h6 class="cat-title" id="product-brand-title">Apple</h6>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="slick-single-layout" id="product-brand-card">
+                            <div class="categrie-product" data-sal="zoom-out" data-sal-delay="300" data-sal-duration="500" id="product-brand-mini-card">
+                                <a href="search.html?brand=Samsung" id="product-brand-a">
+                                    <img class="img-fluid" src="./assets/images/samsung.png" alt="product categorie" style="width: 80px; height: 80px;">
+                                    <h6 class="cat-title" id="product-brand-title">Samsung</h6>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="slick-single-layout" id="product-brand-card">
+                            <div class="categrie-product" data-sal="zoom-out" data-sal-delay="400" data-sal-duration="500" id="product-brand-mini-card">
+                                <a href="search.html?brand=Sony" id="product-brand-a">
+                                    <img class="img-fluid" src="./assets/images/sony.png" alt="product categorie" style="width: 80px; height: 80px;">
+                                    <h6 class="cat-title" id="product-brand-title">Sony</h6>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="slick-single-layout" id="product-brand-card">
+                            <div class="categrie-product" data-sal="zoom-out" data-sal-delay="500" data-sal-duration="500" id="product-brand-mini-card">
+                                <a href="search.html?brand=Asus" id="product-brand-a">
+                                    <img class="img-fluid" src="./assets/images/asus.png" alt="product categorie" style="width: 80px; height: 80px;">
+                                    <h6 class="cat-title" id="product-brand-title">Asus</h6>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="slick-single-layout" id="product-brand-card">
+                            <div class="categrie-product" data-sal="zoom-out" data-sal-delay="600" data-sal-duration="500" id="product-brand-mini-card">
+                                <a href="search.html?brand=MSI" id="product-brand-a">
+                                    <img class="img-fluid" src="./assets/images/msi.png" alt="product categorie" style="width: 80px; height: 80px;">
+                                    <h6 class="cat-title" id="product-brand-title">MSI</h6>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="slick-single-layout" id="product-brand-card">
+                            <div class="categrie-product" data-sal="zoom-out" data-sal-delay="700" data-sal-duration="500" id="product-brand-mini-card">
+                                <a href="search.html?brand=Lenovo" id="product-brand-a">
+                                    <img class="img-fluid" src="./assets/images/lenovo.png" alt="product categorie" style="width: 80px; height: 80px;">
+                                    <h6 class="cat-title" id="product-brand-title">Lenovo</h6>
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <!-- End Categorie Area  -->
+            <br><br>
+            <!-- Start Expolre Product Area  -->
+            <div class="axil-product-area bg-color-white axil-section-gap" style="margin-top: 10px">
+                <div class="container">
+                    <div class="section-title-wrapper">
+                        <span class="title-highlighter highlighter-primary"> <i class="fas fa-shopping-basket"></i> This Week's</span>
+                        <h2 class="title">New Arrivals</h2>
+                    </div>
+                    <div class="explore-product-activation slick-layout-wrapper slick-layout-wrapper--15 axil-slick-arrow arrow-top-slide">
+                        <div class="slick-single-layout">
+                            <div class="row row--15" id="new-arrival-product-container">
+                                <div class="col-xl-3 col-lg-4 col-sm-6 col-12 mb--30">
+                                    <div class="axil-product product-style-one">
+                                        <div class="thumbnail">
+                                            <a href="#">
+                                                <img data-sal="zoom-out" data-sal-delay="200" data-sal-duration="800" loading="lazy" class="main-img" src="product-images/1/image1.png" alt="Product Images">
+                                                <img class="hover-img" src="assets/images/product/product-02.png" alt="Product Images">
+                                            </a>
+
+                                            <div class="product-hover-action">
+                                                <ul class="cart-action">
+                                                    <li class="quickview"><a href="#"><i class="far fa-eye"></i></a></li>
+                                                    <li class="select-option"><a href="#">Add To Cart</a></li>
+                                                    <li class="wishlist"><a href="#"><i class="far fa-heart"></i></a></li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                        <div class="product-content">
+                                            <div class="inner">
+                                                <h5 class="title"><a href="#">Product Title-1</a></h5>
+                                                <div class="product-price-variant">
+                                                    <span class="price current-price">Rs. 0.00</span>
+                                                </div>
+                                                <div class="color-variant-wrapper">
+                                                    <ul class="color-variant">
+                                                        <li class="color-extra-01 active"><span><span class="color"></span></span>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- End Single Product  -->
+                                <!-- Other product items remain the same with updated styling -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12 text-center mt--20 mt_sm--0">
+                            <a href="search.html" class="axil-btn btn-bg-lighter btn-load-more">View All Products</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- End Expolre Product Area  -->
+
+            <!-- Start Why Choose Area  -->
+            <div class="axil-why-choose-area pb--50 pb_sm--30">
+                <div class="container">
+                    <div class="section-title-wrapper section-title-center">
+                        <span class="title-highlighter highlighter-secondary"><i class="fas fa-thumbs-up"></i>Why Us</span>
+                        <h2 class="title">Why People Choose Us</h2>
+                    </div>
+                    <div class="row row-cols-xl-5 row-cols-lg-4 row-cols-md-3 row-cols-sm-2 row-cols-1 row--20">
+                        <div class="col">
+                            <div class="service-box">
+                                <div class="icon">
+                                    <i class="fas fa-rocket"></i>
+                                </div>
+                                <h6 class="title">Fast &amp; Secure Delivery</h6>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="service-box">
+                                <div class="icon">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <h6 class="title">100% Guarantee</h6>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="service-box">
+                                <div class="icon">
+                                    <i class="fas fa-exchange-alt"></i>
+                                </div>
+                                <h6 class="title">24 Hour Return Policy</h6>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="service-box">
+                                <div class="icon">
+                                    <i class="fas fa-headset"></i>
+                                </div>
+                                <h6 class="title">24/7 Customer Support</h6>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="service-box">
+                                <div class="icon">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <h6 class="title">Next Level Pro Quality</h6>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- End Why Choose Area  -->
+        </main>
+
+        <!-- Start Footer Area  -->
+        <footer class="axil-footer-area footer-style-2" id="page-footer">
+
+        </footer>
+        <!-- End Footer Area  -->
+
+        <!-- JS
+        ============================================ -->
+        <!-- Modernizer JS -->
+        <script src="assets/js/vendor/modernizr.min.js"></script>
+        <!-- jQuery JS -->
+        <script src="assets/js/vendor/jquery.js"></script>
+        <!-- Bootstrap JS -->
+        <script src="assets/js/vendor/popper.min.js"></script>
+        <script src="assets/js/vendor/bootstrap.min.js"></script>
+        <script src="assets/js/vendor/slick.min.js"></script>
+        <script src="assets/js/vendor/js.cookie.js"></script>
+        <!-- <script src="assets/js/vendor/jquery.style.switcher.js"></script> -->
+        <script src="assets/js/vendor/jquery-ui.min.js"></script>
+        <script src="assets/js/vendor/jquery.ui.touch-punch.min.js"></script>
+        <script src="assets/js/vendor/jquery.countdown.min.js"></script>
+        <script src="assets/js/vendor/sal.js"></script>
+        <script src="assets/js/vendor/jquery.magnific-popup.min.js"></script>
+        <script src="assets/js/vendor/imagesloaded.pkgd.min.js"></script>
+        <script src="assets/js/vendor/isotope.pkgd.min.js"></script>
+        <script src="assets/js/vendor/counterup.js"></script>
+        <script src="assets/js/vendor/waypoints.min.js"></script>
+
+        <script src="assets/js/main.js?v=20261220-1"></script>
+        <script src="assets/js/notification.js"></script>
+        <script src="assets/js/index.js?v=20261219-2"></script>
+        <script src="assets/js/content-loader.js?v=20261216-19"></script>
+        <script src="assets/js/search-handler.js?v=20261216-3"></script> 
+        <script src="assets/js/wishlist.js"></script> 
+
+        <script>
+                // Add cyberpunk glow effect to interactive elements
+                document.addEventListener('DOMContentLoaded', function () {
+                    const interactiveElements = document.querySelectorAll('a, button, .axil-product, .categrie-product, .service-box');
+
+                    interactiveElements.forEach(el => {
+                        el.addEventListener('mouseenter', function () {
+                            this.style.boxShadow = '0 0 15px var(--cyber-primary)';
+                        });
+
+                        el.addEventListener('mouseleave', function () {
+                            this.style.boxShadow = '';
+                        });
+                    });
+                });
+        </script>
+    </body>
+
+</html>

@@ -1,0 +1,1698 @@
+<!doctype html>
+<html class="no-js" lang="en">
+
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>Velora</title>
+        <meta name="robots" content="noindex, follow" />
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <!-- Favicon -->
+        <link rel="icon" type="image/png" href="assets/images/favicon.png">
+
+        <!-- CSS
+        ============================================ -->
+
+        <!-- Bootstrap CSS -->
+        <link rel="stylesheet" href="assets/css/vendor/bootstrap.min.css">
+        <link rel="stylesheet" href="assets/css/vendor/font-awesome.css">
+        <link rel="stylesheet" href="assets/css/vendor/flaticon/flaticon.css">
+        <link rel="stylesheet" href="assets/css/vendor/slick.css">
+        <link rel="stylesheet" href="assets/css/vendor/slick-theme.css">
+        <link rel="stylesheet" href="assets/css/vendor/jquery-ui.min.css">
+        <link rel="stylesheet" href="assets/css/vendor/sal.css">
+        <link rel="stylesheet" href="assets/css/vendor/magnific-popup.css">
+        <link rel="stylesheet" href="assets/css/vendor/base.css">
+        <link rel="stylesheet" href="assets/css/style.min.css?v=20261220-1">
+
+        <link rel="stylesheet" href="assets/css/notification.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    </head>
+
+
+    <body class="sticky-header" onload="loadWishlist();">
+        <!--[if lte IE 9]>
+        <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
+    <![endif]-->
+        <a href="#top" class="back-to-top" id="backto-top"><i class="fal fa-arrow-up"></i></a>
+        <!-- Start Header -->
+        <header class="header axil-header header-style-1">
+
+            <div class="axil-header-top">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-sm-6">
+                            <div class="header-top-dropdown">
+                                <div class="dropdown">
+                                    <button class="dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                        English
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" href="#">English</a></li>
+                                    </ul>
+                                </div>
+                                <div class="dropdown">
+                                    <button class="dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                        LKR
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" href="#">LKR</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="header-top-link">
+                                <ul class="quick-link">
+                                    <li><a href="help.html">Help</a></li>
+                                    <li><a href="sign-up.html">Join Us</a></li>
+                                    <li><a href="sign-in.html">Sign In</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Start Mainmenu Area  -->
+            <div id="axil-sticky-placeholder"></div>
+            <div class="axil-mainmenu">
+                <div class="container">
+                    <div class="header-navbar">
+                        <div class="header-brand">
+                            <a href="index.html" class="logo logo-dark">
+                                <img src="assets/images/logo/artwork.png" alt="Site Logo">
+                            </a>
+                        </div>
+                        <div class="header-main-nav">
+                            <!-- Start Mainmanu Nav -->
+                            <nav class="mainmenu-nav">
+                                <button class="mobile-close-btn mobile-nav-toggler"><i class="fas fa-times"></i></button>
+                                <div class="mobile-nav-brand">
+                                    <a href="index.html" class="logo">
+                                        <img src="assets/images/logo/artwork.png" alt="Site Logo">
+                                    </a>
+                                </div>
+                                <ul class="mainmenu">
+                                    <li><a href="index.html">Home</a></li>
+                                    <li><a href="about-us.html">About Us</a></li>
+                                    <li><a href="contact-us.html">Contact Us</a></li>
+                                </ul>
+                            </nav>
+
+
+                            <style>
+                                /* Hero Section Styles */
+                                .header-brand .logo img,
+                                .mobile-nav-brand .logo img {
+                                    max-height: 60px;   /* Prevents it from getting too large */
+                                    min-height: 40px;   /* Ensures it's visible on small screens */
+                                    height: auto;
+                                    width: auto;
+                                }
+                            </style>
+
+                            <!-- End Mainmanu Nav -->
+                        </div>
+                        <div class="header-action">
+                            <ul class="action-list">
+                                <li class="axil-search">
+                                    <a href="javascript:void(0)" class="header-search-icon" title="Search">
+                                        <i class="flaticon-magnifying-glass"></i>
+                                    </a>
+                                </li>
+                                <li class="wishlist">
+                                    <a href="wishlist.html">
+                                        <i class="flaticon-heart"></i>
+                                    </a>
+                                </li>
+                                <li class="shopping-cart">
+                                    <a href="#" onclick="viewCart();" class="cart-dropdown-btn">
+                                        <span class="cart-count">0</span>
+                                        <i class="flaticon-shopping-cart"></i>
+                                    </a>
+                                </li>
+                                <li class="my-account">
+                                    <a href="javascript:void(0)">
+                                        <i class="flaticon-person"></i>
+                                    </a>
+                                    <div class="my-account-dropdown">
+                                        <span class="title">QUICKLINKS</span>
+                                        <ul>
+                                            <li>
+                                                <a href="my-account.html">My Account</a>
+                                            </li>
+                                            <li>
+                                                <a href="help.html">Support</a>
+                                            </li>
+                                        </ul>
+                                        <div class="login-btn">
+                                            <a href="sign-in.html" class="axil-btn cyberpunk-login-btn">
+                                                <span class="cyberpunk-btn-text">Login</span>
+                                                <span class="cyberpunk-btn-glow"></span>
+                                            </a>
+                                        </div>
+
+                                        <style>
+                                            .cyberpunk-login-btn {
+                                                background: linear-gradient(90deg, #00f7ff, #ff00f7);
+                                                color: #000;
+                                                font-weight: 700;
+                                                letter-spacing: 1px;
+                                                text-transform: uppercase;
+                                                border: none;
+                                                padding: 12px 30px;
+                                                border-radius: 4px;
+                                                position: relative;
+                                                overflow: hidden;
+                                                transition: all 0.3s ease;
+                                                text-decoration: none;
+                                                display: inline-block;
+                                                box-shadow: 0 0 10px rgba(0, 247, 255, 0.3);
+                                                position: relative;
+                                                z-index: 1;
+                                            }
+
+                                            .cyberpunk-login-btn:hover {
+                                                background: linear-gradient(90deg, #00f7ff, #ff00f7);
+                                                transform: translateY(-2px);
+                                                box-shadow: 0 0 20px rgba(255, 0, 247, 0.5);
+                                            }
+
+                                            .cyberpunk-login-btn:active {
+                                                transform: translateY(0);
+                                            }
+
+                                            .cyberpunk-btn-text {
+                                                position: relative;
+                                                z-index: 2;
+                                            }
+
+                                            .cyberpunk-btn-glow {
+                                                position: absolute;
+                                                top: 0;
+                                                left: 0;
+                                                width: 100%;
+                                                height: 100%;
+                                                background: linear-gradient(90deg,
+                                                    rgba(0, 247, 255, 0.3),
+                                                    rgba(255, 0, 247, 0.3));
+                                                opacity: 0;
+                                                transition: opacity 0.3s ease;
+                                                z-index: 1;
+                                            }
+
+                                            .cyberpunk-login-btn:hover .cyberpunk-btn-glow {
+                                                opacity: 1;
+                                            }
+                                        </style>
+                                        <div class="reg-footer text-center">No account yet? <a href="sign-up.html" class="btn-link">REGISTER HERE.</a></div>
+                                    </div>
+                                </li>
+                                <li class="axil-mobile-toggle">
+                                    <button class="menu-btn mobile-nav-toggler">
+                                        <i class="flaticon-menu-2"></i>
+                                    </button>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- End Mainmenu Area -->
+        </header>
+        <!-- End Header -->
+
+        <main class="cyber-main neon-bg">
+            <!-- Cyberpunk Cart Area -->
+            <div class="cyber-cart-area section-gap">
+                <div class="container">
+                    <div class="cyber-cart-wrap">
+                        <div class="cyber-cart-header">
+                            <h4 class="cyber-title neon-text-pink">YOUR WISHLIST</h4>
+                            <a class="cyber-btn cyber-btn-clear" onclick="clearWishlist();">
+                                <i class="fas fa-trash-alt me-2"></i> EMPTY WISHLIST
+                            </a>
+                        </div>
+
+                        <!-- Cyberpunk Cart Table -->
+                        <div class="cyber-table-responsive">
+                            <table class="cyber-table cyber-cart-table cyber-wishlist-table">
+                                <thead>
+                                    <tr class="neon-border-bottom">
+                                        <th scope="col" class="cyber-th-remove"></th>
+                                        <th scope="col" class="cyber-th-thumbnail">PRODUCT</th>
+                                        <th scope="col" class="cyber-th-title"></th>
+                                        <th scope="col" class="cyber-th-price neon-text-cyan">PRICE</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="cart-item-container">
+                                    <!-- Cart items will be dynamically inserted here -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Cyberpunk Order Summary -->
+                        <div class="row">
+                            <div class="col-xl-5 col-lg-7 offset-xl-7 offset-lg-5">
+                                <div class="cyber-order-summary mt-4">
+
+                                    <a onclick="moveWishlistToCart();"class="cyber-btn cyber-btn-primary cyberpunk-login-btn mt-4">
+                                        <i class="fas fa-lock me-2"></i> MOVE TO CART
+                                    </a>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cyber Services Grid -->
+            <div class="cyber-services py-5">
+                <div class="container">
+                    <div class="row g-4">
+                        <div class="col-xl-3 col-sm-6">
+                            <div class="cyber-service-card p-4 h-100">
+                                <div class="service-hologram mb-3">
+                                    <img src="./assets/images/icons/service1.png" alt="Fast Delivery" class="neon-filter-cyan">
+                                </div>
+                                <div class="service-info">
+                                    <h6 class="neon-text-pink mb-2">FAST & SECURE DELIVERY</h6>
+                                    <p class="neon-text-secondary">Quantum encrypted transport</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Repeat for other 3 service cards -->
+                        <div class="col-xl-3 col-sm-6">
+                            <div class="cyber-service-card p-4 h-100">
+                                <div class="service-hologram mb-3">
+                                    <img src="./assets/images/icons/service2.png" alt="Guarantee" class="neon-filter-pink">
+                                </div>
+                                <div class="service-info">
+                                    <h6 class="neon-text-cyan mb-2">MONEY BACK GUARANTEE</h6>
+                                    <p class="neon-text-secondary">Within 10 cycles</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-sm-6">
+                            <div class="cyber-service-card p-4 h-100">
+                                <div class="service-hologram mb-3">
+                                    <img src="./assets/images/icons/service3.png" alt="Return Policy" class="neon-filter-purple">
+                                </div>
+                                <div class="service-info">
+                                    <h6 class="neon-text-cyan mb-2">24 HOUR RETURN POLICY</h6>
+                                    <p class="neon-text-secondary">No questions asked</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-sm-6">
+                            <div class="cyber-service-card p-4 h-100">
+                                <div class="service-hologram mb-3">
+                                    <img src="./assets/images/icons/service4.png" alt="Support" class="neon-filter-cyan">
+                                </div>
+                                <div class="service-info">
+                                    <h6 class="neon-text-pink mb-2">PRO QUALITY SUPPORT</h6>
+                                    <p class="neon-text-secondary">24/7 AI live support</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Empty Wishlist Template (hidden by default) -->
+        <template id="empty-cart-template">
+            <tr class="cyber-empty-cart">
+                <td colspan="6" class="text-center py-5">
+                    <i class="fas fa-shopping-cart fa-3x neon-text-secondary mb-3"></i>
+                    <h5 class="neon-text-pink">YOUR WISHLIST IS EMPTY</h5>
+                    <a href="index.html" class="cyber-btn cyber-btn-outline mt-3">
+                        <i class="fas fa-arrow-left me-2"></i> CONTINUE SHOPPING
+                    </a>
+                </td>
+            </tr>
+        </template>
+
+        <!-- Start Footer Area  -->
+        <footer class="axil-footer-area footer-style-2">
+            <!-- Cyberpunk Footer Top Area -->
+            <div class="footer-top cyber-footer-top separator-top">
+                <div class="container">
+                    <div class="row">
+                        <!-- Support Widget -->
+                        <div class="col-lg-3 col-sm-6">
+                            <div class="axil-footer-widget cyber-widget">
+                                <h5 class="widget-title cyber-title"><i class="fas fa-headset"></i> Support</h5>
+                                <div class="inner">
+                                    <ul class="support-list-item cyber-list">
+                                        <li><a href="mailto:support@velora.lk"><i class="fas fa-envelope cyber-icon"></i> <span class="cyber-text">support@velora.lk</span></a></li>
+                                        <li><a href="tel:"><i class="fas fa-phone-alt cyber-icon"></i> <span class="cyber-text">011 253 3785</span></a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Account Widget -->
+                        <div class="col-lg-3 col-sm-6">
+                            <div class="axil-footer-widget cyber-widget">
+                                <h5 class="widget-title cyber-title"><i class="fas fa-user-shield"></i> Account</h5>
+                                <div class="inner">
+                                    <ul class="cyber-list">
+                                        <li><a href="my-account.html"><i class="fas fa-user-cog cyber-icon"></i> <span class="cyber-link-text">My Account</span></a></li>
+                                        <li><a href="sign-in.html"><i class="fas fa-sign-in-alt cyber-icon"></i> <span class="cyber-link-text">Login / Register</span></a></li>
+                                        <li><a href="cart.html"><i class="fas fa-shopping-cart cyber-icon"></i> <span class="cyber-link-text">Cart</span></a></li>
+                                        <li><a href="wishlist.html"><i class="fas fa-heart cyber-icon"></i> <span class="cyber-link-text">Wishlist</span></a></li>
+                                        <li><a href="search.html"><i class="fas fa-store cyber-icon"></i> <span class="cyber-link-text">Shop</span></a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Links Widget -->
+                        <div class="col-lg-3 col-sm-6">
+                            <div class="axil-footer-widget cyber-widget">
+                                <h5 class="widget-title cyber-title"><i class="fas fa-external-link-alt"></i> Quick Links</h5>
+                                <div class="inner">
+                                    <ul class="cyber-list">
+                                        <li><a href="privacy-policy.html"><i class="fas fa-lock cyber-icon"></i> <span class="cyber-link-text">Privacy Policy</span></a></li>
+                                        <li><a href="terms-of-use.html"><i class="fas fa-file-contract cyber-icon"></i> <span class="cyber-link-text">Terms Of Use</span></a></li>
+                                        <li><a href="faq.html"><i class="fas fa-question-circle cyber-icon"></i> <span class="cyber-link-text">FAQ</span></a></li>
+                                        <li><a href="contact-us.html"><i class="fas fa-envelope cyber-icon"></i> <span class="cyber-link-text">Contact</span></a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Download App Widget -->
+                        <div class="col-lg-3 col-sm-6">
+                            <div class="axil-footer-widget cyber-widget">
+                                <h5 class="widget-title cyber-title"><i class="fas fa-mobile-alt"></i> Download App</h5>
+                                <div class="inner">
+                                    <div class="download-btn-group text-center py-8">
+                                        <p class="cyber-text mb-4 text-cyberpink text-lg font-semibold">
+                                            Get our app now
+                                        </p>
+                                        <div class="flex justify-center items-center gap-4 flex-wrap">
+                                            <!-- App Store Button -->
+                                            <a href="#" class="cyber-app-btn">
+                                                <img src="assets/images/others/app-store.png" alt="App Store" class="h-14 w-auto">
+                                            </a>
+
+                                            <!-- Play Store Button -->
+                                            <a href="#" class="cyber-app-btn">
+                                                <img src="assets/images/others/play-store.png" alt="Play Store" class="h-14 w-auto">
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Start Copyright Area  -->
+            <div class="copyright-area cyber-copyright copyright-default separator-top">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-xl-4">
+                            <div class="social-share cyber-social">
+                                <a href="#" class="cyber-social-icon"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#" class="cyber-social-icon"><i class="fab fa-instagram"></i></a>
+                                <a href="#" class="cyber-social-icon"><i class="fab fa-x-twitter"></i></a>
+                                <a href="#" class="cyber-social-icon"><i class="fab fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                        <div class="col-xl-4 col-lg-12">
+                            <div class="copyright-left d-flex flex-wrap justify-content-center">
+                                <ul class="quick-link cyber-copyright-text">
+                                    <li>©2025. All rights reserved by <a target="_blank" href="index.html" class="cyber-brand">VELORA</a>.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-xl-4 col-lg-12">
+                            <div class="copyright-right d-flex flex-wrap justify-content-xl-end justify-content-center align-items-center">
+                                <span class="card-text cyber-payment-text">Secure Payments:</span>
+                                <ul class="payment-icons-bottom quick-link cyber-payments">
+                                    <li><img src="assets/images/icons/mastercard.png" alt="Mastercard" class="cyber-payment-icon"></li>
+                                    <li><img src="assets/images/icons/visa.png" alt="Visa" class="cyber-payment-icon"></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- End Copyright Area  -->
+        </footer>
+        <!-- End Footer Area  -->
+
+        <!-- Header Search Modal End -->
+        <div class="header-search-modal cyber-search-modal" id="header-search-modal">
+            <button class="card-close sidebar-close cyber-close-btn"><i class="fas fa-times"></i></button>
+            <div class="header-search-wrap cyber-search-wrap">
+                <div class="card-header cyber-search-header">
+                    <form action="#">
+                        <div class="input-group cyber-search-group">
+                            <input type="search" 
+                                   class="form-control cyber-search-input me-5" 
+                                   name="prod-search" 
+                                   id="prod-search" 
+                                   placeholder="SEARCH..." 
+                                   style="color: white;::placeholder {
+                                       color: white !important;
+                                   }">
+                            <button type="submit" class="axil-btn cyber-search-btn">
+                                <i class="fas fa-search"></i>
+                                <span class="cyber-btn-glow"></span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-body cyber-search-body">
+                    <div class="search-result-header cyber-result-header">
+                        <h6 class="title cyber-result-title"><i class="fas fa-bolt text-warning"></i> 0 RESULT FOUND</h6>
+                        <a href="#" class="view-all cyber-view-all">VIEW ALL <i class="fas fa-external-link-alt"></i></a>
+                    </div>
+
+                    <div class="psearch-results" style="color: white;">
+                        What are you looking for?
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <style>
+            /* Cyberpunk Search Modal Styles */
+            .cyber-search-modal {
+                background: rgba(15, 12, 41, 0.98) !important;
+                backdrop-filter: blur(10px);
+                border-left: 3px solid #00f7ff;
+                box-shadow: 0 0 30px rgba(0, 247, 255, 0.3);
+            }
+
+            .cyber-close-btn {
+                color: #ff00f7 !important;
+                background: transparent;
+                border: none;
+                font-size: 1.5rem;
+                position: absolute;
+                top: 20px;
+                right: 20px;
+                transition: all 0.3s ease;
+                text-shadow: 0 0 5px rgba(255, 0, 247, 0.5);
+            }
+
+            .cyber-close-btn:hover {
+                transform: rotate(90deg);
+                color: #00f7ff !important;
+                text-shadow: 0 0 5px rgba(0, 247, 255, 0.5);
+            }
+
+            .cyber-search-wrap {
+                background: transparent;
+                border: none;
+            }
+
+            .cyber-search-header {
+                border-bottom: 1px solid rgba(255, 0, 247, 0.3);
+            }
+
+            .cyber-search-group {
+                border: 1px solid rgba(0, 247, 255, 0.3);
+                border-radius: 4px;
+                overflow: hidden;
+                padding: 5px; /* Added padding to container */
+                background: rgba(0, 0, 0, 0.3);
+                align-items: center; /* Better vertical alignment */
+            }
+
+            .cyber-search-input {
+                background: transparent !important;
+                border: none !important;
+                padding: 10px 15px;
+                flex-grow: 1;
+                margin-right: 20px; /* Added space between input and button */
+            }
+
+            .cyber-search-input::placeholder {
+                color: rgba(255,255,255,0.7) !important;
+                text-transform: uppercase;
+            }
+
+            .cyber-search-input:focus {
+                background: rgba(0, 0, 0, 0.5) !important;
+                box-shadow: 0 0 10px rgba(0, 247, 255, 0.3);
+            }
+
+            .cyber-search-btn {
+                background: linear-gradient(90deg, #00f7ff, #ff00f7);
+                color: #000 !important;
+                border: none;
+                padding: 0 20px;
+                height: 100%; /* Full height button */
+                min-width: 50px; /* Minimum width */
+                transition: all 0.3s ease;
+            }
+
+            .cyber-btn-glow {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(90deg,
+                    rgba(0, 247, 255, 0.3),
+                    rgba(255, 0, 247, 0.3));
+                opacity: 0;
+                transition: opacity 0.3s ease;
+            }
+
+            .cyber-search-btn:hover .cyber-btn-glow {
+                opacity: 1;
+            }
+
+            .cyber-result-header {
+                border-bottom: 1px solid rgba(255, 0, 247, 0.3);
+                padding-bottom: 15px;
+            }
+
+            .cyber-result-title {
+                color: #00f7ff;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                font-size: 0.9rem;
+            }
+
+            .cyber-view-all {
+                color: #fff;
+                text-decoration: none;
+                transition: all 0.3s;
+                font-size: 0.9rem;
+            }
+
+            .cyber-view-all:hover {
+                color: #ff00f7;
+            }
+
+            .cyber-view-all i {
+                margin-left: 5px;
+                transition: transform 0.3s;
+            }
+
+            .cyber-view-all:hover i {
+                transform: translateX(3px);
+            }
+
+            body {
+                background-color: #121212;
+                color: #e0e0e0;
+            }
+
+            .psearch-results {
+                background-color: #1e1e1e;
+                padding: 20px;
+                border-radius: 8px;
+                margin: 15px 0;
+            }
+
+            .axil-product-list {
+                display: flex;
+                gap: 20px;
+                padding: 15px;
+                border-radius: 6px;
+                transition: all 0.3s ease;
+            }
+
+            .axil-product-list:hover {
+                background-color: #2a2a2a;
+            }
+
+            .thumbnail {
+                position: relative;
+                flex-shrink: 0;
+            }
+
+            .cyber-product-result {
+                background: rgba(15, 12, 41, 0.5);
+                border: 1px solid rgba(0, 247, 255, 0.2);
+                transition: all 0.3s ease;
+            }
+
+            .cyber-product-result:hover {
+                border-color: #ff00f7;
+                transform: translateX(5px);
+                box-shadow: 0 5px 15px rgba(255, 0, 247, 0.2);
+            }
+
+            .cyber-result-img {
+                max-height: 80px;
+                width: auto;
+            }
+
+            .cyber-img-overlay {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(135deg,
+                    rgba(0, 247, 255, 0.1),
+                    rgba(255, 0, 247, 0.1));
+                opacity: 0;
+                transition: opacity 0.3s;
+            }
+
+            .cyber-product-result:hover .cyber-img-overlay {
+                opacity: 1;
+            }
+
+            .cyber-result-content {
+                flex-grow: 1;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+            }
+
+            .cyber-product-link {
+                color: #fff;
+                text-decoration: none;
+                transition: all 0.3s;
+                font-weight: 600;
+            }
+
+            .cyber-product-link:hover {
+                color: #00f7ff;
+            }
+
+            .cyber-product-link i {
+                margin-left: 5px;
+                transition: transform 0.3s;
+            }
+
+            .cyber-product-link:hover i {
+                transform: translateX(3px);
+            }
+
+            .cyber-result-price {
+                color: #00f7ff !important;
+                font-weight: 700;
+            }
+
+            .cyber-product-actions {
+                display: flex;
+                gap: 10px;
+            }
+
+            .cart-btn, .cyber-cart-btn {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 36px;
+                height: 36px;
+                border-radius: 50%;
+                background-color: #ffffff;
+                color: #121212;
+                text-decoration: none;
+                transition: all 0.3s ease;
+            }
+
+            .cyber-cart-btn:hover {
+                background: #ff00f7;
+                color: #000;
+                transform: translateY(-3px);
+            }
+
+            /* Cyberpunk Cart Styles */
+            .cyber-cart-area {
+                background: rgba(10, 10, 20, 0.8);
+                border: 1px solid var(--neon-pink);
+                box-shadow: 0 0 30px rgba(255, 0, 247, 0.1);
+                border-radius: 8px;
+                padding: 30px;
+            }
+
+            .cyber-cart-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 30px;
+                padding-bottom: 15px;
+                border-bottom: 1px solid rgba(0, 247, 255, 0.3);
+            }
+
+            .cyber-title {
+                font-size: 1.8rem;
+                letter-spacing: 1px;
+                text-shadow: 0 0 10px rgba(255, 0, 247, 0.5);
+            }
+
+            .cyber-table {
+                width: 100%;
+                color: var(--text-primary);
+                border-collapse: separate;
+                border-spacing: 0;
+            }
+
+            .cyber-table th {
+                padding: 15px;
+                text-align: left;
+                font-weight: 700;
+                letter-spacing: 1px;
+                background: rgba(0, 247, 255, 0.1);
+            }
+
+            .cyber-table td {
+                padding: 20px 15px;
+                vertical-align: middle;
+                border-bottom: 1px solid rgba(0, 247, 255, 0.1);
+            }
+
+            .cyber-thumbnail img {
+                width: 80px;
+                height: 80px;
+                object-fit: cover;
+                border: 1px solid var(--neon-cyan);
+                border-radius: 4px;
+                transition: all 0.3s ease;
+            }
+
+            .cyber-thumbnail img:hover {
+                transform: scale(1.05);
+                box-shadow: 0 0 15px rgba(0, 247, 255, 0.5);
+            }
+
+            /* Quantity Input */
+            .cyber-quantity {
+                display: flex;
+                justify-content: left;
+            }
+
+            .cyber-quantity-btn {
+                background: #222;
+                color: #0ff;
+                border: 1px solid #0ff;
+                width: 30px;
+                height: 30px;
+                font-size: 16px;
+                cursor: pointer;
+                transition: all 0.3s;
+                box-shadow: 0 0 5px rgba(0, 255, 255, 0.5);
+            }
+
+            .cyber-quantity-btn:hover {
+                background: #0ff;
+                color: #000;
+                box-shadow: 0 0 15px rgba(0, 255, 255, 0.8);
+            }
+
+            .cyber-quantity-btn:active {
+                transform: scale(0.9);
+                box-shadow: 0 0 20px rgba(0, 255, 255, 1);
+            }
+
+            .cyber-quantity-value {
+                display: inline-block;
+                width: 40px;
+                text-align: center;
+                margin: 0 5px;
+                padding: 5px;
+                background: rgba(0, 255, 255, 0.1);
+                border: 1px solid #0ff;
+                color: #0ff;
+            }
+
+            /* Buttons */
+            .cyber-btn {
+                cursor: pointer;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                padding: 12px 24px;
+                border-radius: 4px;
+                font-weight: 700;
+                letter-spacing: 1px;
+                text-transform: uppercase;
+                transition: all 0.3s ease;
+                text-decoration: none;
+            }
+
+            .cyber-btn-primary {
+                background: linear-gradient(45deg, var(--neon-pink), var(--neon-purple));
+                color: white !important; /* Changed from black to white */
+                box-shadow: 0 0 15px rgba(255, 0, 247, 0.3);
+                width: 100%;
+                text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+            }
+
+            .cyber-btn-primary:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 0 25px rgba(255, 0, 247, 0.5);
+                color: white !important;
+            }
+
+            .cyber-btn-clear {
+                background: rgba(255, 0, 60, 0.1);
+                border: 1px solid var(--neon-red);
+                color: var(--neon-red);
+            }
+
+            .cyber-btn-clear:hover {
+                background: rgba(255, 0, 60, 0.2);
+            }
+
+            .cyber-btn-outline {
+                border: 1px solid var(--neon-cyan);
+                color: var(--neon-cyan);
+                background: transparent;
+            }
+
+            .cyber-btn-outline:hover {
+                background: rgba(0, 247, 255, 0.1);
+            }
+
+            /* Order Summary */
+            .cyber-order-summary {
+                background: rgba(15, 15, 25, 0.8);
+                border: 1px solid var(--neon-cyan);
+                border-radius: 8px;
+                padding: 25px;
+                box-shadow: 0 0 20px rgba(0, 247, 255, 0.1);
+            }
+
+            .cyber-summary-title {
+                font-size: 1.4rem;
+                padding-bottom: 10px;
+                border-bottom: 1px solid rgba(255, 0, 247, 0.3);
+            }
+
+            .cyber-total-amount {
+                text-align: right;
+                font-weight: 700;
+            }
+
+            /* Remove button */
+            .remove-wishlist {
+                color: var(--neon-red);
+                font-size: 1.2rem;
+                transition: all 0.3s ease;
+            }
+
+            .remove-wishlist:hover {
+                transform: scale(1.2);
+                color: #ff003c;
+            }
+        </style>
+
+
+        <!-- Cyberpunk Cart Dropdown -->
+        <div class="cart-dropdown cyber-cart-dropdown" id="cart-dropdown">
+            <div class="cart-content-wrap cyber-cart-wrap">
+                <div class="cart-header cyber-cart-header">
+                    <h2 class="header-title cyber-cart-title"><i class="fas fa-shopping-bag"></i> CART REVIEW</h2>
+                    <button class="cart-close sidebar-close cyber-close-btn"><i class="fas fa-times"></i></button>
+                </div>
+                <div class="cart-body cyber-cart-body">
+                    <ul class="cart-item-list cyber-cart-list" id="side-panal-cart-item-list">
+                        <!-- Cart items will be dynamically inserted here -->
+                    </ul>
+                </div>
+                <div class="cart-footer cyber-cart-footer">
+                    <h3 class="cart-subtotal cyber-cart-total">
+                        <span class="subtotal-title">SUBTOTAL:</span>
+                        <span class="subtotal-amount cyber-total-amount" id="side-panel-cart-sub-total">Rs. 0.00</span>
+                    </h3>
+                    <div class="group-btn cyber-cart-btns">
+                        <a href="cart.html" class="axil-btn btn-bg-primary cyber-view-cart">VIEW CART</a>
+                        <a href="checkout.html" class="axil-btn btn-bg-secondary cyber-checkout">CHECKOUT</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="closeMask cyber-mask"></div>
+
+
+        <style>
+            /* Cyberpunk Footer Styles */
+            .cyber-footer-top {
+                background: linear-gradient(135deg, #0f0c29, #302b63);
+                padding: 60px 0 40px;
+                border-top: 1px solid #ff00f7;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .cyber-footer-top::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 3px;
+                background: linear-gradient(90deg, #00f7ff, #ff00f7);
+            }
+
+            .cyber-widget {
+                margin-bottom: 30px;
+            }
+
+            .cyber-title {
+                color: #00f7ff;
+                font-size: 18px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                margin-bottom: 25px;
+                position: relative;
+                display: flex;
+                align-items: center;
+            }
+
+            .cyber-title i {
+                margin-right: 10px;
+            }
+
+            .cyber-list {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+            }
+
+            .cyber-list li {
+                margin-bottom: 12px;
+                position: relative;
+                padding-left: 25px;
+            }
+
+            .cyber-list li::before {
+                content: '>';
+                position: absolute;
+                left: 0;
+                color: #ff00f7;
+                font-weight: bold;
+            }
+
+            .cyber-list a {
+                color: #fff !important; /* Force white text */
+                text-decoration: none;
+                transition: all 0.3s;
+                display: flex;
+                align-items: center;
+            }
+
+            .cyber-list a:hover {
+                color: #fff !important; /* Keep white on hover */
+                transform: translateX(5px);
+            }
+
+            .cyber-icon {
+                position: static;
+                flex-shrink: 0;
+                margin-right: 10px;
+                color: #ff00f7;
+                width: 16px;
+                text-align: center;
+            }
+
+            .cyber-text {
+                color: #fff;
+                transition: all 0.3s;
+            }
+
+            .cyber-app-btn {
+                display: inline-block;
+                margin-right: 10px;
+                margin-bottom: 10px;
+                transition: all 0.3s;
+                border-radius: 6px;
+                overflow: hidden;
+                border: 1px solid rgba(255,255,255,0.1);
+            }
+
+            .cyber-app-btn:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 5px 15px rgba(0, 247, 255, 0.3);
+            }
+
+            .cyber-app-img {
+                max-height: 40px;
+                width: auto;
+            }
+
+            .cyber-link-text {
+                color: inherit; /* Inherits the white color from parent */
+                transition: inherit;
+            }
+
+            /* Copyright Area */
+            .cyber-copyright {
+                background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+                padding: 20px 0;
+                border-top: 1px solid rgba(255, 0, 247, 0.2);
+                color: #fff;
+            }
+
+            .cyber-copyright-text {
+                color: rgba(255, 255, 255, 0.75);
+                font-size: 14px;
+                list-style: none;
+                padding: 0;
+                margin: 0;
+            }
+
+            .cyber-copyright-text a {
+                color: #00f7ff;
+                text-decoration: none;
+                font-weight: bold;
+            }
+
+            .cyber-copyright-text a:hover {
+                color: #ff00c8;
+            }
+
+            .cyber-social-icon {
+                color: #fff;
+                width: 36px;
+                height: 36px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: rgba(255, 255, 255, 0.08);
+                transition: all 0.3s;
+                box-shadow: 0 0 10px rgba(0, 247, 255, 0.3);
+            }
+
+            .cyber-social-icon:hover {
+                background: #00f7ff;
+                color: #000;
+                transform: translateY(-3px);
+            }
+
+            .cyber-payment-text {
+                color: rgba(255, 255, 255, 0.7);
+                margin-right: 10px;
+                font-size: 14px;
+            }
+
+            .cyber-payments {
+                display: flex;
+                gap: 10px;
+            }
+
+            .cyber-payment-icon {
+                height: 24px;
+                filter: grayscale(100%) brightness(2);
+                transition: all 0.3s ease;
+            }
+
+            .cyber-payment-icon:hover {
+                filter: none;
+            }
+
+            /* Search Modal */
+            .cyber-search-modal {
+                background: rgba(15, 12, 41, 0.95);
+                backdrop-filter: blur(10px);
+                border-left: 3px solid #00f7ff;
+            }
+
+            .cyber-close-btn {
+                color: #fff;
+                background: transparent;
+                border: none;
+                font-size: 24px;
+                transition: all 0.3s;
+            }
+
+            .cyber-close-btn:hover {
+                color: #ff00f7;
+                transform: rotate(90deg);
+            }
+
+            .cyber-search-wrap {
+                background: transparent;
+            }
+
+            .cyber-search-header {
+                border-bottom: 1px solid rgba(255, 0, 247, 0.2);
+            }
+
+            .cyber-search-group {
+                border: 1px solid rgba(0, 247, 255, 0.2);
+            }
+
+            .cyber-search-input {
+                background: rgba(0, 0, 0, 0.3);
+                color: #fff;
+                border: none;
+                padding: 15px;
+                font-family: 'Orbitron', sans-serif;
+                letter-spacing: 1px;
+            }
+
+            .cyber-search-input::placeholder {
+                color: rgba(255,255,255,0.5);
+                text-transform: uppercase;
+            }
+
+            .cyber-search-btn {
+                background: linear-gradient(90deg, #ff00f7, #00f7ff);
+                color: #000;
+                border: none;
+                padding: 0 20px;
+            }
+
+            .cyber-result-header {
+                border-bottom: 1px solid rgba(255, 0, 247, 0.2);
+                padding-bottom: 15px;
+            }
+
+            .cyber-result-title {
+                color: #00f7ff;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+
+            .cyber-view-all {
+                color: #fff;
+                text-decoration: none;
+                transition: all 0.3s;
+            }
+
+            .cyber-view-all:hover {
+                color: #ff00f7;
+            }
+
+            .cyber-product-result {
+                background: rgba(0, 0, 0, 0.3);
+                border: 1px solid rgba(0, 247, 255, 0.1);
+                transition: all 0.3s;
+            }
+
+            .cyber-product-result:hover {
+                border-color: #ff00f7;
+                transform: translateX(5px);
+            }
+
+            .cyber-result-img {
+                max-height: 80px;
+                width: auto;
+            }
+
+            .cyber-result-name a {
+                color: #fff;
+                text-decoration: none;
+                transition: all 0.3s;
+            }
+
+            .cyber-result-name a:hover {
+                color: #00f7ff;
+            }
+
+            .cyber-result-price {
+                color: #00f7ff;
+                font-weight: 700;
+            }
+
+            .cart-btn, .cyber-cart-btn {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 36px;
+                height: 36px;
+                border-radius: 50%;
+                background-color: #ffffff;
+                color: #121212;
+                text-decoration: none;
+                transition: all 0.3s ease;
+            }
+
+            .cyber-cart-btn:hover {
+                background: #ff00f7;
+                color: #000;
+            }
+
+            /* Cart Dropdown */
+            .cyber-cart-dropdown {
+                background: rgba(15, 12, 41, 0.95);
+                backdrop-filter: blur(10px);
+                border-left: 3px solid #ff00f7;
+            }
+
+            .cyber-cart-header {
+                border-bottom: 1px solid rgba(255, 0, 247, 0.2);
+            }
+
+            .cyber-cart-title {
+                color: #00f7ff;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                display: flex;
+                align-items: center;
+            }
+
+            .cyber-cart-title i {
+                margin-right: 10px;
+            }
+
+            .cyber-cart-list {
+                max-height: 300px;
+                overflow-y: auto;
+            }
+
+            .cyber-cart-footer {
+                border-top: 1px solid rgba(255, 0, 247, 0.2);
+            }
+
+            .cyber-cart-total {
+                color: #fff;
+                font-size: 18px;
+            }
+
+            .cyber-total-amount {
+                color: black;
+                font-weight: 700;
+            }
+
+            .cyber-view-cart {
+                background: linear-gradient(45deg, #111 0%, #222 100%);
+                color: #0ff;
+                text-shadow: 0 0 5px #0ff;
+                outline-color: #0ff;
+            }
+
+            .cyber-checkout {
+                background: linear-gradient(45deg, #111 0%, #222 100%);
+                color: #f0f;
+                text-shadow: 0 0 5px #f0f;
+                outline-color: #f0f;
+            }
+
+            .cyber-mask {
+                background: rgba(0, 0, 0, 0.7);
+                backdrop-filter: blur(5px);
+            }
+
+            /* Responsive Adjustments */
+            @media (max-width: 991px) {
+                .cyber-footer-top {
+                    padding: 40px 0 20px;
+                }
+
+                .cyber-widget {
+                    margin-bottom: 30px;
+                }
+
+                .cyber-title {
+                    font-size: 16px;
+                }
+            }
+
+            .group-btn.cyber-cart-btns {
+                display: flex;
+                gap: 15px;
+                margin-top: 20px;
+            }
+
+
+            .axil-btn {
+                position: relative;
+                padding: 12px 30px;
+                font-family: 'Courier New', monospace;
+                font-weight: bold;
+                text-transform: uppercase;
+                letter-spacing: 2px;
+                border: none;
+                border-radius: 0;
+                outline: 2px solid transparent;
+                transition: all 0.3s ease;
+                cursor: pointer;
+                text-decoration: none;
+                text-align: center;
+                overflow: hidden;
+                box-shadow: 0 0 10px rgba(0, 255, 255, 0);
+                background: #111;
+                color: #0ff;
+            }
+
+
+            .cyber-view-cart:hover {
+                background: linear-gradient(45deg, #111 0%, #0ff 100%);
+                color: #000;
+                text-shadow: 0 0 5px #000;
+                box-shadow: 0 0 15px #0ff, 0 0 25px #0ff;
+                outline-color: transparent;
+                transform: translateY(-2px);
+            }
+
+
+            .cyber-checkout:hover {
+                background: linear-gradient(45deg, #111 0%, #f0f 100%);
+                color: #000;
+                text-shadow: 0 0 5px #000;
+                box-shadow: 0 0 15px #f0f, 0 0 25px #f0f;
+                outline-color: transparent;
+                transform: translateY(-2px);
+            }
+            .axil-btn:hover::before {
+                content: '';
+                position: absolute;
+                top: -2px;
+                left: -2px;
+                right: -2px;
+                bottom: -2px;
+                background: linear-gradient(45deg, #0ff, #f0f, #0ff, #f0f);
+                background-size: 400%;
+                opacity: 0;
+                z-index: -1;
+                filter: blur(5px);
+                animation: cyberGlow 3s linear infinite;
+                transition: opacity 0.3s ease;
+            }
+
+            .axil-btn:hover::before {
+                opacity: 0.7;
+            }
+            @keyframes cyberGlow {
+                0% {
+                    background-position: 0 0;
+                }
+                50% {
+                    background-position: 300% 0;
+                }
+                100% {
+                    background-position: 0 0;
+                }
+            }
+
+            /* Optional: Add scanline effect to buttons */
+            .axil-btn::after {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 1px;
+                background: rgba(0, 255, 255, 0.3);
+                animation: scanline 2s linear infinite;
+                opacity: 0.5;
+            }
+
+            @keyframes scanline {
+                from {
+                    top: 0;
+                }
+                to {
+                    top: 100%;
+                }
+            }
+
+            @media (max-width: 767px) {
+                .cyber-copyright-text,
+                .cyber-payment-text {
+                    text-align: center;
+                    margin-bottom: 15px;
+                }
+
+                .cyber-social {
+                    justify-content: center;
+                    margin-bottom: 15px;
+                }
+
+                .cyber-payments {
+                    justify-content: center;
+                }
+            }
+
+            /* Service Cards */
+            .cyber-service-card {
+                background: rgba(20, 20, 30, 0.7);
+                border: var(--cyber-border);
+                border-radius: 0.5rem;
+                transition: all 0.3s ease;
+            }
+
+            .cyber-service-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 20px rgba(255, 0, 247, 0.2);
+            }
+
+            /* Text Styles */
+            .neon-text {
+                color: var(--text-primary);
+                text-shadow: 0 0 5px rgba(224, 224, 224, 0.3);
+            }
+
+            .neon-text-pink {
+                color: var(--neon-pink);
+                text-shadow: 0 0 10px rgba(255, 0, 247, 0.5);
+            }
+
+            .neon-text-cyan {
+                color: var(--neon-cyan);
+                text-shadow: 0 0 10px rgba(0, 247, 255, 0.5);
+            }
+
+            .neon-text-purple {
+                color: var(--neon-purple);
+                text-shadow: 0 0 10px rgba(157, 0, 255, 0.5);
+            }
+
+            .neon-text-secondary {
+                color: var(--text-secondary);
+            }
+
+            /* Link Styles */
+            .neon-link-pink {
+                color: var(--neon-pink);
+                text-decoration: none;
+                transition: all 0.3s ease;
+            }
+
+            .neon-link-pink:hover {
+                text-shadow: 0 0 10px var(--neon-pink);
+            }
+
+            /* Cyberpunk Product Image Styles */
+            .cyber-product-img {
+                width: 150px;
+                height: 150px;
+                object-fit: cover;
+                border: 2px solid var(--neon-cyan);
+                border-radius: 4px;
+                transition: all 0.3s ease;
+                box-shadow: 0 0 10px rgba(0, 247, 255, 0.3);
+                background: linear-gradient(45deg,
+                    rgba(0, 247, 255, 0.1),
+                    rgba(255, 0, 247, 0.1));
+            }
+
+            .cyber-product-img:hover {
+                transform: scale(1.05);
+                box-shadow: 0 0 20px rgba(0, 247, 255, 0.5);
+                border-color: var(--neon-pink);
+            }
+
+            /* Fallback for broken images */
+            .cyber-product-img[src*="image1.png"]:before {
+                content: "";
+                display: block;
+                width: 150px;
+                height: 150px;
+                background: rgba(20, 20, 30, 0.8);
+                border: 2px dashed var(--neon-purple);
+                color: var(--neon-cyan);
+                text-align: center;
+                line-height: 150px;
+                font-family: 'Font Awesome 5 Free';
+                font-weight: 900;
+                content: "\f03e"; /* fa-image icon */
+            }
+
+            /* Responsive wishlist table: keep the desktop table, switch to
+               stacked item cards on phones so no columns are clipped. */
+            .cyber-table-responsive {
+                width: 100%;
+                max-width: 100%;
+            }
+
+            @media (max-width: 991px) {
+                .cyber-table-responsive {
+                    overflow-x: auto;
+                    -webkit-overflow-scrolling: touch;
+                }
+            }
+
+            @media (max-width: 767px) {
+                .cyber-cart-area {
+                    padding: 20px 15px;
+                }
+
+                .cyber-cart-header {
+                    flex-direction: column;
+                    align-items: stretch;
+                    gap: 12px;
+                    margin-bottom: 20px;
+                    text-align: center;
+                }
+
+                .cyber-cart-header .cyber-title {
+                    justify-content: center;
+                    margin: 0;
+                    font-size: 1.5rem;
+                    text-align: center;
+                }
+
+                .cyber-cart-header .cyber-btn-clear {
+                    width: 100%;
+                }
+
+                .cyber-table-responsive {
+                    overflow-x: visible;
+                }
+
+                .cyber-cart-table,
+                .cyber-cart-table tbody {
+                    display: block;
+                    width: 100%;
+                }
+
+                .cyber-cart-table thead {
+                    display: none;
+                }
+
+                .cyber-cart-table tbody tr.cyber-cart-item {
+                    position: relative;
+                    display: grid;
+                    grid-template-columns: 80px minmax(0, 1fr);
+                    grid-template-areas:
+                        "thumb title"
+                        "thumb price";
+                    gap: 8px 14px;
+                    align-items: start;
+                    padding: 16px 0;
+                    border-bottom: 1px solid rgba(0, 247, 255, 0.18);
+                }
+
+                .cyber-cart-table tbody tr.cyber-cart-item > td {
+                    display: block;
+                    width: auto;
+                    min-width: 0;
+                    padding: 0;
+                    border: 0;
+                }
+
+                .cyber-cart-item .cyber-td-remove {
+                    position: absolute;
+                    top: 12px;
+                    right: 0;
+                    z-index: 1;
+                }
+
+                .cyber-cart-item .cyber-td-remove a {
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    width: 32px;
+                    height: 32px;
+                    border: 1px solid rgba(255, 0, 60, 0.5);
+                    border-radius: 50%;
+                    background: rgba(255, 0, 60, 0.08);
+                }
+
+                .cyber-cart-item .cyber-td-thumbnail {
+                    grid-area: thumb;
+                }
+
+                .cyber-cart-item .cyber-td-thumbnail img {
+                    width: 80px;
+                    height: 80px;
+                }
+
+                .cyber-cart-item .cyber-td-title {
+                    grid-area: title;
+                    padding-right: 38px;
+                    line-height: 1.4;
+                    overflow-wrap: anywhere;
+                }
+
+                .cyber-cart-item .cyber-td-price {
+                    grid-area: price;
+                    color: var(--neon-cyan);
+                }
+
+                .cyber-cart-table tbody tr:not(.cyber-cart-item) {
+                    display: block;
+                    width: 100%;
+                }
+
+                .cyber-cart-table tbody tr:not(.cyber-cart-item) td {
+                    display: block;
+                    width: 100%;
+                    padding: 28px 10px;
+                    border: 0;
+                    text-align: center;
+                }
+
+                .cyber-empty-cart h5 {
+                    font-size: 1rem;
+                }
+
+                .cyber-empty-cart .cyber-btn {
+                    max-width: 100%;
+                    white-space: normal;
+                }
+
+                .cyber-order-summary {
+                    padding: 20px;
+                }
+            }
+
+        </style>
+
+
+        <script>
+            const script = document.createElement('script');
+            script.src = "assets/js/search-handler.js?v=20261216-3";
+            document.body.appendChild(script);
+        </script>
+
+        <!-- JS
+    ============================================ -->
+        <!-- Modernizer JS -->
+        <script src="assets/js/vendor/modernizr.min.js"></script>
+        <!-- jQuery JS -->
+        <script src="assets/js/vendor/jquery.js"></script>
+        <!-- Bootstrap JS -->
+        <script src="assets/js/vendor/popper.min.js"></script>
+        <script src="assets/js/vendor/bootstrap.min.js"></script>
+        <script src="assets/js/vendor/slick.min.js"></script>
+        <script src="assets/js/vendor/js.cookie.js"></script>
+        <!-- <script src="assets/js/vendor/jquery.style.switcher.js"></script> -->
+        <script src="assets/js/vendor/jquery-ui.min.js"></script>
+        <script src="assets/js/vendor/jquery.ui.touch-punch.min.js"></script>
+        <script src="assets/js/vendor/jquery.countdown.min.js"></script>
+        <script src="assets/js/vendor/sal.js"></script>
+        <script src="assets/js/vendor/jquery.magnific-popup.min.js"></script>
+        <script src="assets/js/vendor/imagesloaded.pkgd.min.js"></script>
+        <script src="assets/js/vendor/isotope.pkgd.min.js"></script>
+        <script src="assets/js/vendor/counterup.js"></script>
+        <script src="assets/js/vendor/waypoints.min.js"></script>
+
+        <!-- Main JS -->
+        <script src="assets/js/main.js?v=20261220-1"></script>
+
+        <script src="assets/js/sign-out.js"></script>
+        <script src="assets/js/wishlist.js?v=20261216-14"></script> 
+        <script src="assets/js/notification.js"></script>
+        <script src="assets/js/content-loader.js?v=20261216-19"></script>
+        <script src="assets/js/search-handler.js?v=20261216-3"></script> 
+        <script src="assets/js/index.js?v=20261219-2"></script> 
+
+    </body>
+
+</html>

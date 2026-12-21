@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC "-//Hibernate/Hibernate Configuration DTD 3.0//EN" "http://hibernate.sourceforge.net/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+    <session-factory>
+        <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+        <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/velora?useSSL=false&amp;allowPublicKeyRetrieval=true</property>
+        <!-- Credentials are supplied at runtime by HibernateUtil/AppConfig.
+             Set VELORA_DB_URL, VELORA_DB_USER and VELORA_DB_PASSWORD in the
+             environment to override these development defaults. -->
+        <property name="hibernate.connection.username">root</property>
+        <property name="hibernate.connection.password"></property>
+        <property name="hibernate.dialect">org.hibernate.dialect.MySQLDialect</property>
+        <!-- Read-only sessions must not leave idle MySQL transactions open when
+             autocommit is off: an idle transaction holds metadata locks and can
+             block later ALTER/DROP statements forever. Hibernate still turns
+             autocommit off inside beginTransaction(), so writes stay atomic.
+             The connection URL below is overridden by HibernateUtil, which also
+             forces READ COMMITTED isolation so a leftover transaction can never
+             serve a stale read. -->
+        <property name="hibernate.connection.autocommit">true</property>
+        <!--<property name="hibernate.hbm2ddl.auto">update</property>-->
+        <property name="show_sql">false</property>
+        <mapping class="hibernate.User"/>
+        <mapping class="hibernate.PasswordReset"/>
+        <mapping class="hibernate.Wishlist"/>
+        <mapping class="hibernate.City"/>
+        <mapping class="hibernate.Address"/>
+        <mapping class="hibernate.Brand"/>
+        <mapping class="hibernate.Model"/>
+        <mapping class="hibernate.Status"/>
+        <mapping class="hibernate.Color"/>
+        <mapping class="hibernate.Quality"/>
+        <mapping class="hibernate.Storage"/>
+        <mapping class="hibernate.Product"/>
+        <mapping class="hibernate.Cart"/>
+        <mapping class="hibernate.DeliveryTypes"/>
+        <mapping class="hibernate.Orders"/>
+        <mapping class="hibernate.OrderStatus"/>
+        <mapping class="hibernate.OrderItems"/>
+    </session-factory>
+</hibernate-configuration>

@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Help Center - Velora</title>
+        <link rel="icon" type="image/png" href="assets/images/favicon.png">
+        <!-- Bootstrap CSS -->
+        <link rel="stylesheet" href="assets/css/vendor/bootstrap.min.css">
+        <!-- Font Awesome -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+        <link rel="stylesheet" href="assets/css/vendor/flaticon/flaticon.css">
+        <link rel="stylesheet" href="assets/css/vendor/slick.css">
+        <link rel="stylesheet" href="assets/css/vendor/slick-theme.css">
+        <link rel="stylesheet" href="assets/css/vendor/jquery-ui.min.css">
+        <link rel="stylesheet" href="assets/css/vendor/sal.css">
+        <link rel="stylesheet" href="assets/css/vendor/magnific-popup.css">
+        <link rel="stylesheet" href="assets/css/vendor/base.css">
+        <link rel="stylesheet" href="assets/css/style.min.css?v=20261220-1">
+        <link rel="stylesheet" href="assets/css/notification.css">
+        <!-- Google Fonts -->
+        <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+        <style>
+            :root {
+                --cyber-primary: #00f7ff;
+                --cyber-secondary: #ff00f7;
+                --cyber-dark: #0f0c29;
+                --cyber-darker: #080616;
+                --cyber-bg: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            }
+
+            body {
+                background: var(--cyber-bg);
+                color: #fff;
+                font-family: 'Rajdhani', sans-serif;
+                overflow-x: hidden;
+            }
+
+            h1, h2, h3, h4, h5, h6 {
+                font-family: 'Orbitron', sans-serif;
+                font-weight: 700;
+            }
+
+            .cyber-navbar {
+                background: rgba(15, 12, 41, 0.95);
+                backdrop-filter: blur(10px);
+                border-bottom: 1px solid var(--cyber-secondary);
+                box-shadow: 0 0 20px rgba(255, 0, 247, 0.3);
+            }
+
+            .navbar-nav .nav-link {
+                color: #fff !important;
+                letter-spacing: 1px;
+                transition: all 0.3s;
+            }
+
+            .navbar-nav .nav-link:hover {
+                color: var(--cyber-primary) !important;
+                text-shadow: 0 0 5px rgba(0, 247, 255, 0.5);
+            }
+
+            .navbar-nav .nav-link.active {
+                color: var(--cyber-primary) !important;
+                border-bottom: 2px solid var(--cyber-primary);
+            }
+
+            .cyber-hero {
+                min-height: 40vh;
+                background: url('https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2070&auto=format&fit=crop') no-repeat center center;
+                background-size: cover;
+                position: relative;
+                display: flex;
+                align-items: center;
+                overflow: hidden;
+            }
+
+            .cyber-hero::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(135deg, rgba(15, 12, 41, 0.9), rgba(48, 43, 99, 0.8));
+                z-index: 1;
+            }
+
+            .cyber-hero-content {
+                position: relative;
+                z-index: 2;
+            }
+
+            .cyber-title {
+                color: var(--cyber-primary);
+                text-shadow: 0 0 10px rgba(0, 247, 255, 0.5);
+                letter-spacing: 2px;
+                text-transform: uppercase;
+            }
+
+            .cyber-subtitle {
+                color: #fff;
+                font-weight: 300;
+                letter-spacing: 1px;
+            }
+
+            .cyber-section {
+                padding: 80px 0;
+                position: relative;
+            }
+
+            .cyber-card {
+                background: rgba(15, 12, 41, 0.7);
+                border: 1px solid var(--cyber-primary);
+                border-radius: 8px;
+                padding: 30px;
+                transition: all 0.3s ease;
+                height: 100%;
+            }
+
+            .cyber-card:hover {
+                border-color: var(--cyber-secondary);
+                box-shadow: 0 0 20px rgba(255, 0, 247, 0.3);
+                transform: translateY(-5px);
+            }
+
+            .cyber-card .cyber-icon {
+                font-size: 2.5rem;
+                color: var(--cyber-primary);
+                margin-bottom: 20px;
+            }
+
+            .cyber-btn {
+                cursor: pointer;
+                background: transparent;
+                border: 2px solid var(--cyber-primary);
+                color: var(--cyber-primary);
+                font-weight: 600;
+                letter-spacing: 1px;
+                padding: 10px 25px;
+                text-transform: uppercase;
+                transition: all 0.3s ease;
+            }
+
+            .cyber-btn:hover {
+                background: var(--cyber-primary);
+                color: #000;
+                box-shadow: 0 0 15px rgba(0, 247, 255, 0.5);
+            }
+
+            .cyber-search {
+                background: rgba(15, 12, 41, 0.5);
+                border: 1px solid rgba(0, 247, 255, 0.3);
+                color: #fff;
+                padding: 15px 20px;
+                border-radius: 50px;
+            }
+
+            .cyber-search:focus {
+                background: rgba(15, 12, 41, 0.7);
+                border-color: var(--cyber-primary);
+                box-shadow: 0 0 10px rgba(0, 247, 255, 0.3);
+                color: #fff;
+            }
+
+            .cyber-search::placeholder {
+                color: rgba(255, 255, 255, 0.7);
+            }
+
+            .cyber-accordion .accordion-button {
+                background: rgba(15, 12, 41, 0.5);
+                color: #fff;
+                border: 1px solid var(--cyber-primary);
+            }
+
+            .cyber-accordion .accordion-button:not(.collapsed) {
+                background: rgba(15, 12, 41, 0.7);
+                color: var(--cyber-primary);
+                box-shadow: 0 0 10px rgba(0, 247, 255, 0.2);
+            }
+
+            .cyber-accordion .accordion-body {
+                background: rgba(15, 12, 41, 0.3);
+                border: 1px solid var(--cyber-primary);
+                border-top: none;
+            }
+
+            .cyber-divider {
+                height: 3px;
+                background: linear-gradient(90deg, var(--cyber-primary), var(--cyber-secondary));
+                margin: 30px 0;
+                border: none;
+            }
+
+            .cyber-category {
+                transition: all 0.3s;
+                border-left: 3px solid var(--cyber-primary);
+            }
+
+            .cyber-category:hover {
+                border-left-color: var(--cyber-secondary);
+                transform: translateX(5px);
+            }
+
+            .cyber-footer {
+                background: var(--cyber-darker);
+                padding: 50px 0 20px;
+                border-top: 1px solid var(--cyber-secondary);
+            }
+
+            .cyber-glow-text {
+                animation: cyberGlow 2s infinite alternate;
+            }
+
+            @keyframes cyberGlow {
+                from {
+                    text-shadow: 0 0 5px var(--cyber-primary);
+                }
+                to {
+                    text-shadow: 0 0 15px var(--cyber-primary), 0 0 20px var(--cyber-secondary);
+                }
+            }
+        </style>
+        <style>
+            /* Keep page inputs dark now that the shared theme CSS is loaded */
+            .input-group { display: flex !important; flex-wrap: nowrap !important; }
+            .input-group .cyber-search { flex: 1 1 auto !important; width: auto !important; min-width: 0; }
+            .input-group .cyber-btn {
+                cursor: pointer; flex: 0 0 auto !important; width: auto !important; }
+            .cyber-search { background-color: rgba(15, 12, 41, 0.6) !important; color: #fff !important; }
+            h1.cyber-title, h2.cyber-title { display: block !important; }
+            .cyber-title span { display: inline !important; margin-left: 0 !important; }
+            /* Restore readable content text sizes (theme root is 10px) */
+            .cyber-hero, .cyber-section { font-size: 16px; }
+            .cyber-hero h1 { font-size: 44px; }
+            h2.cyber-title { font-size: 34px; }
+            .cyber-subtitle { font-size: 18px; }
+            .cyber-card h3 { font-size: 24px; }
+            .cyber-card p { font-size: 16px; }
+            .cyber-accordion .accordion-button { font-size: 17px; }
+            .cyber-accordion .accordion-body { font-size: 16px; }
+            .cyber-btn {
+                cursor: pointer; font-size: 15px; }
+            .cyber-search { font-size: 16px; }
+            /* FAQ accordion: force dark, readable panel (theme defaults are light) */
+            .cyber-title { word-spacing: 6px; }
+            .cyber-accordion .accordion-item { background: rgba(15, 12, 41, 0.75) !important; border: 1px solid rgba(0, 247, 255, 0.35) !important; border-radius: 10px !important; overflow: hidden; }
+            .cyber-accordion .accordion-button { background: rgba(15, 12, 41, 0.9) !important; color: #fff !important; font-size: 17px; font-weight: 600; box-shadow: none !important; }
+            .cyber-accordion .accordion-button:not(.collapsed) { background: rgba(0, 247, 255, 0.12) !important; color: var(--cyber-primary) !important; }
+            .cyber-accordion .accordion-button:focus { box-shadow: 0 0 0 3px rgba(0, 247, 255, 0.2) !important; border-color: var(--cyber-primary) !important; }
+            .cyber-accordion .accordion-button::after { filter: invert(1); }
+            .cyber-accordion .accordion-body { background: rgba(8, 6, 22, 0.9) !important; color: #ffffff !important; font-size: 16px; line-height: 1.7; }
+            .cyber-accordion .accordion-body p,
+            .cyber-accordion .accordion-body li,
+            .cyber-accordion .accordion-body strong,
+            .cyber-accordion .accordion-body span { color: #ffffff !important; font-weight: 500; }
+            .cyber-accordion .accordion-body strong { color: #fff; }
+        </style>        <style>
+            /* Help articles modal */
+            .help-modal-content {
+                background: rgba(15, 12, 41, 0.97);
+                border: 1px solid var(--cyber-secondary);
+                border-radius: 12px;
+                box-shadow: 0 0 30px rgba(255, 0, 247, 0.25);
+                color: #fff;
+            }
+
+            .help-modal-header {
+                border-bottom: 1px solid rgba(0, 247, 255, 0.3);
+            }
+
+            .help-modal-header .modal-title {
+                color: var(--cyber-primary);
+                font-size: 22px;
+                letter-spacing: 1px;
+            }
+
+            .help-article-item {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+                width: 100%;
+                margin-bottom: 10px;
+                padding: 14px 18px;
+                border: 1px solid rgba(0, 247, 255, 0.3);
+                border-radius: 10px;
+                background: rgba(0, 247, 255, 0.05);
+                color: #fff;
+                font-family: 'Rajdhani', sans-serif;
+                font-size: 17px;
+                font-weight: 600;
+                text-align: left;
+                cursor: pointer;
+                transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+            }
+
+            .help-article-item:hover {
+                border-color: var(--cyber-secondary);
+                background: rgba(255, 0, 247, 0.1);
+                color: #fff;
+                transform: translateX(4px);
+            }
+
+            .help-article-item .help-article-cat {
+                color: var(--cyber-primary);
+                font-size: 13px;
+                font-weight: 700;
+                letter-spacing: 1px;
+                text-transform: uppercase;
+                white-space: nowrap;
+            }
+
+            #helpArticleTitle {
+                color: var(--cyber-primary);
+                font-size: 24px;
+                margin-bottom: 14px;
+            }
+
+            #helpArticleBody p,
+            #helpArticleBody li {
+                color: #ffffff !important;
+                font-size: 16px;
+                font-weight: 500;
+                line-height: 1.7;
+            }
+
+            #helpArticleEmpty {
+                color: #ffffff;
+                font-size: 16px;
+                margin: 10px 0;
+            }
+        </style>
+    </head>
+    <body class="sticky-header">
+        <a href="#top" class="back-to-top" id="backto-top"><i class="fas fa-arrow-up"></i></a>
+
+        <!-- Shared header (same as index) -->
+        <header class="header axil-header header-style-1" id="page-header">
+
+        </header>
+
+        <!-- Hero Section -->
+        <section class="cyber-hero">
+            <div class="container cyber-hero-content">
+                <div class="row">
+                    <div class="col-lg-8">
+                        <h1 class="cyber-title mb-4">HELP <span class="cyber-glow-text">CENTER</span></h1>
+                        <p class="cyber-subtitle lead">Find solutions to common issues or connect with our cyber-tech support team</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search Section -->
+        <section class="cyber-section pt-5">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="input-group mb-5">
+                            <input type="text" id="helpSearchInput" class="form-control cyber-search" placeholder="Search help articles...">
+                            <button class="btn cyber-btn" type="button" id="helpSearchBtn"><i class="fas fa-search"></i> SEARCH</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section class="cyber-section pt-0">
+            <div class="container">
+                <div class="row justify-content-center mb-5">
+                    <div class="col-lg-8 text-center">
+                        <h2 class="cyber-title mb-3">HELP <span class="cyber-glow-text">CATEGORIES</span></h2>
+                        <hr class="cyber-divider">
+                        <p class="cyber-subtitle">Browse through our knowledge base by category</p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="cyber-card cyber-category">
+                            <i class="fas fa-shopping-cart cyber-icon"></i>
+                            <h3 class="text-white mb-3">ORDERS & SHIPPING</h3>
+                            <p class="cyber-subtitle">Track orders, shipping info, delivery times, and order modifications</p>
+                            <button type="button" class="btn cyber-btn mt-3 help-view-articles" data-category="orders">VIEW ARTICLES <i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="cyber-card cyber-category">
+                            <i class="fas fa-undo cyber-icon"></i>
+                            <h3 class="text-white mb-3">RETURNS & REFUNDS</h3>
+                            <p class="cyber-subtitle">Return policies, refund processing, and exchange information</p>
+                            <button type="button" class="btn cyber-btn mt-3 help-view-articles" data-category="returns">VIEW ARTICLES <i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="cyber-card cyber-category">
+                            <i class="fas fa-lock cyber-icon"></i>
+                            <h3 class="text-white mb-3">ACCOUNT & SECURITY</h3>
+                            <p class="cyber-subtitle">Account management, password reset, and security features</p>
+                            <button type="button" class="btn cyber-btn mt-3 help-view-articles" data-category="account">VIEW ARTICLES <i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="cyber-card cyber-category">
+                            <i class="fas fa-tools cyber-icon"></i>
+                            <h3 class="text-white mb-3">PRODUCT SUPPORT</h3>
+                            <p class="cyber-subtitle">Setup guides, troubleshooting, and product specifications</p>
+                            <button type="button" class="btn cyber-btn mt-3 help-view-articles" data-category="product">VIEW ARTICLES <i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="cyber-card cyber-category">
+                            <i class="fas fa-credit-card cyber-icon"></i>
+                            <h3 class="text-white mb-3">PAYMENT METHODS</h3>
+                            <p class="cyber-subtitle">Accepted payment options, billing issues, and transaction problems</p>
+                            <button type="button" class="btn cyber-btn mt-3 help-view-articles" data-category="payment">VIEW ARTICLES <i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="cyber-card cyber-category">
+                            <i class="fas fa-question-circle cyber-icon"></i>
+                            <h3 class="text-white mb-3">OTHER QUESTIONS</h3>
+                            <p class="cyber-subtitle">General inquiries, promotions, and company policies</p>
+                            <button type="button" class="btn cyber-btn mt-3 help-view-articles" data-category="other">VIEW ARTICLES <i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="cyber-section" style="background: rgba(255, 0, 247, 0.05);">
+            <div class="container">
+                <div class="row justify-content-center mb-5">
+                    <div class="col-lg-8 text-center">
+                        <h2 class="cyber-title mb-3">FREQUENTLY <span class="cyber-glow-text">ASKED</span> QUESTIONS</h2>
+                        <hr class="cyber-divider">
+                        <p class="cyber-subtitle">Quick answers to our most common customer questions</p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-8 mx-auto">
+                        <div class="accordion cyber-accordion" id="faqAccordion">
+                            <!-- FAQ Item 1 -->
+                            <div class="accordion-item mb-3">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                        How do I track my order?
+                                    </button>
+                                </h2>
+                                <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        <p>You can track your order by logging into your Velora account and navigating to the "Order History" section. Alternatively, you can use the tracking number provided in your shipping confirmation email on our carrier's website.</p>
+                                        <p>For premium members, real-time tracking with GPS is available through our mobile app.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- FAQ Item 2 -->
+                            <div class="accordion-item mb-3">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                        What is your return policy?
+                                    </button>
+                                </h2>
+                                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        <p>We offer a 30-day return policy for most items. Products must be in their original condition with all packaging and accessories. To initiate a return:</p>
+                                        <ol>
+                                            <li>Log into your Velora account</li>
+                                            <li>Navigate to "Order History"</li>
+                                            <li>Select the item(s) you wish to return</li>
+                                            <li>Follow the on-screen instructions</li>
+                                        </ol>
+                                        <p>Refunds are processed within 3-5 business days after we receive your return.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- FAQ Item 3 -->
+                            <div class="accordion-item mb-3">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                        How do I contact customer support?
+                                    </button>
+                                </h2>
+                                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        <p>Our cyber-tech support team is available 24/7 through multiple channels:</p>
+                                        <ul>
+                                            <li><strong>Live Chat:</strong> Available on our website and mobile app</li>
+                                            <li><strong>Email:</strong> support@velora.com (response within 2 hours)</li>
+                                            <li><strong>Phone:</strong> 011 253 3785 TECH-HELP (9AM-9PM EST)</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- FAQ Item 4 -->
+                            <div class="accordion-item mb-3">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                        Do you offer international shipping?
+                                    </button>
+                                </h2>
+                                <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        <p>Yes! We ship to over 50 countries worldwide. Shipping costs and delivery times vary by destination:</p>
+                                        <ul>
+                                            <li><strong>Standard International:</strong> 7-14 business days</li>
+                                            <li><strong>Express International:</strong> 3-5 business days</li>
+                                        </ul>
+                                        <p>Customs fees and import taxes are the responsibility of the recipient.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- FAQ Item 5 -->
+                            <div class="accordion-item mb-3">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                                        What payment methods do you accept?
+                                    </button>
+                                </h2>
+                                <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        <p>We accept all major payment methods:</p>
+                                        <ul>
+                                            <li>Credit/Debit Cards (Visa, Mastercard, AMEX)</li>
+                                            <li>Bank Transfers</li>
+                                            <li>Velora Store Credit</li>
+                                        </ul>
+                                        <p>All transactions are secured with quantum encryption for maximum security.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Support Section -->
+        <section class="cyber-section">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8 text-center">
+                        <h2 class="cyber-title mb-4">NEED MORE <span class="cyber-glow-text">HELP</span>?</h2>
+                        <p class="cyber-subtitle mb-5">Our cyber-tech support specialists are standing by to assist you</p>
+                        <div class="d-flex justify-content-center flex-wrap">
+                            <a href="contact-us.html" class="btn cyber-btn me-3 mb-3"><i class="fas fa-envelope me-2"></i> EMAIL SUPPORT</a>
+                            <a href="#" class="btn cyber-btn me-3 mb-3"><i class="fas fa-comment-dots me-2"></i> LIVE CHAT</a>
+                            <a href="tel:0112533785" class="btn cyber-btn mb-3"><i class="fas fa-phone-alt me-2"></i> CALL US</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Shared footer (same as index) -->
+        <footer class="axil-footer-area footer-style-2" id="page-footer">
+
+        </footer>
+
+        <!-- Help Articles Modal -->
+        <div class="modal fade" id="helpArticlesModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content help-modal-content">
+                    <div class="modal-header help-modal-header">
+                        <h5 class="modal-title" id="helpModalTitle">Articles</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div id="helpArticleList" class="help-article-list"></div>
+                        <div id="helpArticleView" style="display: none;">
+                            <button type="button" id="helpArticleBack" class="btn cyber-btn mb-3"><i class="fas fa-arrow-left"></i> All Articles</button>
+                            <h4 id="helpArticleTitle"></h4>
+                            <div id="helpArticleBody"></div>
+                        </div>
+                        <p id="helpArticleEmpty" style="display: none;">No articles match your search. Try different keywords.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- JS
+        ============================================ -->
+        <script src="assets/js/vendor/modernizr.min.js"></script>
+        <script src="assets/js/vendor/jquery.js"></script>
+        <script src="assets/js/vendor/popper.min.js"></script>
+        <script src="assets/js/vendor/bootstrap.min.js"></script>
+        <script src="assets/js/vendor/slick.min.js"></script>
+        <script src="assets/js/vendor/js.cookie.js"></script>
+        <script src="assets/js/vendor/jquery-ui.min.js"></script>
+        <script src="assets/js/vendor/jquery.ui.touch-punch.min.js"></script>
+        <script src="assets/js/vendor/jquery.countdown.min.js"></script>
+        <script src="assets/js/vendor/sal.js"></script>
+        <script src="assets/js/vendor/jquery.magnific-popup.min.js"></script>
+        <script src="assets/js/vendor/imagesloaded.pkgd.min.js"></script>
+        <script src="assets/js/vendor/isotope.pkgd.min.js"></script>
+        <script src="assets/js/vendor/counterup.js"></script>
+        <script src="assets/js/vendor/waypoints.min.js"></script>
+
+        <script src="assets/js/main.js?v=20261220-1"></script>
+        <script src="assets/js/notification.js"></script>
+        <script src="assets/js/content-loader.js?v=20261216-19"></script>
+        <script src="assets/js/search-handler.js?v=20261216-3"></script>
+        <script src="assets/js/wishlist.js"></script>
+        <script>
+            // Simple animation for cyberpunk elements
+            document.addEventListener('DOMContentLoaded', function () {
+                const cyberElements = document.querySelectorAll('.cyber-card, .cyber-btn');
+
+                cyberElements.forEach(el => {
+                    el.addEventListener('mouseenter', function () {
+                        this.style.boxShadow = '0 0 15px rgba(0, 247, 255, 0.5)';
+                    });
+
+                    el.addEventListener('mouseleave', function () {
+                        this.style.boxShadow = '';
+                    });
+                });
+            });
+        </script>
+
+        <script>
+            var helpArticles = {
+                orders: {
+                    label: 'Orders & Shipping',
+                    items: [
+                        { title: 'How do I track my order?', body: '<p>You can track your order by logging into your Velora account and navigating to the "Order History" section. Alternatively, use the tracking number provided in your shipping confirmation email on the carrier\'s website.</p><p>For premium members, real-time tracking with GPS is available through our mobile app.</p>' },
+                        { title: 'Shipping times and delivery estimates', body: '<p>Most orders ship within 1-2 business days. Domestic delivery typically takes 3-7 business days, and international delivery takes 7-14 business days depending on the destination.</p><p>Express delivery is available in select cities and is calculated at checkout.</p>' },
+                        { title: 'Can I modify or cancel my order?', body: '<p>Orders can be modified or cancelled before they are handed to the carrier. Sign in, open "Order History", select the order, and choose "Modify" or "Cancel".</p><p>Once an order has shipped, it can no longer be changed, but you can return it after delivery under our returns policy.</p>' },
+                        { title: 'Do you ship internationally?', body: '<p>Yes, we ship to over 50 countries worldwide. Shipping costs and delivery times vary by destination and are shown at checkout. Customs fees and import taxes are the responsibility of the recipient.</p>' }
+                    ]
+                },
+                returns: {
+                    label: 'Returns & Refunds',
+                    items: [
+                        { title: 'What is your return policy?', body: '<p>We offer a 30-day return policy for most items. Products must be in their original condition with all packaging and accessories.</p><p>To initiate a return: log into your account, navigate to "Order History", select the item(s) you wish to return, and follow the on-screen instructions.</p>' },
+                        { title: 'How long do refunds take?', body: '<p>Refunds are processed within 3-5 business days after we receive your return. The amount is returned to your original payment method, or to your Velora store credit if you prefer.</p>' },
+                        { title: 'How do I exchange an item?', body: '<p>Start a return from "Order History" and choose "Exchange" instead of "Refund". Select the replacement product and size if applicable, then follow the instructions to send the original item back.</p>' },
+                        { title: 'My item arrived damaged or wrong', body: '<p>Contact support within 7 days of delivery with your order number and a photo of the item if possible. We will arrange a free replacement or a full refund, including shipping costs.</p>' }
+                    ]
+                },
+                account: {
+                    label: 'Account & Security',
+                    items: [
+                        { title: 'How do I reset my password?', body: '<p>Click "Forgot Password?" on the sign-in page and enter the email address linked to your account. You will receive instructions to set a new password shortly after.</p>' },
+                        { title: 'Why do I need to verify my account?', body: '<p>New accounts are verified by email to protect your orders and payments. After signing up, enter the verification code sent to your email to activate your account.</p>' },
+                        { title: 'How do I update my profile details?', body: '<p>Sign in and go to "My Account" to update your name, delivery addresses, and contact information. Your changes are saved instantly and used for future orders.</p>' },
+                        { title: 'Is my account secure?', body: '<p>Yes. Passwords are stored encrypted, connections use TLS encryption, and payments are processed through a PCI-compliant payment gateway. We never store full card numbers.</p>' }
+                    ]
+                },
+                product: {
+                    label: 'Product Support',
+                    items: [
+                        { title: 'Product setup guides', body: '<p>Most products include a quick-start guide in the box. You can also find model-specific setup steps and manuals on the product page under "Specifications".</p>' },
+                        { title: 'Warranty information', body: '<p>Products are covered by the manufacturer warranty shown on the product page. Keep your order confirmation email as proof of purchase when making a warranty claim.</p>' },
+                        { title: 'Troubleshooting common issues', body: '<p>Restart the device, update its firmware/software, and check the connections first. If the issue continues, note the exact error message and contact support with your order number so we can help faster.</p>' },
+                        { title: 'Product specifications and compatibility', body: '<p>Full specifications, dimensions, and compatibility details are listed on each product page. If you are unsure whether an accessory fits your device, contact support before ordering.</p>' }
+                    ]
+                },
+                payment: {
+                    label: 'Payment Methods',
+                    items: [
+                        { title: 'What payment methods do you accept?', body: '<p>We accept all major payment methods: credit/debit cards (Visa, Mastercard, AMEX), PayPal, bank transfers, and Velora store credit.</p>' },
+                        { title: 'My payment failed, what should I do?', body: '<p>Check that your card details and billing address are correct, and that your bank allows online payments. Then try again. If the amount was deducted but the order was not created, contact support with your payment reference.</p>' },
+                        { title: 'Is online payment secure?', body: '<p>Payments are processed through a secure, PCI-compliant gateway with encrypted connections. Your card details are never stored on our servers.</p>' },
+                        { title: 'Billing questions and invoices', body: '<p>Your invoice is available from "Order History" after checkout and is also emailed to you. For billing corrections, contact support with your order number.</p>' }
+                    ]
+                },
+                other: {
+                    label: 'Other Questions',
+                    items: [
+                        { title: 'How do I contact customer support?', body: '<p>Our support team is available 24/7 through multiple channels:</p><ul><li><strong>Live Chat:</strong> Available on our website and mobile app</li><li><strong>Email:</strong> support@velora.lk (response within 2 hours)</li><li><strong>Phone:</strong> 011 253 3785 (9AM-9PM)</li></ul>' },
+                        { title: 'Current promotions and offers', body: '<p>Active promotions are shown on the home page and at checkout. Sign in and join our mailing list so you do not miss a deal.</p>' },
+                        { title: 'Privacy Policy', body: '<p>We only use your personal information to process orders, provide support, and improve your shopping experience. We never sell your data. See the Privacy Policy in the footer for full details.</p>' },
+                        { title: 'Terms of Use', body: '<p>By using Velora you agree to our Terms of Use in the footer, covering orders, payments, returns, and acceptable use of the website.</p>' }
+                    ]
+                }
+            };
+
+            var helpModal = null;
+            var currentHelpItems = [];
+
+            function showHelpList(title, items) {
+                currentHelpItems = items;
+                document.getElementById('helpModalTitle').textContent = title;
+                var list = document.getElementById('helpArticleList');
+                list.innerHTML = '';
+                items.forEach(function (item) {
+                    var button = document.createElement('button');
+                    button.type = 'button';
+                    button.className = 'help-article-item';
+                    button.innerHTML = '<span>' + item.title + '</span>' + (item.category ? '<span class="help-article-cat">' + item.category + '</span>' : '');
+                    button.addEventListener('click', function () { showHelpArticle(item); });
+                    list.appendChild(button);
+                });
+                document.getElementById('helpArticleEmpty').style.display = items.length ? 'none' : 'block';
+                document.getElementById('helpArticleList').style.display = 'block';
+                document.getElementById('helpArticleView').style.display = 'none';
+                if (!helpModal) {
+                    helpModal = bootstrap.Modal.getOrCreateInstance(document.getElementById('helpArticlesModal'));
+                }
+                helpModal.show();
+            }
+
+            function showHelpArticle(item) {
+                document.getElementById('helpArticleTitle').textContent = item.title;
+                document.getElementById('helpArticleBody').innerHTML = item.body;
+                document.getElementById('helpArticleList').style.display = 'none';
+                document.getElementById('helpArticleView').style.display = 'block';
+            }
+
+            function openHelpCategory(key) {
+                var category = helpArticles[key];
+                if (category) {
+                    showHelpList(category.label, category.items);
+                }
+            }
+
+            function searchHelpArticles(query) {
+                var term = (query || '').trim().toLowerCase();
+                if (!term) {
+                    return;
+                }
+                var matches = [];
+                Object.keys(helpArticles).forEach(function (key) {
+                    var category = helpArticles[key];
+                    category.items.forEach(function (item) {
+                        var text = (item.title + ' ' + item.body.replace(/<[^>]*>/g, '')).toLowerCase();
+                        if (text.indexOf(term) !== -1) {
+                            matches.push({ title: item.title, body: item.body, category: category.label });
+                        }
+                    });
+                });
+                showHelpList('Search Results', matches);
+            }
+
+            document.querySelectorAll('.help-view-articles').forEach(function (button) {
+                button.addEventListener('click', function () {
+                    openHelpCategory(button.dataset.category);
+                });
+            });
+
+            document.getElementById('helpArticleBack').addEventListener('click', function () {
+                document.getElementById('helpArticleList').style.display = 'block';
+                document.getElementById('helpArticleView').style.display = 'none';
+            });
+
+            document.getElementById('helpSearchBtn').addEventListener('click', function () {
+                searchHelpArticles(document.getElementById('helpSearchInput').value);
+            });
+
+            document.getElementById('helpSearchInput').addEventListener('keydown', function (event) {
+                if (event.key === 'Enter') {
+                    searchHelpArticles(event.target.value);
+                }
+            });
+        </script>
+    </body>
+</html>
