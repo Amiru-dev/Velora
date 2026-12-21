@@ -44,7 +44,7 @@ Velora is a Java web e-commerce application for a laptop and mobile store. It in
 
 ## Tech stack
 
-- Java 8, Servlet 3.x, GlassFish 5.1
+- Java 8, Servlet 3.0, GlassFish 5.1
 - Hibernate 4.3.1.Final (c3p0 connection pool, Ehcache)
 - MySQL 8 with Connector/J 8.4
 - Gson 2.11, iText 5.5.13 (PDF invoices and reports)
