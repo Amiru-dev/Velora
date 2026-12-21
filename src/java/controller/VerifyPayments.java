@@ -43,6 +43,9 @@ public class VerifyPayments extends HttpServlet {
         String currency = request.getParameter("payhere_currency");
         String statusCodeParam = request.getParameter("status_code");
         String md5sig = request.getParameter("md5sig");
+        if (statusCodeParam != null) {
+            statusCodeParam = statusCodeParam.trim();
+        }
 
         if (isBlank(merchantId) || isBlank(orderIdParam) || isBlank(amountParam)
                 || isBlank(currency) || isBlank(statusCodeParam) || isBlank(md5sig)) {
@@ -56,8 +59,11 @@ public class VerifyPayments extends HttpServlet {
         }
 
         String secretHash = PayHere.generateMD5(AppConfig.payhereSecret());
+        // PayHere signs: merchant_id + order_id + payhere_amount + payhere_currency
+        // + status_code + strtoupper(md5(merchant_secret)). Omitting status_code
+        // causes every real notification to fail verification.
         String expectedHash = PayHere.generateMD5(
-                merchantId + orderIdParam + amountParam + currency + secretHash);
+                merchantId + orderIdParam + amountParam + currency + statusCodeParam + secretHash);
         if (!PayHere.matches(expectedHash, md5sig)) {
             badRequest(response, "Invalid payment signature");
             return;
